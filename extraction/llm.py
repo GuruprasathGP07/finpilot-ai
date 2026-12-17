@@ -43,8 +43,21 @@ class BaseBillExtractorLLM(ABC):
 
 
 def _is_rate_limit_error(exc: Exception) -> bool:
-    msg = str(exc).lower()
-    return any(tok in msg for tok in ("429", "rate limit", "resourceexhausted", "quota", "503", "unavailable"))
+    msg = f"{type(exc).__name__} {exc}".lower()
+    return any(
+        tok in msg
+        for tok in (
+            "429",
+            "rate limit",
+            "resourceexhausted",
+            "quota",
+            "503",
+            "unavailable",
+            "remoteprotocolerror",
+            "disconnected",
+            "timeout",
+        )
+    )
 
 
 def _extract_token_usage(raw_msg: Any) -> tuple[int, int]:

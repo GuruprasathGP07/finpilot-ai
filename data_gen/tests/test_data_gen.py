@@ -1,9 +1,11 @@
 """Pytest suite verifying generated Stage 1 synthetic data against ground_truth.json."""
 
 import json
+import os
 import re
 from collections import Counter
 from datetime import date
+from pathlib import Path
 
 import pandas as pd
 import pytest
@@ -11,19 +13,21 @@ from pypdf import PdfReader
 
 from data_gen.config import (
     AS_OF_DATE,
-    BILLS_DIR,
     END_DATE,
     ERRORS_PER_TYPE,
     NUM_BILLS,
     NUM_RAG_QUESTIONS,
     NUM_SUPPLIERS,
     NUM_UNANSWERABLE_QUESTIONS,
-    OUTPUT_DIR,
+    OUTPUT_DIR as DEFAULT_OUTPUT_DIR,
     SCAN_NOISE_RATIO,
     SHOP_STATE_CODE,
     START_DATE,
 )
 from data_gen.gstin import is_valid_gstin
+
+OUTPUT_DIR = Path(os.getenv("FINPILOT_DATA_DIR", str(DEFAULT_OUTPUT_DIR)))
+BILLS_DIR = OUTPUT_DIR / "bills"
 
 
 @pytest.fixture(scope="module")

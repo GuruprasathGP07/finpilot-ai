@@ -1,5 +1,6 @@
 """Generate synthetic suppliers, 150 PDF bills, ledger, payments, simulated GSTR-2B, ground truth, and RAG eval questions."""
 
+import argparse
 import json
 import random
 from datetime import date, timedelta
@@ -160,9 +161,9 @@ def _random_bill_date(rng: random.Random) -> date:
     return START_DATE + timedelta(days=rng.randint(0, span_days))
 
 
-def generate_all(output_dir: Path = OUTPUT_DIR) -> dict:
+def generate_all(output_dir: Path = OUTPUT_DIR, seed: int = SEED) -> dict:
     """Generate all synthetic Stage 1 artifacts deterministically."""
-    rng = random.Random(SEED)
+    rng = random.Random(seed)
     bills_dir = output_dir / "bills"
     output_dir.mkdir(parents=True, exist_ok=True)
     bills_dir.mkdir(parents=True, exist_ok=True)
@@ -762,7 +763,7 @@ def generate_all(output_dir: Path = OUTPUT_DIR) -> dict:
     # Write ground_truth.json (error labels live ONLY here)
     gt_payload = {
         "metadata": {
-            "seed": SEED,
+            "seed": seed,
             "as_of_date": AS_OF_DATE.isoformat(),
             "shop_state_code": SHOP_STATE_CODE,
             "total_bills": len(bills),
@@ -795,5 +796,9 @@ def generate_all(output_dir: Path = OUTPUT_DIR) -> dict:
 
 
 if __name__ == "__main__":
-    summary = generate_all()
+    parser = argparse.ArgumentParser(description="Generate synthetic FinPilot AI dataset.")
+    parser.add_argument("--output-dir", type=Path, default=OUTPUT_DIR)
+    parser.add_argument("--seed", type=int, default=SEED)
+    args = parser.parse_args()
+    summary = generate_all(output_dir=args.output_dir, seed=args.seed)
     print(json.dumps(summary, indent=2))

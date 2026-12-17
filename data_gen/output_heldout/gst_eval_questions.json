@@ -1,0 +1,434 @@
+[
+  {
+    "question_id": "Q-001",
+    "question": "What are the mandatory fields required on a GST tax invoice?",
+    "answerable": true,
+    "expected_answer_summary": "Answer grounded in CGST_Rules_2017_Rule_46.md.",
+    "expected_sources": [
+      "CGST_Rules_2017_Rule_46.md"
+    ]
+  },
+  {
+    "question_id": "Q-002",
+    "question": "When should CGST and SGST be charged instead of IGST?",
+    "answerable": true,
+    "expected_answer_summary": "Answer grounded in IGST_Act_2017_Sec_7_8.md.",
+    "expected_sources": [
+      "IGST_Act_2017_Sec_7_8.md"
+    ]
+  },
+  {
+    "question_id": "Q-003",
+    "question": "When is IGST applicable on a supply of goods?",
+    "answerable": true,
+    "expected_answer_summary": "Answer grounded in IGST_Act_2017_Sec_7.md.",
+    "expected_sources": [
+      "IGST_Act_2017_Sec_7.md"
+    ]
+  },
+  {
+    "question_id": "Q-004",
+    "question": "What is the structure of a 15-digit Indian GSTIN?",
+    "answerable": true,
+    "expected_answer_summary": "Answer grounded in CGST_Act_2017_Sec_25.md.",
+    "expected_sources": [
+      "CGST_Act_2017_Sec_25.md"
+    ]
+  },
+  {
+    "question_id": "Q-005",
+    "question": "How is the 15th character checksum of a GSTIN verified?",
+    "answerable": true,
+    "expected_answer_summary": "Answer grounded in GSTN_GSTIN_Format_Spec.md.",
+    "expected_sources": [
+      "GSTN_GSTIN_Format_Spec.md"
+    ]
+  },
+  {
+    "question_id": "Q-006",
+    "question": "What is Form GSTR-2B and when is it generated?",
+    "answerable": true,
+    "expected_answer_summary": "Answer grounded in CGST_Rules_2017_Rule_60.md.",
+    "expected_sources": [
+      "CGST_Rules_2017_Rule_60.md"
+    ]
+  },
+  {
+    "question_id": "Q-007",
+    "question": "Why must a buyer reconcile purchase bills against GSTR-2B before claiming ITC?",
+    "answerable": true,
+    "expected_answer_summary": "Answer grounded in CGST_Act_2017_Sec_16_2_aa.md.",
+    "expected_sources": [
+      "CGST_Act_2017_Sec_16_2_aa.md"
+    ]
+  },
+  {
+    "question_id": "Q-008",
+    "question": "What happens if a supplier invoice is missing from the buyer's GSTR-2B?",
+    "answerable": true,
+    "expected_answer_summary": "Answer grounded in CGST_Rules_2017_Rule_36_4.md.",
+    "expected_sources": [
+      "CGST_Rules_2017_Rule_36_4.md"
+    ]
+  },
+  {
+    "question_id": "Q-009",
+    "question": "Within how many days must a buyer pay the supplier to retain Input Tax Credit?",
+    "answerable": true,
+    "expected_answer_summary": "Answer grounded in CGST_Act_2017_Sec_16_2_Proviso.md.",
+    "expected_sources": [
+      "CGST_Act_2017_Sec_16_2_Proviso.md"
+    ]
+  },
+  {
+    "question_id": "Q-010",
+    "question": "What happens to claimed ITC if a credit bill remains unpaid beyond 180 days?",
+    "answerable": true,
+    "expected_answer_summary": "Answer grounded in CGST_Rules_2017_Rule_37.md.",
+    "expected_sources": [
+      "CGST_Rules_2017_Rule_37.md"
+    ]
+  },
+  {
+    "question_id": "Q-011",
+    "question": "Can ITC be claimed on an invoice with an invalid supplier GSTIN?",
+    "answerable": true,
+    "expected_answer_summary": "Answer grounded in CGST_Act_2017_Sec_16_2.md.",
+    "expected_sources": [
+      "CGST_Act_2017_Sec_16_2.md"
+    ]
+  },
+  {
+    "question_id": "Q-012",
+    "question": "What is the difference between CGST, SGST, and IGST?",
+    "answerable": true,
+    "expected_answer_summary": "Answer grounded in GST_Council_Basics_Guide.md.",
+    "expected_sources": [
+      "GST_Council_Basics_Guide.md"
+    ]
+  },
+  {
+    "question_id": "Q-013",
+    "question": "How is GST calculated on an intra-state supply at 18% GST rate?",
+    "answerable": true,
+    "expected_answer_summary": "Answer grounded in CGST_Act_2017_Sec_9.md.",
+    "expected_sources": [
+      "CGST_Act_2017_Sec_9.md"
+    ]
+  },
+  {
+    "question_id": "Q-014",
+    "question": "How is GST calculated on an inter-state supply at 12% GST rate?",
+    "answerable": true,
+    "expected_answer_summary": "Answer grounded in IGST_Act_2017_Sec_5.md.",
+    "expected_sources": [
+      "IGST_Act_2017_Sec_5.md"
+    ]
+  },
+  {
+    "question_id": "Q-015",
+    "question": "What is an HSN code and when is it mandatory on a B2B invoice?",
+    "answerable": true,
+    "expected_answer_summary": "Answer grounded in CBIC_HSN_Notification_78_2020.md.",
+    "expected_sources": [
+      "CBIC_HSN_Notification_78_2020.md"
+    ]
+  },
+  {
+    "question_id": "Q-016",
+    "question": "How should duplicate supplier invoices be handled in purchase accounting?",
+    "answerable": true,
+    "expected_answer_summary": "Answer grounded in ICAI_GST_Audit_Checklist.md.",
+    "expected_sources": [
+      "ICAI_GST_Audit_Checklist.md"
+    ]
+  },
+  {
+    "question_id": "Q-017",
+    "question": "What is the time limit for claiming Input Tax Credit for a financial year?",
+    "answerable": true,
+    "expected_answer_summary": "Answer grounded in CGST_Act_2017_Sec_16_4.md.",
+    "expected_sources": [
+      "CGST_Act_2017_Sec_16_4.md"
+    ]
+  },
+  {
+    "question_id": "Q-018",
+    "question": "Can a buyer claim ITC if the tax charged on the invoice is higher than the statutory rate?",
+    "answerable": true,
+    "expected_answer_summary": "Answer grounded in CGST_Act_2017_Sec_16_1.md.",
+    "expected_sources": [
+      "CGST_Act_2017_Sec_16_1.md"
+    ]
+  },
+  {
+    "question_id": "Q-019",
+    "question": "What should a shop do when the supplier's GSTR-2B shows a lower taxable value than the bill?",
+    "answerable": true,
+    "expected_answer_summary": "Answer grounded in CGST_Rules_2017_Rule_36_4.md, CBIC_Circular_183_2022.md.",
+    "expected_sources": [
+      "CGST_Rules_2017_Rule_36_4.md",
+      "CBIC_Circular_183_2022.md"
+    ]
+  },
+  {
+    "question_id": "Q-020",
+    "question": "What is the place of supply for goods delivered to the recipient's shop?",
+    "answerable": true,
+    "expected_answer_summary": "Answer grounded in IGST_Act_2017_Sec_10.md.",
+    "expected_sources": [
+      "IGST_Act_2017_Sec_10.md"
+    ]
+  },
+  {
+    "question_id": "Q-021",
+    "question": "What is a credit note under GST and when does a supplier issue one?",
+    "answerable": true,
+    "expected_answer_summary": "Answer grounded in CGST_Act_2017_Sec_34.md.",
+    "expected_sources": [
+      "CGST_Act_2017_Sec_34.md"
+    ]
+  },
+  {
+    "question_id": "Q-022",
+    "question": "What is a debit note under GST?",
+    "answerable": true,
+    "expected_answer_summary": "Answer grounded in CGST_Act_2017_Sec_34.md.",
+    "expected_sources": [
+      "CGST_Act_2017_Sec_34.md"
+    ]
+  },
+  {
+    "question_id": "Q-023",
+    "question": "Is a tax invoice valid without the supplier's signature or digital signature?",
+    "answerable": true,
+    "expected_answer_summary": "Answer grounded in CGST_Rules_2017_Rule_46.md.",
+    "expected_sources": [
+      "CGST_Rules_2017_Rule_46.md"
+    ]
+  },
+  {
+    "question_id": "Q-024",
+    "question": "What are the standard GST tax slabs for packaged food and FMCG goods in India?",
+    "answerable": true,
+    "expected_answer_summary": "Answer grounded in CBIC_GST_Rate_Schedule_Goods.md.",
+    "expected_sources": [
+      "CBIC_GST_Rate_Schedule_Goods.md"
+    ]
+  },
+  {
+    "question_id": "Q-025",
+    "question": "What is the GST rate on edible oils and basic grains?",
+    "answerable": true,
+    "expected_answer_summary": "Answer grounded in CBIC_GST_Rate_Schedule_Goods.md.",
+    "expected_sources": [
+      "CBIC_GST_Rate_Schedule_Goods.md"
+    ]
+  },
+  {
+    "question_id": "Q-026",
+    "question": "What is Reverse Charge Mechanism (RCM) under GST?",
+    "answerable": true,
+    "expected_answer_summary": "Answer grounded in CGST_Act_2017_Sec_9_3.md.",
+    "expected_sources": [
+      "CGST_Act_2017_Sec_9_3.md"
+    ]
+  },
+  {
+    "question_id": "Q-027",
+    "question": "How does a composition dealer differ from a regular GST-registered supplier?",
+    "answerable": true,
+    "expected_answer_summary": "Answer grounded in CGST_Act_2017_Sec_10.md.",
+    "expected_sources": [
+      "CGST_Act_2017_Sec_10.md"
+    ]
+  },
+  {
+    "question_id": "Q-028",
+    "question": "Can a buyer claim ITC on purchases made from a composition taxpayer?",
+    "answerable": true,
+    "expected_answer_summary": "Answer grounded in CGST_Act_2017_Sec_17_5.md, CGST_Act_2017_Sec_10_4.md.",
+    "expected_sources": [
+      "CGST_Act_2017_Sec_17_5.md",
+      "CGST_Act_2017_Sec_10_4.md"
+    ]
+  },
+  {
+    "question_id": "Q-029",
+    "question": "What is blocked credit under Section 17(5) of the CGST Act?",
+    "answerable": true,
+    "expected_answer_summary": "Answer grounded in CGST_Act_2017_Sec_17_5.md.",
+    "expected_sources": [
+      "CGST_Act_2017_Sec_17_5.md"
+    ]
+  },
+  {
+    "question_id": "Q-030",
+    "question": "What is the difference between GSTR-2A and GSTR-2B?",
+    "answerable": true,
+    "expected_answer_summary": "Answer grounded in GSTN_GSTR2B_FAQ.md.",
+    "expected_sources": [
+      "GSTN_GSTR2B_FAQ.md"
+    ]
+  },
+  {
+    "question_id": "Q-031",
+    "question": "How long must a registered business retain purchase invoices and ledgers under GST?",
+    "answerable": true,
+    "expected_answer_summary": "Answer grounded in CGST_Act_2017_Sec_36.md.",
+    "expected_sources": [
+      "CGST_Act_2017_Sec_36.md"
+    ]
+  },
+  {
+    "question_id": "Q-032",
+    "question": "What is an e-Invoice (IRN) and which suppliers must generate it?",
+    "answerable": true,
+    "expected_answer_summary": "Answer grounded in CBIC_eInvoice_Notification_10_2023.md.",
+    "expected_sources": [
+      "CBIC_eInvoice_Notification_10_2023.md"
+    ]
+  },
+  {
+    "question_id": "Q-033",
+    "question": "What is the penalty for claiming excess or ineligible Input Tax Credit?",
+    "answerable": true,
+    "expected_answer_summary": "Answer grounded in CGST_Act_2017_Sec_73_74.md.",
+    "expected_sources": [
+      "CGST_Act_2017_Sec_73_74.md"
+    ]
+  },
+  {
+    "question_id": "Q-034",
+    "question": "What interest rate applies on reversal of wrongly availed and utilized ITC?",
+    "answerable": true,
+    "expected_answer_summary": "Answer grounded in CGST_Act_2017_Sec_50_3.md.",
+    "expected_sources": [
+      "CGST_Act_2017_Sec_50_3.md"
+    ]
+  },
+  {
+    "question_id": "Q-035",
+    "question": "How is rounding off of tax amounts handled under GST?",
+    "answerable": true,
+    "expected_answer_summary": "Answer grounded in CGST_Act_2017_Sec_170.md.",
+    "expected_sources": [
+      "CGST_Act_2017_Sec_170.md"
+    ]
+  },
+  {
+    "question_id": "Q-036",
+    "question": "What is the first two digits' meaning in a GSTIN?",
+    "answerable": true,
+    "expected_answer_summary": "Answer grounded in GSTN_State_Code_List.md.",
+    "expected_sources": [
+      "GSTN_State_Code_List.md"
+    ]
+  },
+  {
+    "question_id": "Q-037",
+    "question": "What does the 14th character 'Z' in a standard GSTIN represent?",
+    "answerable": true,
+    "expected_answer_summary": "Answer grounded in GSTN_GSTIN_Format_Spec.md.",
+    "expected_sources": [
+      "GSTN_GSTIN_Format_Spec.md"
+    ]
+  },
+  {
+    "question_id": "Q-038",
+    "question": "What is Form GSTR-1 and how does it feed into the buyer's GSTR-2B?",
+    "answerable": true,
+    "expected_answer_summary": "Answer grounded in CGST_Rules_2017_Rule_59_60.md.",
+    "expected_sources": [
+      "CGST_Rules_2017_Rule_59_60.md"
+    ]
+  },
+  {
+    "question_id": "Q-039",
+    "question": "What should a buyer do if a supplier wrongly charges IGST on an intra-state sale?",
+    "answerable": true,
+    "expected_answer_summary": "Answer grounded in CGST_Act_2017_Sec_77.md.",
+    "expected_sources": [
+      "CGST_Act_2017_Sec_77.md"
+    ]
+  },
+  {
+    "question_id": "Q-040",
+    "question": "Can ITC be claimed on a scanned copy of an original supplier tax invoice?",
+    "answerable": true,
+    "expected_answer_summary": "Answer grounded in CGST_Rules_2017_Rule_36_1.md.",
+    "expected_sources": [
+      "CGST_Rules_2017_Rule_36_1.md"
+    ]
+  },
+  {
+    "question_id": "Q-041",
+    "question": "What is the exact retail profit margin percentage of Shree Ganesh Kirana Store for Q2 2026?",
+    "answerable": false,
+    "expected_answer_summary": "Unanswerable from GST compliance corpus.",
+    "expected_sources": []
+  },
+  {
+    "question_id": "Q-042",
+    "question": "What will the GST Council's new tax rate on electric bicycles be in the 2029 Union Budget?",
+    "answerable": false,
+    "expected_answer_summary": "Unanswerable from GST compliance corpus.",
+    "expected_sources": []
+  },
+  {
+    "question_id": "Q-043",
+    "question": "What is the personal savings account balance of Supplier 01's proprietor?",
+    "answerable": false,
+    "expected_answer_summary": "Unanswerable from GST compliance corpus.",
+    "expected_sources": []
+  },
+  {
+    "question_id": "Q-044",
+    "question": "What is the California state sales tax rate for grocery stores in Los Angeles?",
+    "answerable": false,
+    "expected_answer_summary": "Unanswerable from GST compliance corpus.",
+    "expected_sources": []
+  },
+  {
+    "question_id": "Q-045",
+    "question": "Which supplier will go bankrupt next year according to confidential credit bureau scores?",
+    "answerable": false,
+    "expected_answer_summary": "Unanswerable from GST compliance corpus.",
+    "expected_sources": []
+  },
+  {
+    "question_id": "Q-046",
+    "question": "What is the Wi-Fi password for the shop's billing counter computer?",
+    "answerable": false,
+    "expected_answer_summary": "Unanswerable from GST compliance corpus.",
+    "expected_sources": []
+  },
+  {
+    "question_id": "Q-047",
+    "question": "How much cash did the shop owner withdraw for personal household expenses in May 2026?",
+    "answerable": false,
+    "expected_answer_summary": "Unanswerable from GST compliance corpus.",
+    "expected_sources": []
+  },
+  {
+    "question_id": "Q-048",
+    "question": "What is the UK VAT registration threshold for small shops in London?",
+    "answerable": false,
+    "expected_answer_summary": "Unanswerable from GST compliance corpus.",
+    "expected_sources": []
+  },
+  {
+    "question_id": "Q-049",
+    "question": "Which competitor shop down the street had higher footfall on July 15, 2026?",
+    "answerable": false,
+    "expected_answer_summary": "Unanswerable from GST compliance corpus.",
+    "expected_sources": []
+  },
+  {
+    "question_id": "Q-050",
+    "question": "What will the USD to INR exchange rate be on December 31, 2027?",
+    "answerable": false,
+    "expected_answer_summary": "Unanswerable from GST compliance corpus.",
+    "expected_sources": []
+  }
+]

@@ -1,4 +1,3 @@
-
 Project: FinPilot AI (GST compliance copilot for small shops: reads supplier
 bills, reconciles them, answers GST questions with citations, and a human
 approves).
