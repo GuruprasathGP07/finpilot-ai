@@ -1,0 +1,7 @@
+.env
+.venv/
+__pycache__/
+.pytest_cache/
+real_data/
+extraction/.cache/
+data_gen/output/bills/

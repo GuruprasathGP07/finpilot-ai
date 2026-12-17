@@ -1,0 +1,202 @@
+[
+  {
+    "supplier_id": "SUP-01",
+    "name": "Mahalaxmi Agro Traders",
+    "gstin": "07QAHFT6804A2ZZ",
+    "state_code": "07",
+    "state_name": "Delhi",
+    "credit_days": 7,
+    "address": "10 Wholesale Market, New Delhi, Delhi",
+    "layout_id": 1
+  },
+  {
+    "supplier_id": "SUP-02",
+    "name": "Sahyadri FMCG Distributors",
+    "gstin": "24FNAFQ5258A3ZQ",
+    "state_code": "24",
+    "state_name": "Gujarat",
+    "credit_days": 15,
+    "address": "13 Wholesale Market, Ahmedabad, Gujarat",
+    "layout_id": 2
+  },
+  {
+    "supplier_id": "SUP-03",
+    "name": "Deccan Spice & Grain Co.",
+    "gstin": "27SIEYI0086Z1ZD",
+    "state_code": "27",
+    "state_name": "Maharashtra",
+    "credit_days": 7,
+    "address": "16 Wholesale Market, Pune, Maharashtra",
+    "layout_id": 3
+  },
+  {
+    "supplier_id": "SUP-04",
+    "name": "Narmada Oils & Pulses",
+    "gstin": "29SNZJO8685W2ZM",
+    "state_code": "29",
+    "state_name": "Karnataka",
+    "credit_days": 15,
+    "address": "19 Wholesale Market, Bengaluru, Karnataka",
+    "layout_id": 4
+  },
+  {
+    "supplier_id": "SUP-05",
+    "name": "Kaveri Wholesale Mart",
+    "gstin": "33BFHCG1263L6Z6",
+    "state_code": "33",
+    "state_name": "Tamil Nadu",
+    "credit_days": 7,
+    "address": "22 Wholesale Market, Chennai, Tamil Nadu",
+    "layout_id": 1
+  },
+  {
+    "supplier_id": "SUP-06",
+    "name": "Surya Packaging Supplies",
+    "gstin": "07FGYQP1713U9ZW",
+    "state_code": "07",
+    "state_name": "Delhi",
+    "credit_days": 15,
+    "address": "25 Wholesale Market, New Delhi, Delhi",
+    "layout_id": 2
+  },
+  {
+    "supplier_id": "SUP-07",
+    "name": "Vindhya Beverages Pvt Ltd",
+    "gstin": "24FITBV8409S6ZH",
+    "state_code": "24",
+    "state_name": "Gujarat",
+    "credit_days": 7,
+    "address": "28 Wholesale Market, Ahmedabad, Gujarat",
+    "layout_id": 3
+  },
+  {
+    "supplier_id": "SUP-08",
+    "name": "Annapurna Flour & Rice Mills",
+    "gstin": "27FMXQD1757N7ZY",
+    "state_code": "27",
+    "state_name": "Maharashtra",
+    "credit_days": 15,
+    "address": "31 Wholesale Market, Pune, Maharashtra",
+    "layout_id": 4
+  },
+  {
+    "supplier_id": "SUP-09",
+    "name": "Bharat Dairy & Foods",
+    "gstin": "29JZDMT8116T2Z6",
+    "state_code": "29",
+    "state_name": "Karnataka",
+    "credit_days": 7,
+    "address": "34 Wholesale Market, Bengaluru, Karnataka",
+    "layout_id": 1
+  },
+  {
+    "supplier_id": "SUP-10",
+    "name": "Konkan Cashew & Dryfruits",
+    "gstin": "33KPMGO9618Y5ZN",
+    "state_code": "33",
+    "state_name": "Tamil Nadu",
+    "credit_days": 15,
+    "address": "37 Wholesale Market, Chennai, Tamil Nadu",
+    "layout_id": 2
+  },
+  {
+    "supplier_id": "SUP-11",
+    "name": "Shakti Detergent & Homecare",
+    "gstin": "07TIHEA7797Q2ZH",
+    "state_code": "07",
+    "state_name": "Delhi",
+    "credit_days": 7,
+    "address": "40 Wholesale Market, New Delhi, Delhi",
+    "layout_id": 3
+  },
+  {
+    "supplier_id": "SUP-12",
+    "name": "Nandi Tea & Coffee House",
+    "gstin": "24WHQPD7575A6ZN",
+    "state_code": "24",
+    "state_name": "Gujarat",
+    "credit_days": 15,
+    "address": "43 Wholesale Market, Ahmedabad, Gujarat",
+    "layout_id": 4
+  },
+  {
+    "supplier_id": "SUP-13",
+    "name": "Ganga Sugar & Confectionery",
+    "gstin": "27MCJZU2250X8ZG",
+    "state_code": "27",
+    "state_name": "Maharashtra",
+    "credit_days": 7,
+    "address": "46 Wholesale Market, Pune, Maharashtra",
+    "layout_id": 1
+  },
+  {
+    "supplier_id": "SUP-14",
+    "name": "Meenakshi Provisions Co.",
+    "gstin": "29VZNDR9156G9ZF",
+    "state_code": "29",
+    "state_name": "Karnataka",
+    "credit_days": 15,
+    "address": "49 Wholesale Market, Bengaluru, Karnataka",
+    "layout_id": 2
+  },
+  {
+    "supplier_id": "SUP-15",
+    "name": "Patel Masala & Condiments",
+    "gstin": "33TRSKR3842C6ZA",
+    "state_code": "33",
+    "state_name": "Tamil Nadu",
+    "credit_days": 7,
+    "address": "52 Wholesale Market, Chennai, Tamil Nadu",
+    "layout_id": 3
+  },
+  {
+    "supplier_id": "SUP-16",
+    "name": "Capital Paper & Stationery",
+    "gstin": "07AOPAS0003Q4ZB",
+    "state_code": "07",
+    "state_name": "Delhi",
+    "credit_days": 15,
+    "address": "55 Wholesale Market, New Delhi, Delhi",
+    "layout_id": 4
+  },
+  {
+    "supplier_id": "SUP-17",
+    "name": "Western Snacks & Biscuits",
+    "gstin": "24HMOSW5244D2ZG",
+    "state_code": "24",
+    "state_name": "Gujarat",
+    "credit_days": 7,
+    "address": "58 Wholesale Market, Ahmedabad, Gujarat",
+    "layout_id": 1
+  },
+  {
+    "supplier_id": "SUP-18",
+    "name": "Malabar Coconut Products",
+    "gstin": "27RJKWB6607Z2ZD",
+    "state_code": "27",
+    "state_name": "Maharashtra",
+    "credit_days": 15,
+    "address": "61 Wholesale Market, Pune, Maharashtra",
+    "layout_id": 2
+  },
+  {
+    "supplier_id": "SUP-19",
+    "name": "Navrang Personal Care",
+    "gstin": "29GELKH2948R2ZO",
+    "state_code": "29",
+    "state_name": "Karnataka",
+    "credit_days": 7,
+    "address": "64 Wholesale Market, Bengaluru, Karnataka",
+    "layout_id": 3
+  },
+  {
+    "supplier_id": "SUP-20",
+    "name": "Omkar General Wholesale",
+    "gstin": "33BZVZY8142M1ZP",
+    "state_code": "33",
+    "state_name": "Tamil Nadu",
+    "credit_days": 15,
+    "address": "67 Wholesale Market, Chennai, Tamil Nadu",
+    "layout_id": 4
+  }
+]

@@ -1,0 +1,3782 @@
+[
+  {
+    "bill_id": "BILL-001",
+    "pdf_filename": "bill_001.pdf",
+    "file_hash": "794b2fe572b3b21fcfc4d77fbfec5286abba9f69760a873d0240c9473ba580b9",
+    "mode": "image",
+    "model_name": "gemini-2.5-flash",
+    "extracted": {
+      "invoice_number": {
+        "value": "INV-2605-0001",
+        "confidence": 1.0
+      },
+      "bill_date": {
+        "value": "2026-05-04",
+        "confidence": 1.0
+      },
+      "due_date": {
+        "value": "2026-05-11",
+        "confidence": 1.0
+      },
+      "supplier_name": {
+        "value": "Mahalaxmi Agro Traders",
+        "confidence": 1.0
+      },
+      "supplier_gstin": {
+        "value": "07QAHFT6804A2ZZ",
+        "confidence": 1.0
+      },
+      "buyer_gstin": {
+        "value": "33AABCS1429B1Z1",
+        "confidence": 1.0
+      },
+      "subtotal": {
+        "value": 31718.45,
+        "confidence": 1.0
+      },
+      "cgst_total": {
+        "value": 0.0,
+        "confidence": 1.0
+      },
+      "sgst_total": {
+        "value": 0.0,
+        "confidence": 1.0
+      },
+      "igst_total": {
+        "value": 3213.5,
+        "confidence": 1.0
+      },
+      "tax_total": {
+        "value": 3213.5,
+        "confidence": 1.0
+      },
+      "grand_total": {
+        "value": 34931.95,
+        "confidence": 1.0
+      },
+      "items": [
+        {
+          "description": {
+            "value": "Refined Sunflower Oil 15L",
+            "confidence": 1.0
+          },
+          "hsn_code": {
+            "value": "1512",
+            "confidence": 1.0
+          },
+          "quantity": {
+            "value": 4,
+            "confidence": 1.0
+          },
+          "unit_price": {
+            "value": 2116.82,
+            "confidence": 1.0
+          },
+          "taxable_value": {
+            "value": 8467.28,
+            "confidence": 1.0
+          },
+          "gst_rate": {
+            "value": 5.0,
+            "confidence": 1.0
+          },
+          "cgst": {
+            "value": null,
+            "confidence": 0.0
+          },
+          "sgst": {
+            "value": null,
+            "confidence": 0.0
+          },
+          "igst": {
+            "value": null,
+            "confidence": 0.0
+          },
+          "line_total": {
+            "value": 8890.64,
+            "confidence": 1.0
+          }
+        },
+        {
+          "description": {
+            "value": "Ghee Pure Cow 15kg Tin",
+            "confidence": 1.0
+          },
+          "hsn_code": {
+            "value": "0405",
+            "confidence": 1.0
+          },
+          "quantity": {
+            "value": 3,
+            "confidence": 1.0
+          },
+          "unit_price": {
+            "value": 7750.39,
+            "confidence": 1.0
+          },
+          "taxable_value": {
+            "value": 23251.17,
+            "confidence": 1.0
+          },
+          "gst_rate": {
+            "value": 12.0,
+            "confidence": 1.0
+          },
+          "cgst": {
+            "value": null,
+            "confidence": 0.0
+          },
+          "sgst": {
+            "value": null,
+            "confidence": 0.0
+          },
+          "igst": {
+            "value": null,
+            "confidence": 0.0
+          },
+          "line_total": {
+            "value": 26041.31,
+            "confidence": 1.0
+          }
+        }
+      ]
+    },
+    "tokens_in": 1329,
+    "tokens_out": 1058,
+    "latency_s": 9.425,
+    "from_cache": false
+  },
+  {
+    "bill_id": "BILL-002",
+    "pdf_filename": "bill_002.pdf",
+    "file_hash": "edcec08400cbbe0c2ed43a12cc66e4e20886ef00bfd9336a01208a2c81127195",
+    "mode": "image",
+    "model_name": "gemini-2.5-flash",
+    "extracted": {
+      "invoice_number": {
+        "value": "INV-2607-0002",
+        "confidence": 1.0
+      },
+      "bill_date": {
+        "value": "2026-07-25",
+        "confidence": 1.0
+      },
+      "due_date": {
+        "value": "2026-08-09",
+        "confidence": 1.0
+      },
+      "supplier_name": {
+        "value": "Sahyadri FMCG Distributors",
+        "confidence": 1.0
+      },
+      "supplier_gstin": {
+        "value": "24FNAFQ5258A3ZQ",
+        "confidence": 1.0
+      },
+      "buyer_gstin": {
+        "value": "33AABCS1429B1Z1",
+        "confidence": 1.0
+      },
+      "subtotal": {
+        "value": 22141.33,
+        "confidence": 1.0
+      },
+      "cgst_total": {
+        "value": 0.0,
+        "confidence": 0.9
+      },
+      "sgst_total": {
+        "value": 0.0,
+        "confidence": 0.9
+      },
+      "igst_total": {
+        "value": 1353.28,
+        "confidence": 1.0
+      },
+      "tax_total": {
+        "value": 1353.28,
+        "confidence": 1.0
+      },
+      "grand_total": {
+        "value": 23494.61,
+        "confidence": 1.0
+      },
+      "items": [
+        {
+          "description": {
+            "value": "Wheat Flour Atta 50kg",
+            "confidence": 1.0
+          },
+          "hsn_code": {
+            "value": "1101",
+            "confidence": 1.0
+          },
+          "quantity": {
+            "value": 1,
+            "confidence": 1.0
+          },
+          "unit_price": {
+            "value": 1753.49,
+            "confidence": 1.0
+          },
+          "taxable_value": {
+            "value": 1753.49,
+            "confidence": 1.0
+          },
+          "gst_rate": {
+            "value": 5.0,
+            "confidence": 1.0
+          },
+          "cgst": {
+            "value": null,
+            "confidence": 0.0
+          },
+          "sgst": {
+            "value": null,
+            "confidence": 0.0
+          },
+          "igst": {
+            "value": null,
+            "confidence": 0.0
+          },
+          "line_total": {
+            "value": 1841.16,
+            "confidence": 1.0
+          }
+        },
+        {
+          "description": {
+            "value": "Assam CTC Tea 5kg Pack",
+            "confidence": 1.0
+          },
+          "hsn_code": {
+            "value": "0902",
+            "confidence": 1.0
+          },
+          "quantity": {
+            "value": 5,
+            "confidence": 1.0
+          },
+          "unit_price": {
+            "value": 1426.16,
+            "confidence": 1.0
+          },
+          "taxable_value": {
+            "value": 7130.8,
+            "confidence": 1.0
+          },
+          "gst_rate": {
+            "value": 5.0,
+            "confidence": 1.0
+          },
+          "cgst": {
+            "value": null,
+            "confidence": 0.0
+          },
+          "sgst": {
+            "value": null,
+            "confidence": 0.0
+          },
+          "igst": {
+            "value": null,
+            "confidence": 0.0
+          },
+          "line_total": {
+            "value": 7487.34,
+            "confidence": 1.0
+          }
+        },
+        {
+          "description": {
+            "value": "Basmati Rice 25kg Bag",
+            "confidence": 1.0
+          },
+          "hsn_code": {
+            "value": "1006",
+            "confidence": 1.0
+          },
+          "quantity": {
+            "value": 6,
+            "confidence": 1.0
+          },
+          "unit_price": {
+            "value": 1893.85,
+            "confidence": 1.0
+          },
+          "taxable_value": {
+            "value": 11363.1,
+            "confidence": 1.0
+          },
+          "gst_rate": {
+            "value": 5.0,
+            "confidence": 1.0
+          },
+          "cgst": {
+            "value": null,
+            "confidence": 0.0
+          },
+          "sgst": {
+            "value": null,
+            "confidence": 0.0
+          },
+          "igst": {
+            "value": null,
+            "confidence": 0.0
+          },
+          "line_total": {
+            "value": 11931.26,
+            "confidence": 1.0
+          }
+        },
+        {
+          "description": {
+            "value": "Biscuits Assorted Carton",
+            "confidence": 1.0
+          },
+          "hsn_code": {
+            "value": "1905",
+            "confidence": 1.0
+          },
+          "quantity": {
+            "value": 2,
+            "confidence": 1.0
+          },
+          "unit_price": {
+            "value": 946.97,
+            "confidence": 1.0
+          },
+          "taxable_value": {
+            "value": 1893.94,
+            "confidence": 1.0
+          },
+          "gst_rate": {
+            "value": 18.0,
+            "confidence": 1.0
+          },
+          "cgst": {
+            "value": null,
+            "confidence": 0.0
+          },
+          "sgst": {
+            "value": null,
+            "confidence": 0.0
+          },
+          "igst": {
+            "value": null,
+            "confidence": 0.0
+          },
+          "line_total": {
+            "value": 2234.85,
+            "confidence": 1.0
+          }
+        }
+      ]
+    },
+    "tokens_in": 1329,
+    "tokens_out": 1669,
+    "latency_s": 5.911,
+    "from_cache": false
+  },
+  {
+    "bill_id": "BILL-003",
+    "pdf_filename": "bill_003.pdf",
+    "file_hash": "949d4f706da27eb138a9e6bb81e669bc825b4d5be6ccad15d8894686987cbd40",
+    "mode": "image",
+    "model_name": "gemini-2.5-flash",
+    "extracted": {
+      "invoice_number": {
+        "value": "INV-2604-0089",
+        "confidence": 1.0
+      },
+      "bill_date": {
+        "value": "2026-04-05",
+        "confidence": 1.0
+      },
+      "due_date": {
+        "value": "2026-04-12",
+        "confidence": 1.0
+      },
+      "supplier_name": {
+        "value": "Bharat Dairy & Foods",
+        "confidence": 1.0
+      },
+      "supplier_gstin": {
+        "value": "29JZDMT8116T2Z6",
+        "confidence": 1.0
+      },
+      "buyer_gstin": {
+        "value": "33AABCS1429B1Z1",
+        "confidence": 1.0
+      },
+      "subtotal": {
+        "value": 3647.93,
+        "confidence": 1.0
+      },
+      "cgst_total": {
+        "value": 0.0,
+        "confidence": 1.0
+      },
+      "sgst_total": {
+        "value": 0.0,
+        "confidence": 1.0
+      },
+      "igst_total": {
+        "value": 472.54,
+        "confidence": 1.0
+      },
+      "tax_total": {
+        "value": 472.54,
+        "confidence": 1.0
+      },
+      "grand_total": {
+        "value": 4120.47,
+        "confidence": 1.0
+      },
+      "items": [
+        {
+          "description": {
+            "value": "Detergent Powder 25kg",
+            "confidence": 1.0
+          },
+          "hsn_code": {
+            "value": "3402",
+            "confidence": 1.0
+          },
+          "quantity": {
+            "value": 1,
+            "confidence": 1.0
+          },
+          "unit_price": {
+            "value": 2231.83,
+            "confidence": 1.0
+          },
+          "taxable_value": {
+            "value": 2231.83,
+            "confidence": 1.0
+          },
+          "gst_rate": {
+            "value": 18.0,
+            "confidence": 1.0
+          },
+          "cgst": {
+            "value": null,
+            "confidence": 0.0
+          },
+          "sgst": {
+            "value": null,
+            "confidence": 0.0
+          },
+          "igst": {
+            "value": null,
+            "confidence": 0.0
+          },
+          "line_total": {
+            "value": 2633.56,
+            "confidence": 1.0
+          }
+        },
+        {
+          "description": {
+            "value": "Assam CTC Tea 5kg Pack",
+            "confidence": 1.0
+          },
+          "hsn_code": {
+            "value": "0902",
+            "confidence": 1.0
+          },
+          "quantity": {
+            "value": 1,
+            "confidence": 1.0
+          },
+          "unit_price": {
+            "value": 1416.1,
+            "confidence": 1.0
+          },
+          "taxable_value": {
+            "value": 1416.1,
+            "confidence": 1.0
+          },
+          "gst_rate": {
+            "value": 5.0,
+            "confidence": 1.0
+          },
+          "cgst": {
+            "value": null,
+            "confidence": 0.0
+          },
+          "sgst": {
+            "value": null,
+            "confidence": 0.0
+          },
+          "igst": {
+            "value": null,
+            "confidence": 0.0
+          },
+          "line_total": {
+            "value": 1486.91,
+            "confidence": 1.0
+          }
+        }
+      ]
+    },
+    "tokens_in": 1329,
+    "tokens_out": 1050,
+    "latency_s": 7.132,
+    "from_cache": false
+  },
+  {
+    "bill_id": "BILL-004",
+    "pdf_filename": "bill_004.pdf",
+    "file_hash": "c459f889ab160d1401f65d3806ded3f0efc448498307104e763a5787eff1c0d9",
+    "mode": "image",
+    "model_name": "gemini-2.5-flash",
+    "extracted": {
+      "invoice_number": {
+        "value": "INV-2605-0004",
+        "confidence": 1.0
+      },
+      "bill_date": {
+        "value": "2026-05-11",
+        "confidence": 1.0
+      },
+      "due_date": {
+        "value": "2026-05-26",
+        "confidence": 1.0
+      },
+      "supplier_name": {
+        "value": "Narmada Oils & Pulses",
+        "confidence": 1.0
+      },
+      "supplier_gstin": {
+        "value": null,
+        "confidence": 0.0
+      },
+      "buyer_gstin": {
+        "value": "29SNZJO8685W2ZM",
+        "confidence": 1.0
+      },
+      "subtotal": {
+        "value": 28966.02,
+        "confidence": 1.0
+      },
+      "cgst_total": {
+        "value": 0.0,
+        "confidence": 1.0
+      },
+      "sgst_total": {
+        "value": 0.0,
+        "confidence": 1.0
+      },
+      "igst_total": {
+        "value": 1825.69,
+        "confidence": 1.0
+      },
+      "tax_total": {
+        "value": 1825.69,
+        "confidence": 1.0
+      },
+      "grand_total": {
+        "value": 30791.71,
+        "confidence": 1.0
+      },
+      "items": [
+        {
+          "description": {
+            "value": "Refined Sunflower Oil 15L",
+            "confidence": 1.0
+          },
+          "hsn_code": {
+            "value": "1512",
+            "confidence": 1.0
+          },
+          "quantity": {
+            "value": 6,
+            "confidence": 1.0
+          },
+          "unit_price": {
+            "value": 2130.3,
+            "confidence": 1.0
+          },
+          "taxable_value": {
+            "value": 12781.8,
+            "confidence": 1.0
+          },
+          "gst_rate": {
+            "value": 5.0,
+            "confidence": 1.0
+          },
+          "cgst": {
+            "value": null,
+            "confidence": 0.0
+          },
+          "sgst": {
+            "value": null,
+            "confidence": 0.0
+          },
+          "igst": {
+            "value": null,
+            "confidence": 0.0
+          },
+          "line_total": {
+            "value": 13420.89,
+            "confidence": 1.0
+          }
+        },
+        {
+          "description": {
+            "value": "Assam CTC Tea 5kg Pack",
+            "confidence": 1.0
+          },
+          "hsn_code": {
+            "value": "0902",
+            "confidence": 1.0
+          },
+          "quantity": {
+            "value": 4,
+            "confidence": 1.0
+          },
+          "unit_price": {
+            "value": 1427.61,
+            "confidence": 1.0
+          },
+          "taxable_value": {
+            "value": 5710.44,
+            "confidence": 1.0
+          },
+          "gst_rate": {
+            "value": 5.0,
+            "confidence": 1.0
+          },
+          "cgst": {
+            "value": null,
+            "confidence": 0.0
+          },
+          "sgst": {
+            "value": null,
+            "confidence": 0.0
+          },
+          "igst": {
+            "value": null,
+            "confidence": 0.0
+          },
+          "line_total": {
+            "value": 5995.96,
+            "confidence": 1.0
+          }
+        },
+        {
+          "description": {
+            "value": "Packaged Fruit Juice Case",
+            "confidence": 1.0
+          },
+          "hsn_code": {
+            "value": "2009",
+            "confidence": 1.0
+          },
+          "quantity": {
+            "value": 5,
+            "confidence": 1.0
+          },
+          "unit_price": {
+            "value": 1078.26,
+            "confidence": 1.0
+          },
+          "taxable_value": {
+            "value": 5391.3,
+            "confidence": 1.0
+          },
+          "gst_rate": {
+            "value": 12.0,
+            "confidence": 1.0
+          },
+          "cgst": {
+            "value": null,
+            "confidence": 0.0
+          },
+          "sgst": {
+            "value": null,
+            "confidence": 0.0
+          },
+          "igst": {
+            "value": null,
+            "confidence": 0.0
+          },
+          "line_total": {
+            "value": 6038.26,
+            "confidence": 1.0
+          }
+        },
+        {
+          "description": {
+            "value": "Coriander & Chilli Masala",
+            "confidence": 1.0
+          },
+          "hsn_code": {
+            "value": "0910",
+            "confidence": 1.0
+          },
+          "quantity": {
+            "value": 4,
+            "confidence": 1.0
+          },
+          "unit_price": {
+            "value": 1270.62,
+            "confidence": 1.0
+          },
+          "taxable_value": {
+            "value": 5082.48,
+            "confidence": 1.0
+          },
+          "gst_rate": {
+            "value": 5.0,
+            "confidence": 1.0
+          },
+          "cgst": {
+            "value": null,
+            "confidence": 0.0
+          },
+          "sgst": {
+            "value": null,
+            "confidence": 0.0
+          },
+          "igst": {
+            "value": null,
+            "confidence": 0.0
+          },
+          "line_total": {
+            "value": 5336.6,
+            "confidence": 1.0
+          }
+        }
+      ]
+    },
+    "tokens_in": 1329,
+    "tokens_out": 1657,
+    "latency_s": 13.174,
+    "from_cache": false
+  },
+  {
+    "bill_id": "BILL-005",
+    "pdf_filename": "bill_005.pdf",
+    "file_hash": "3930d25ce9b3da1f5df06eb806f594bc834f128c8fe8f3487e587eeb77380fc8",
+    "mode": "image",
+    "model_name": "gemini-2.5-flash",
+    "extracted": {
+      "invoice_number": {
+        "value": "INV-2606-0005",
+        "confidence": 1.0
+      },
+      "bill_date": {
+        "value": "2026-06-12",
+        "confidence": 1.0
+      },
+      "due_date": {
+        "value": "2026-06-19",
+        "confidence": 1.0
+      },
+      "supplier_name": {
+        "value": "Kaveri Wholesale Mart",
+        "confidence": 1.0
+      },
+      "supplier_gstin": {
+        "value": "33BFHCG1263L6ZU",
+        "confidence": 1.0
+      },
+      "buyer_gstin": {
+        "value": "33AABCS1429B1Z1",
+        "confidence": 1.0
+      },
+      "subtotal": {
+        "value": 16819.72,
+        "confidence": 1.0
+      },
+      "cgst_total": {
+        "value": 764.99,
+        "confidence": 1.0
+      },
+      "sgst_total": {
+        "value": 764.98,
+        "confidence": 1.0
+      },
+      "igst_total": {
+        "value": 0.0,
+        "confidence": 1.0
+      },
+      "tax_total": {
+        "value": 1529.97,
+        "confidence": 1.0
+      },
+      "grand_total": {
+        "value": 18349.69,
+        "confidence": 1.0
+      },
+      "items": [
+        {
+          "description": {
+            "value": "Biscuits Assorted Carton",
+            "confidence": 1.0
+          },
+          "hsn_code": {
+            "value": "1905",
+            "confidence": 1.0
+          },
+          "quantity": {
+            "value": 3,
+            "confidence": 1.0
+          },
+          "unit_price": {
+            "value": 939.54,
+            "confidence": 1.0
+          },
+          "taxable_value": {
+            "value": 2818.62,
+            "confidence": 1.0
+          },
+          "gst_rate": {
+            "value": 18.0,
+            "confidence": 1.0
+          },
+          "cgst": {
+            "value": null,
+            "confidence": 0.0
+          },
+          "sgst": {
+            "value": null,
+            "confidence": 0.0
+          },
+          "igst": {
+            "value": null,
+            "confidence": 0.0
+          },
+          "line_total": {
+            "value": 3325.97,
+            "confidence": 1.0
+          }
+        },
+        {
+          "description": {
+            "value": "Packaged Fruit Juice Case",
+            "confidence": 1.0
+          },
+          "hsn_code": {
+            "value": "2009",
+            "confidence": 1.0
+          },
+          "quantity": {
+            "value": 4,
+            "confidence": 1.0
+          },
+          "unit_price": {
+            "value": 1152.0,
+            "confidence": 1.0
+          },
+          "taxable_value": {
+            "value": 4608.0,
+            "confidence": 1.0
+          },
+          "gst_rate": {
+            "value": 12.0,
+            "confidence": 1.0
+          },
+          "cgst": {
+            "value": null,
+            "confidence": 0.0
+          },
+          "sgst": {
+            "value": null,
+            "confidence": 0.0
+          },
+          "igst": {
+            "value": null,
+            "confidence": 0.0
+          },
+          "line_total": {
+            "value": 5160.96,
+            "confidence": 1.0
+          }
+        },
+        {
+          "description": {
+            "value": "Basmati Rice 25kg Bag",
+            "confidence": 1.0
+          },
+          "hsn_code": {
+            "value": "1006",
+            "confidence": 1.0
+          },
+          "quantity": {
+            "value": 5,
+            "confidence": 1.0
+          },
+          "unit_price": {
+            "value": 1878.62,
+            "confidence": 1.0
+          },
+          "taxable_value": {
+            "value": 9393.1,
+            "confidence": 1.0
+          },
+          "gst_rate": {
+            "value": 5.0,
+            "confidence": 1.0
+          },
+          "cgst": {
+            "value": null,
+            "confidence": 0.0
+          },
+          "sgst": {
+            "value": null,
+            "confidence": 0.0
+          },
+          "igst": {
+            "value": null,
+            "confidence": 0.0
+          },
+          "line_total": {
+            "value": 9862.76,
+            "confidence": 1.0
+          }
+        }
+      ]
+    },
+    "tokens_in": 1329,
+    "tokens_out": 1358,
+    "latency_s": 10.136,
+    "from_cache": false
+  },
+  {
+    "bill_id": "BILL-006",
+    "pdf_filename": "bill_006.pdf",
+    "file_hash": "9977c7db111a0729cf4374e29c5c8129e21a3dfce5738cab423ea31f55e61ce3",
+    "mode": "image",
+    "model_name": "gemini-2.5-flash",
+    "extracted": {
+      "invoice_number": {
+        "value": "INV-2606-0006",
+        "confidence": 0.98
+      },
+      "bill_date": {
+        "value": "2026-06-05",
+        "confidence": 0.98
+      },
+      "due_date": {
+        "value": "2026-06-20",
+        "confidence": 0.98
+      },
+      "supplier_name": {
+        "value": "Surya Packaging Supplies",
+        "confidence": 0.98
+      },
+      "supplier_gstin": {
+        "value": "07FGYQP1713U9ZW",
+        "confidence": 0.98
+      },
+      "buyer_gstin": {
+        "value": "33AABCS1429B1Z1",
+        "confidence": 0.98
+      },
+      "subtotal": {
+        "value": 29003.63,
+        "confidence": 0.98
+      },
+      "cgst_total": {
+        "value": 1045.39,
+        "confidence": 0.98
+      },
+      "sgst_total": {
+        "value": 1045.38,
+        "confidence": 0.98
+      },
+      "igst_total": {
+        "value": null,
+        "confidence": 0.9
+      },
+      "tax_total": {
+        "value": 2090.77,
+        "confidence": 0.95
+      },
+      "grand_total": {
+        "value": 31094.4,
+        "confidence": 0.98
+      },
+      "items": [
+        {
+          "description": {
+            "value": "Toothpaste Family Pack Box",
+            "confidence": 0.98
+          },
+          "hsn_code": {
+            "value": "3306",
+            "confidence": 0.98
+          },
+          "quantity": {
+            "value": 3,
+            "confidence": 0.98
+          },
+          "unit_price": {
+            "value": 1642.53,
+            "confidence": 0.98
+          },
+          "taxable_value": {
+            "value": 4927.59,
+            "confidence": 0.98
+          },
+          "gst_rate": {
+            "value": 18.0,
+            "confidence": 0.98
+          },
+          "cgst": {
+            "value": null,
+            "confidence": 0.9
+          },
+          "sgst": {
+            "value": null,
+            "confidence": 0.9
+          },
+          "igst": {
+            "value": null,
+            "confidence": 0.9
+          },
+          "line_total": {
+            "value": 5814.56,
+            "confidence": 0.98
+          }
+        },
+        {
+          "description": {
+            "value": "Toor Dal Premium 30kg",
+            "confidence": 0.98
+          },
+          "hsn_code": {
+            "value": "0713",
+            "confidence": 0.98
+          },
+          "quantity": {
+            "value": 6,
+            "confidence": 0.98
+          },
+          "unit_price": {
+            "value": 3642.93,
+            "confidence": 0.98
+          },
+          "taxable_value": {
+            "value": 21857.58,
+            "confidence": 0.98
+          },
+          "gst_rate": {
+            "value": 5.0,
+            "confidence": 0.98
+          },
+          "cgst": {
+            "value": null,
+            "confidence": 0.9
+          },
+          "sgst": {
+            "value": null,
+            "confidence": 0.9
+          },
+          "igst": {
+            "value": null,
+            "confidence": 0.9
+          },
+          "line_total": {
+            "value": 22950.46,
+            "confidence": 0.98
+          }
+        },
+        {
+          "description": {
+            "value": "Refined Sunflower Oil 15L",
+            "confidence": 0.98
+          },
+          "hsn_code": {
+            "value": "1512",
+            "confidence": 0.98
+          },
+          "quantity": {
+            "value": 1,
+            "confidence": 0.98
+          },
+          "unit_price": {
+            "value": 2218.46,
+            "confidence": 0.98
+          },
+          "taxable_value": {
+            "value": 2218.46,
+            "confidence": 0.98
+          },
+          "gst_rate": {
+            "value": 5.0,
+            "confidence": 0.98
+          },
+          "cgst": {
+            "value": null,
+            "confidence": 0.9
+          },
+          "sgst": {
+            "value": null,
+            "confidence": 0.9
+          },
+          "igst": {
+            "value": null,
+            "confidence": 0.9
+          },
+          "line_total": {
+            "value": 2329.38,
+            "confidence": 0.98
+          }
+        }
+      ]
+    },
+    "tokens_in": 1329,
+    "tokens_out": 1392,
+    "latency_s": 7.287,
+    "from_cache": false
+  },
+  {
+    "bill_id": "BILL-007",
+    "pdf_filename": "bill_007.pdf",
+    "file_hash": "a544da9235140f86762fd9f4a541673e5354cdaaf53a266b0792ade26d5d99e0",
+    "mode": "image",
+    "model_name": "gemini-2.5-flash",
+    "extracted": {
+      "invoice_number": {
+        "value": "INV-2604-0007",
+        "confidence": 0.95
+      },
+      "bill_date": {
+        "value": "2026-04-29",
+        "confidence": 0.95
+      },
+      "due_date": {
+        "value": "2026-05-06",
+        "confidence": 0.95
+      },
+      "supplier_name": {
+        "value": "VINDHYA BEVERAGES PVT LTD",
+        "confidence": 0.95
+      },
+      "supplier_gstin": {
+        "value": "24FITBV8409S6ZH",
+        "confidence": 0.95
+      },
+      "buyer_gstin": {
+        "value": null,
+        "confidence": 0.0
+      },
+      "subtotal": {
+        "value": 10990.5,
+        "confidence": 0.95
+      },
+      "cgst_total": {
+        "value": 0.0,
+        "confidence": 0.95
+      },
+      "sgst_total": {
+        "value": 0.0,
+        "confidence": 0.95
+      },
+      "igst_total": {
+        "value": 549.53,
+        "confidence": 0.95
+      },
+      "tax_total": {
+        "value": 549.53,
+        "confidence": 0.95
+      },
+      "grand_total": {
+        "value": 11540.03,
+        "confidence": 0.95
+      },
+      "items": [
+        {
+          "description": {
+            "value": "Toor Dal Premium 30kg",
+            "confidence": 0.95
+          },
+          "hsn_code": {
+            "value": "0713",
+            "confidence": 0.95
+          },
+          "quantity": {
+            "value": 1,
+            "confidence": 0.95
+          },
+          "unit_price": {
+            "value": 3508.14,
+            "confidence": 0.95
+          },
+          "taxable_value": {
+            "value": 3508.14,
+            "confidence": 0.95
+          },
+          "gst_rate": {
+            "value": 5.0,
+            "confidence": 0.95
+          },
+          "cgst": {
+            "value": null,
+            "confidence": 0.0
+          },
+          "sgst": {
+            "value": null,
+            "confidence": 0.0
+          },
+          "igst": {
+            "value": null,
+            "confidence": 0.0
+          },
+          "line_total": {
+            "value": 3683.55,
+            "confidence": 0.95
+          }
+        },
+        {
+          "description": {
+            "value": "Basmati Rice 25kg Bag",
+            "confidence": 0.95
+          },
+          "hsn_code": {
+            "value": "1006",
+            "confidence": 0.95
+          },
+          "quantity": {
+            "value": 4,
+            "confidence": 0.95
+          },
+          "unit_price": {
+            "value": 1870.59,
+            "confidence": 0.95
+          },
+          "taxable_value": {
+            "value": 7482.36,
+            "confidence": 0.95
+          },
+          "gst_rate": {
+            "value": 5.0,
+            "confidence": 0.95
+          },
+          "cgst": {
+            "value": null,
+            "confidence": 0.0
+          },
+          "sgst": {
+            "value": null,
+            "confidence": 0.0
+          },
+          "igst": {
+            "value": null,
+            "confidence": 0.0
+          },
+          "line_total": {
+            "value": 7856.48,
+            "confidence": 0.95
+          }
+        }
+      ]
+    },
+    "tokens_in": 1329,
+    "tokens_out": 1066,
+    "latency_s": 10.201,
+    "from_cache": false
+  },
+  {
+    "bill_id": "BILL-008",
+    "pdf_filename": "bill_008.pdf",
+    "file_hash": "d1762f1cb5a306ee2788027c011a49c70c4ecb5638a9e912b43084274bd5bfed",
+    "mode": "image",
+    "model_name": "gemini-2.5-flash",
+    "extracted": {
+      "invoice_number": {
+        "value": "INV-2605-0008",
+        "confidence": 1.0
+      },
+      "bill_date": {
+        "value": "2026-05-24",
+        "confidence": 1.0
+      },
+      "due_date": {
+        "value": "2026-06-08",
+        "confidence": 1.0
+      },
+      "supplier_name": {
+        "value": "Annapurna Flour & Rice Mills",
+        "confidence": 1.0
+      },
+      "supplier_gstin": {
+        "value": null,
+        "confidence": 0.0
+      },
+      "buyer_gstin": {
+        "value": "27FMXQD1757N7ZY",
+        "confidence": 1.0
+      },
+      "subtotal": {
+        "value": 45916.61,
+        "confidence": 1.0
+      },
+      "cgst_total": {
+        "value": 0.0,
+        "confidence": 1.0
+      },
+      "sgst_total": {
+        "value": 0.0,
+        "confidence": 1.0
+      },
+      "igst_total": {
+        "value": 5050.31,
+        "confidence": 1.0
+      },
+      "tax_total": {
+        "value": 5050.31,
+        "confidence": 1.0
+      },
+      "grand_total": {
+        "value": 50966.92,
+        "confidence": 1.0
+      },
+      "items": [
+        {
+          "description": {
+            "value": "Ghee Pure Cow 15kg Tin",
+            "confidence": 1.0
+          },
+          "hsn_code": {
+            "value": "0405",
+            "confidence": 1.0
+          },
+          "quantity": {
+            "value": 4,
+            "confidence": 1.0
+          },
+          "unit_price": {
+            "value": 7600.31,
+            "confidence": 1.0
+          },
+          "taxable_value": {
+            "value": 30401.24,
+            "confidence": 1.0
+          },
+          "gst_rate": {
+            "value": 12.0,
+            "confidence": 1.0
+          },
+          "cgst": {
+            "value": null,
+            "confidence": 0.0
+          },
+          "sgst": {
+            "value": null,
+            "confidence": 0.0
+          },
+          "igst": {
+            "value": null,
+            "confidence": 0.0
+          },
+          "line_total": {
+            "value": 34049.39,
+            "confidence": 1.0
+          }
+        },
+        {
+          "description": {
+            "value": "Wheat Flour Atta 50kg",
+            "confidence": 1.0
+          },
+          "hsn_code": {
+            "value": "1101",
+            "confidence": 1.0
+          },
+          "quantity": {
+            "value": 6,
+            "confidence": 1.0
+          },
+          "unit_price": {
+            "value": 1782.83,
+            "confidence": 1.0
+          },
+          "taxable_value": {
+            "value": 10696.98,
+            "confidence": 1.0
+          },
+          "gst_rate": {
+            "value": 5.0,
+            "confidence": 1.0
+          },
+          "cgst": {
+            "value": null,
+            "confidence": 0.0
+          },
+          "sgst": {
+            "value": null,
+            "confidence": 0.0
+          },
+          "igst": {
+            "value": null,
+            "confidence": 0.0
+          },
+          "line_total": {
+            "value": 11231.83,
+            "confidence": 1.0
+          }
+        },
+        {
+          "description": {
+            "value": "Biscuits Assorted Carton",
+            "confidence": 1.0
+          },
+          "hsn_code": {
+            "value": "1905",
+            "confidence": 1.0
+          },
+          "quantity": {
+            "value": 1,
+            "confidence": 1.0
+          },
+          "unit_price": {
+            "value": 986.73,
+            "confidence": 1.0
+          },
+          "taxable_value": {
+            "value": 986.73,
+            "confidence": 1.0
+          },
+          "gst_rate": {
+            "value": 18.0,
+            "confidence": 1.0
+          },
+          "cgst": {
+            "value": null,
+            "confidence": 0.0
+          },
+          "sgst": {
+            "value": null,
+            "confidence": 0.0
+          },
+          "igst": {
+            "value": null,
+            "confidence": 0.0
+          },
+          "line_total": {
+            "value": 1164.34,
+            "confidence": 1.0
+          }
+        },
+        {
+          "description": {
+            "value": "Toilet Soap Case (72 pcs)",
+            "confidence": 1.0
+          },
+          "hsn_code": {
+            "value": "3401",
+            "confidence": 1.0
+          },
+          "quantity": {
+            "value": 2,
+            "confidence": 1.0
+          },
+          "unit_price": {
+            "value": 1915.83,
+            "confidence": 1.0
+          },
+          "taxable_value": {
+            "value": 3831.66,
+            "confidence": 1.0
+          },
+          "gst_rate": {
+            "value": 18.0,
+            "confidence": 1.0
+          },
+          "cgst": {
+            "value": null,
+            "confidence": 0.0
+          },
+          "sgst": {
+            "value": null,
+            "confidence": 0.0
+          },
+          "igst": {
+            "value": null,
+            "confidence": 0.0
+          },
+          "line_total": {
+            "value": 4521.36,
+            "confidence": 1.0
+          }
+        }
+      ]
+    },
+    "tokens_in": 1329,
+    "tokens_out": 1659,
+    "latency_s": 6.355,
+    "from_cache": false
+  },
+  {
+    "bill_id": "BILL-009",
+    "pdf_filename": "bill_009.pdf",
+    "file_hash": "5eb025b7f1dc15b1ce2b5275f4ead62d4ecd29921432782eda3224abe6d33cdf",
+    "mode": "image",
+    "model_name": "gemini-2.5-flash",
+    "extracted": {
+      "invoice_number": {
+        "value": "INV-2606-0009",
+        "confidence": 1.0
+      },
+      "bill_date": {
+        "value": "2026-06-11",
+        "confidence": 1.0
+      },
+      "due_date": {
+        "value": "2026-06-18",
+        "confidence": 1.0
+      },
+      "supplier_name": {
+        "value": "Bharat Dairy & Foods",
+        "confidence": 1.0
+      },
+      "supplier_gstin": {
+        "value": "29JZDMT8116T2Z6",
+        "confidence": 1.0
+      },
+      "buyer_gstin": {
+        "value": "33AABCS1429B1Z1",
+        "confidence": 1.0
+      },
+      "subtotal": {
+        "value": 16346.56,
+        "confidence": 1.0
+      },
+      "cgst_total": {
+        "value": null,
+        "confidence": 1.0
+      },
+      "sgst_total": {
+        "value": null,
+        "confidence": 1.0
+      },
+      "igst_total": {
+        "value": 2366.53,
+        "confidence": 1.0
+      },
+      "tax_total": {
+        "value": 2366.53,
+        "confidence": 1.0
+      },
+      "grand_total": {
+        "value": 18713.09,
+        "confidence": 1.0
+      },
+      "items": [
+        {
+          "description": {
+            "value": "Refined Sunflower Oil 15L",
+            "confidence": 1.0
+          },
+          "hsn_code": {
+            "value": "1512",
+            "confidence": 1.0
+          },
+          "quantity": {
+            "value": 2,
+            "confidence": 1.0
+          },
+          "unit_price": {
+            "value": 2214.8,
+            "confidence": 1.0
+          },
+          "taxable_value": {
+            "value": 4429.6,
+            "confidence": 1.0
+          },
+          "gst_rate": {
+            "value": 5.0,
+            "confidence": 1.0
+          },
+          "cgst": {
+            "value": null,
+            "confidence": 1.0
+          },
+          "sgst": {
+            "value": null,
+            "confidence": 1.0
+          },
+          "igst": {
+            "value": null,
+            "confidence": 1.0
+          },
+          "line_total": {
+            "value": 4651.08,
+            "confidence": 1.0
+          }
+        },
+        {
+          "description": {
+            "value": "Toilet Soap Case (72 pcs)",
+            "confidence": 1.0
+          },
+          "hsn_code": {
+            "value": "3401",
+            "confidence": 1.0
+          },
+          "quantity": {
+            "value": 6,
+            "confidence": 1.0
+          },
+          "unit_price": {
+            "value": 1986.16,
+            "confidence": 1.0
+          },
+          "taxable_value": {
+            "value": 11916.96,
+            "confidence": 1.0
+          },
+          "gst_rate": {
+            "value": 18.0,
+            "confidence": 1.0
+          },
+          "cgst": {
+            "value": null,
+            "confidence": 1.0
+          },
+          "sgst": {
+            "value": null,
+            "confidence": 1.0
+          },
+          "igst": {
+            "value": null,
+            "confidence": 1.0
+          },
+          "line_total": {
+            "value": 14062.01,
+            "confidence": 1.0
+          }
+        }
+      ]
+    },
+    "tokens_in": 1329,
+    "tokens_out": 1049,
+    "latency_s": 11.308,
+    "from_cache": false
+  },
+  {
+    "bill_id": "BILL-010",
+    "pdf_filename": "bill_010.pdf",
+    "file_hash": "dedb9c9c00365adf3ab5d576b4572868e88817639fd80c1e739437f1a8584f02",
+    "mode": "image",
+    "model_name": "gemini-2.5-flash",
+    "extracted": {
+      "invoice_number": {
+        "value": "INV-2606-0010",
+        "confidence": 0.99
+      },
+      "bill_date": {
+        "value": "2026-06-18",
+        "confidence": 0.99
+      },
+      "due_date": {
+        "value": "2026-07-03",
+        "confidence": 0.99
+      },
+      "supplier_name": {
+        "value": "Konkan Cashew & Dryfruits",
+        "confidence": 0.99
+      },
+      "supplier_gstin": {
+        "value": "33KPMG09618Y5ZN",
+        "confidence": 0.99
+      },
+      "buyer_gstin": {
+        "value": "33AABCS1429B1Z1",
+        "confidence": 0.99
+      },
+      "subtotal": {
+        "value": 15604.79,
+        "confidence": 0.99
+      },
+      "cgst_total": {
+        "value": 1335.61,
+        "confidence": 0.99
+      },
+      "sgst_total": {
+        "value": 1335.58,
+        "confidence": 0.99
+      },
+      "igst_total": {
+        "value": 0.0,
+        "confidence": 0.9
+      },
+      "tax_total": {
+        "value": 2671.19,
+        "confidence": 0.99
+      },
+      "grand_total": {
+        "value": 18275.98,
+        "confidence": 0.99
+      },
+      "items": [
+        {
+          "description": {
+            "value": "Packaged Fruit Juice Case",
+            "confidence": 0.99
+          },
+          "hsn_code": {
+            "value": "2009",
+            "confidence": 0.99
+          },
+          "quantity": {
+            "value": 2,
+            "confidence": 0.99
+          },
+          "unit_price": {
+            "value": 1147.29,
+            "confidence": 0.99
+          },
+          "taxable_value": {
+            "value": 2294.58,
+            "confidence": 0.99
+          },
+          "gst_rate": {
+            "value": 12.0,
+            "confidence": 0.99
+          },
+          "cgst": {
+            "value": 137.67,
+            "confidence": 0.9
+          },
+          "sgst": {
+            "value": 137.67,
+            "confidence": 0.9
+          },
+          "igst": {
+            "value": 0.0,
+            "confidence": 0.9
+          },
+          "line_total": {
+            "value": 2569.93,
+            "confidence": 0.99
+          }
+        },
+        {
+          "description": {
+            "value": "Biscuits Assorted Carton",
+            "confidence": 0.99
+          },
+          "hsn_code": {
+            "value": "1905",
+            "confidence": 0.99
+          },
+          "quantity": {
+            "value": 4,
+            "confidence": 0.99
+          },
+          "unit_price": {
+            "value": 955.21,
+            "confidence": 0.99
+          },
+          "taxable_value": {
+            "value": 3820.84,
+            "confidence": 0.99
+          },
+          "gst_rate": {
+            "value": 18.0,
+            "confidence": 0.99
+          },
+          "cgst": {
+            "value": 343.88,
+            "confidence": 0.9
+          },
+          "sgst": {
+            "value": 343.88,
+            "confidence": 0.9
+          },
+          "igst": {
+            "value": 0.0,
+            "confidence": 0.9
+          },
+          "line_total": {
+            "value": 4508.59,
+            "confidence": 0.99
+          }
+        },
+        {
+          "description": {
+            "value": "Toothpaste Family Pack Box",
+            "confidence": 0.99
+          },
+          "hsn_code": {
+            "value": "3306",
+            "confidence": 0.99
+          },
+          "quantity": {
+            "value": 2,
+            "confidence": 0.99
+          },
+          "unit_price": {
+            "value": 1695.74,
+            "confidence": 0.99
+          },
+          "taxable_value": {
+            "value": 3391.48,
+            "confidence": 0.99
+          },
+          "gst_rate": {
+            "value": 18.0,
+            "confidence": 0.99
+          },
+          "cgst": {
+            "value": 305.23,
+            "confidence": 0.9
+          },
+          "sgst": {
+            "value": 305.23,
+            "confidence": 0.9
+          },
+          "igst": {
+            "value": 0.0,
+            "confidence": 0.9
+          },
+          "line_total": {
+            "value": 4001.95,
+            "confidence": 0.99
+          }
+        },
+        {
+          "description": {
+            "value": "Toilet Soap Case (72 pcs)",
+            "confidence": 0.99
+          },
+          "hsn_code": {
+            "value": "3401",
+            "confidence": 0.99
+          },
+          "quantity": {
+            "value": 3,
+            "confidence": 0.99
+          },
+          "unit_price": {
+            "value": 2032.63,
+            "confidence": 0.99
+          },
+          "taxable_value": {
+            "value": 6097.89,
+            "confidence": 0.99
+          },
+          "gst_rate": {
+            "value": 18.0,
+            "confidence": 0.99
+          },
+          "cgst": {
+            "value": 548.81,
+            "confidence": 0.9
+          },
+          "sgst": {
+            "value": 548.8,
+            "confidence": 0.9
+          },
+          "igst": {
+            "value": 0.0,
+            "confidence": 0.9
+          },
+          "line_total": {
+            "value": 7195.51,
+            "confidence": 0.99
+          }
+        }
+      ]
+    },
+    "tokens_in": 1329,
+    "tokens_out": 1766,
+    "latency_s": 10.108,
+    "from_cache": false
+  },
+  {
+    "bill_id": "BILL-011",
+    "pdf_filename": "bill_011.pdf",
+    "file_hash": "94f64d1e783c0d192e3610f9fb0b929e7a3414b3ddc18e3a1c50aaebbaa6d021",
+    "mode": "image",
+    "model_name": "gemini-2.5-flash",
+    "extracted": {
+      "invoice_number": {
+        "value": "INV-2605-0011",
+        "confidence": 1.0
+      },
+      "bill_date": {
+        "value": "2026-05-01",
+        "confidence": 1.0
+      },
+      "due_date": {
+        "value": "2026-05-08",
+        "confidence": 1.0
+      },
+      "supplier_name": {
+        "value": "SHAKTI DETERGENT & HOMECARE",
+        "confidence": 1.0
+      },
+      "supplier_gstin": {
+        "value": "07TIHEA7797Q2ZH",
+        "confidence": 1.0
+      },
+      "buyer_gstin": {
+        "value": null,
+        "confidence": 0.0
+      },
+      "subtotal": {
+        "value": 11922.47,
+        "confidence": 1.0
+      },
+      "cgst_total": {
+        "value": 549.6,
+        "confidence": 1.0
+      },
+      "sgst_total": {
+        "value": 549.58,
+        "confidence": 1.0
+      },
+      "igst_total": {
+        "value": 0.0,
+        "confidence": 1.0
+      },
+      "tax_total": {
+        "value": 1099.18,
+        "confidence": 1.0
+      },
+      "grand_total": {
+        "value": 13021.65,
+        "confidence": 1.0
+      },
+      "items": [
+        {
+          "description": {
+            "value": "Toilet Soap Case (72 pcs)",
+            "confidence": 1.0
+          },
+          "hsn_code": {
+            "value": "3401",
+            "confidence": 1.0
+          },
+          "quantity": {
+            "value": 2,
+            "confidence": 1.0
+          },
+          "unit_price": {
+            "value": 1934.8,
+            "confidence": 1.0
+          },
+          "taxable_value": {
+            "value": 3869.6,
+            "confidence": 1.0
+          },
+          "gst_rate": {
+            "value": 18.0,
+            "confidence": 1.0
+          },
+          "cgst": {
+            "value": null,
+            "confidence": 0.0
+          },
+          "sgst": {
+            "value": null,
+            "confidence": 0.0
+          },
+          "igst": {
+            "value": null,
+            "confidence": 0.0
+          },
+          "line_total": {
+            "value": 4566.13,
+            "confidence": 1.0
+          }
+        },
+        {
+          "description": {
+            "value": "Refined Sunflower Oil 15L",
+            "confidence": 1.0
+          },
+          "hsn_code": {
+            "value": "1512",
+            "confidence": 1.0
+          },
+          "quantity": {
+            "value": 3,
+            "confidence": 1.0
+          },
+          "unit_price": {
+            "value": 2234.5,
+            "confidence": 1.0
+          },
+          "taxable_value": {
+            "value": 6703.5,
+            "confidence": 1.0
+          },
+          "gst_rate": {
+            "value": 5.0,
+            "confidence": 1.0
+          },
+          "cgst": {
+            "value": null,
+            "confidence": 0.0
+          },
+          "sgst": {
+            "value": null,
+            "confidence": 0.0
+          },
+          "igst": {
+            "value": null,
+            "confidence": 0.0
+          },
+          "line_total": {
+            "value": 7038.68,
+            "confidence": 1.0
+          }
+        },
+        {
+          "description": {
+            "value": "Assam CTC Tea 5kg Pack",
+            "confidence": 1.0
+          },
+          "hsn_code": {
+            "value": "0902",
+            "confidence": 1.0
+          },
+          "quantity": {
+            "value": 1,
+            "confidence": 1.0
+          },
+          "unit_price": {
+            "value": 1349.37,
+            "confidence": 1.0
+          },
+          "taxable_value": {
+            "value": 1349.37,
+            "confidence": 1.0
+          },
+          "gst_rate": {
+            "value": 5.0,
+            "confidence": 1.0
+          },
+          "cgst": {
+            "value": null,
+            "confidence": 0.0
+          },
+          "sgst": {
+            "value": null,
+            "confidence": 0.0
+          },
+          "igst": {
+            "value": null,
+            "confidence": 0.0
+          },
+          "line_total": {
+            "value": 1416.84,
+            "confidence": 1.0
+          }
+        }
+      ]
+    },
+    "tokens_in": 1329,
+    "tokens_out": 1348,
+    "latency_s": 4.266,
+    "from_cache": false
+  },
+  {
+    "bill_id": "BILL-012",
+    "pdf_filename": "bill_012.pdf",
+    "file_hash": "291dd79a3a24c4af7ba13cb67468de203fcdc415a7c6981842eb76d18f0c0c8a",
+    "mode": "image",
+    "model_name": "gemini-2.5-flash",
+    "extracted": {
+      "invoice_number": {
+        "value": "INV-2606-0012",
+        "confidence": 1.0
+      },
+      "bill_date": {
+        "value": "2026-06-30",
+        "confidence": 1.0
+      },
+      "due_date": {
+        "value": "2026-07-15",
+        "confidence": 1.0
+      },
+      "supplier_name": {
+        "value": "Nandi Tea & Coffee House",
+        "confidence": 1.0
+      },
+      "supplier_gstin": {
+        "value": "24WHQPD7575A6ZN",
+        "confidence": 1.0
+      },
+      "buyer_gstin": {
+        "value": null,
+        "confidence": 0.0
+      },
+      "subtotal": {
+        "value": 12262.2,
+        "confidence": 1.0
+      },
+      "cgst_total": {
+        "value": 0.0,
+        "confidence": 1.0
+      },
+      "sgst_total": {
+        "value": 0.0,
+        "confidence": 1.0
+      },
+      "igst_total": {
+        "value": 1108.11,
+        "confidence": 1.0
+      },
+      "tax_total": {
+        "value": 1108.11,
+        "confidence": 1.0
+      },
+      "grand_total": {
+        "value": 13370.31,
+        "confidence": 1.0
+      },
+      "items": [
+        {
+          "description": {
+            "value": "Refined Sunflower Oil 15L",
+            "confidence": 1.0
+          },
+          "hsn_code": {
+            "value": "1512",
+            "confidence": 1.0
+          },
+          "quantity": {
+            "value": 4,
+            "confidence": 1.0
+          },
+          "unit_price": {
+            "value": 2113.64,
+            "confidence": 1.0
+          },
+          "taxable_value": {
+            "value": 8454.56,
+            "confidence": 1.0
+          },
+          "gst_rate": {
+            "value": 5.0,
+            "confidence": 1.0
+          },
+          "cgst": {
+            "value": null,
+            "confidence": 0.0
+          },
+          "sgst": {
+            "value": null,
+            "confidence": 0.0
+          },
+          "igst": {
+            "value": null,
+            "confidence": 0.0
+          },
+          "line_total": {
+            "value": 8877.29,
+            "confidence": 1.0
+          }
+        },
+        {
+          "description": {
+            "value": "Biscuits Assorted Carton",
+            "confidence": 1.0
+          },
+          "hsn_code": {
+            "value": "1905",
+            "confidence": 1.0
+          },
+          "quantity": {
+            "value": 4,
+            "confidence": 1.0
+          },
+          "unit_price": {
+            "value": 951.91,
+            "confidence": 1.0
+          },
+          "taxable_value": {
+            "value": 3807.64,
+            "confidence": 1.0
+          },
+          "gst_rate": {
+            "value": 18.0,
+            "confidence": 1.0
+          },
+          "cgst": {
+            "value": null,
+            "confidence": 0.0
+          },
+          "sgst": {
+            "value": null,
+            "confidence": 0.0
+          },
+          "igst": {
+            "value": null,
+            "confidence": 0.0
+          },
+          "line_total": {
+            "value": 4493.02,
+            "confidence": 1.0
+          }
+        }
+      ]
+    },
+    "tokens_in": 1329,
+    "tokens_out": 1037,
+    "latency_s": 7.531,
+    "from_cache": false
+  },
+  {
+    "bill_id": "BILL-013",
+    "pdf_filename": "bill_013.pdf",
+    "file_hash": "4e13dbfdc1e51a1b18a8defbb7002a36d34c4a278e06471e7cf3928c6337c4b9",
+    "mode": "image",
+    "model_name": "gemini-2.5-flash",
+    "extracted": {
+      "invoice_number": {
+        "value": "INV-2605-0109",
+        "confidence": 1.0
+      },
+      "bill_date": {
+        "value": "2026-05-25",
+        "confidence": 1.0
+      },
+      "due_date": {
+        "value": "2026-06-01",
+        "confidence": 1.0
+      },
+      "supplier_name": {
+        "value": "Bharat Dairy & Foods",
+        "confidence": 1.0
+      },
+      "supplier_gstin": {
+        "value": "29JZDMT8116T2Z6",
+        "confidence": 1.0
+      },
+      "buyer_gstin": {
+        "value": "33AABCS1429B1Z1",
+        "confidence": 1.0
+      },
+      "subtotal": {
+        "value": 20182.56,
+        "confidence": 1.0
+      },
+      "cgst_total": {
+        "value": 0.0,
+        "confidence": 1.0
+      },
+      "sgst_total": {
+        "value": 0.0,
+        "confidence": 1.0
+      },
+      "igst_total": {
+        "value": 2690.25,
+        "confidence": 1.0
+      },
+      "tax_total": {
+        "value": 2690.25,
+        "confidence": 1.0
+      },
+      "grand_total": {
+        "value": 22872.81,
+        "confidence": 1.0
+      },
+      "items": [
+        {
+          "description": {
+            "value": "Ghee Pure Cow 15kg Tin",
+            "confidence": 1.0
+          },
+          "hsn_code": {
+            "value": "0405",
+            "confidence": 1.0
+          },
+          "quantity": {
+            "value": 2,
+            "confidence": 1.0
+          },
+          "unit_price": {
+            "value": 7855.12,
+            "confidence": 1.0
+          },
+          "taxable_value": {
+            "value": 15710.24,
+            "confidence": 1.0
+          },
+          "gst_rate": {
+            "value": 12.0,
+            "confidence": 1.0
+          },
+          "cgst": {
+            "value": null,
+            "confidence": 1.0
+          },
+          "sgst": {
+            "value": null,
+            "confidence": 1.0
+          },
+          "igst": {
+            "value": null,
+            "confidence": 1.0
+          },
+          "line_total": {
+            "value": 17595.47,
+            "confidence": 1.0
+          }
+        },
+        {
+          "description": {
+            "value": "Detergent Powder 25kg",
+            "confidence": 1.0
+          },
+          "hsn_code": {
+            "value": "3402",
+            "confidence": 1.0
+          },
+          "quantity": {
+            "value": 2,
+            "confidence": 1.0
+          },
+          "unit_price": {
+            "value": 2236.16,
+            "confidence": 1.0
+          },
+          "taxable_value": {
+            "value": 4472.32,
+            "confidence": 1.0
+          },
+          "gst_rate": {
+            "value": 18.0,
+            "confidence": 1.0
+          },
+          "cgst": {
+            "value": null,
+            "confidence": 1.0
+          },
+          "sgst": {
+            "value": null,
+            "confidence": 1.0
+          },
+          "igst": {
+            "value": null,
+            "confidence": 1.0
+          },
+          "line_total": {
+            "value": 5277.34,
+            "confidence": 1.0
+          }
+        }
+      ]
+    },
+    "tokens_in": 1329,
+    "tokens_out": 1058,
+    "latency_s": 8.235,
+    "from_cache": false
+  },
+  {
+    "bill_id": "BILL-014",
+    "pdf_filename": "bill_014.pdf",
+    "file_hash": "8c1eda495b28f35907cbd64baadf05b15b1f73680e1dbfe81883cbb9921faaf8",
+    "mode": "image",
+    "model_name": "gemini-2.5-flash",
+    "extracted": {
+      "invoice_number": {
+        "value": "INV-2607-0014",
+        "confidence": 0.95
+      },
+      "bill_date": {
+        "value": "2026-07-25",
+        "confidence": 0.95
+      },
+      "due_date": {
+        "value": "2026-08-09",
+        "confidence": 0.95
+      },
+      "supplier_name": {
+        "value": "Meenakshi Provisions Co.",
+        "confidence": 0.95
+      },
+      "supplier_gstin": {
+        "value": "29VZNDR9156G9ZF",
+        "confidence": 0.95
+      },
+      "buyer_gstin": {
+        "value": "33AABCS1429B1Z1",
+        "confidence": 0.95
+      },
+      "subtotal": {
+        "value": 47831.54,
+        "confidence": 0.95
+      },
+      "cgst_total": {
+        "value": 0.0,
+        "confidence": 0.95
+      },
+      "sgst_total": {
+        "value": 0.0,
+        "confidence": 0.95
+      },
+      "igst_total": {
+        "value": 5964.54,
+        "confidence": 0.95
+      },
+      "tax_total": {
+        "value": 5964.54,
+        "confidence": 0.95
+      },
+      "grand_total": {
+        "value": 53796.08,
+        "confidence": 0.95
+      },
+      "items": [
+        {
+          "description": {
+            "value": "Toothpaste Family Pack Box",
+            "confidence": 0.95
+          },
+          "hsn_code": {
+            "value": "3306",
+            "confidence": 0.95
+          },
+          "quantity": {
+            "value": 4,
+            "confidence": 0.95
+          },
+          "unit_price": {
+            "value": 1558.97,
+            "confidence": 0.95
+          },
+          "taxable_value": {
+            "value": 6235.88,
+            "confidence": 0.95
+          },
+          "gst_rate": {
+            "value": 18.0,
+            "confidence": 0.95
+          },
+          "cgst": {
+            "value": null,
+            "confidence": 0.0
+          },
+          "sgst": {
+            "value": null,
+            "confidence": 0.0
+          },
+          "igst": {
+            "value": null,
+            "confidence": 0.0
+          },
+          "line_total": {
+            "value": 7358.34,
+            "confidence": 0.95
+          }
+        },
+        {
+          "description": {
+            "value": "Basmati Rice 25kg Bag",
+            "confidence": 0.95
+          },
+          "hsn_code": {
+            "value": "1006",
+            "confidence": 0.95
+          },
+          "quantity": {
+            "value": 3,
+            "confidence": 0.95
+          },
+          "unit_price": {
+            "value": 1812.74,
+            "confidence": 0.95
+          },
+          "taxable_value": {
+            "value": 5438.22,
+            "confidence": 0.95
+          },
+          "gst_rate": {
+            "value": 5.0,
+            "confidence": 0.95
+          },
+          "cgst": {
+            "value": null,
+            "confidence": 0.0
+          },
+          "sgst": {
+            "value": null,
+            "confidence": 0.0
+          },
+          "igst": {
+            "value": null,
+            "confidence": 0.0
+          },
+          "line_total": {
+            "value": 5710.13,
+            "confidence": 0.95
+          }
+        },
+        {
+          "description": {
+            "value": "Ghee Pure Cow 15kg Tin",
+            "confidence": 0.95
+          },
+          "hsn_code": {
+            "value": "0405",
+            "confidence": 0.95
+          },
+          "quantity": {
+            "value": 4,
+            "confidence": 0.95
+          },
+          "unit_price": {
+            "value": 8075.69,
+            "confidence": 0.95
+          },
+          "taxable_value": {
+            "value": 32302.76,
+            "confidence": 0.95
+          },
+          "gst_rate": {
+            "value": 12.0,
+            "confidence": 0.95
+          },
+          "cgst": {
+            "value": null,
+            "confidence": 0.0
+          },
+          "sgst": {
+            "value": null,
+            "confidence": 0.0
+          },
+          "igst": {
+            "value": null,
+            "confidence": 0.0
+          },
+          "line_total": {
+            "value": 36179.09,
+            "confidence": 0.95
+          }
+        },
+        {
+          "description": {
+            "value": "Biscuits Assorted Carton",
+            "confidence": 0.95
+          },
+          "hsn_code": {
+            "value": "1905",
+            "confidence": 0.95
+          },
+          "quantity": {
+            "value": 4,
+            "confidence": 0.95
+          },
+          "unit_price": {
+            "value": 963.67,
+            "confidence": 0.95
+          },
+          "taxable_value": {
+            "value": 3854.68,
+            "confidence": 0.95
+          },
+          "gst_rate": {
+            "value": 18.0,
+            "confidence": 0.95
+          },
+          "cgst": {
+            "value": null,
+            "confidence": 0.0
+          },
+          "sgst": {
+            "value": null,
+            "confidence": 0.0
+          },
+          "igst": {
+            "value": null,
+            "confidence": 0.0
+          },
+          "line_total": {
+            "value": 4548.52,
+            "confidence": 0.95
+          }
+        }
+      ]
+    },
+    "tokens_in": 1329,
+    "tokens_out": 1708,
+    "latency_s": 7.549,
+    "from_cache": false
+  },
+  {
+    "bill_id": "BILL-015",
+    "pdf_filename": "bill_015.pdf",
+    "file_hash": "e9b3cf847a3389ad7846eec12eaec0c78f1a8975859f139570010fe722913b57",
+    "mode": "image",
+    "model_name": "gemini-2.5-flash",
+    "extracted": {
+      "invoice_number": {
+        "value": "INV-2607-0015",
+        "confidence": 1.0
+      },
+      "bill_date": {
+        "value": "2026-07-04",
+        "confidence": 1.0
+      },
+      "due_date": {
+        "value": "2026-07-11",
+        "confidence": 1.0
+      },
+      "supplier_name": {
+        "value": "PATEL MASALA & CONDIMENTS",
+        "confidence": 1.0
+      },
+      "supplier_gstin": {
+        "value": "33TRSKR3842C6ZA",
+        "confidence": 1.0
+      },
+      "buyer_gstin": {
+        "value": null,
+        "confidence": 0.0
+      },
+      "subtotal": {
+        "value": 42185.3,
+        "confidence": 1.0
+      },
+      "cgst_total": {
+        "value": 2654.42,
+        "confidence": 1.0
+      },
+      "sgst_total": {
+        "value": 2654.4,
+        "confidence": 1.0
+      },
+      "igst_total": {
+        "value": 0.0,
+        "confidence": 1.0
+      },
+      "tax_total": {
+        "value": 5308.82,
+        "confidence": 1.0
+      },
+      "grand_total": {
+        "value": 47494.12,
+        "confidence": 1.0
+      },
+      "items": [
+        {
+          "description": {
+            "value": "Ghee Pure Cow 15kg Tin",
+            "confidence": 1.0
+          },
+          "hsn_code": {
+            "value": "0405",
+            "confidence": 1.0
+          },
+          "quantity": {
+            "value": 3,
+            "confidence": 1.0
+          },
+          "unit_price": {
+            "value": 7749.95,
+            "confidence": 1.0
+          },
+          "taxable_value": {
+            "value": 23249.85,
+            "confidence": 1.0
+          },
+          "gst_rate": {
+            "value": 12.0,
+            "confidence": 1.0
+          },
+          "cgst": {
+            "value": null,
+            "confidence": 0.0
+          },
+          "sgst": {
+            "value": null,
+            "confidence": 0.0
+          },
+          "igst": {
+            "value": null,
+            "confidence": 0.0
+          },
+          "line_total": {
+            "value": 26039.83,
+            "confidence": 1.0
+          }
+        },
+        {
+          "description": {
+            "value": "Wheat Flour Atta 50kg",
+            "confidence": 1.0
+          },
+          "hsn_code": {
+            "value": "1101",
+            "confidence": 1.0
+          },
+          "quantity": {
+            "value": 1,
+            "confidence": 1.0
+          },
+          "unit_price": {
+            "value": 1730.55,
+            "confidence": 1.0
+          },
+          "taxable_value": {
+            "value": 1730.55,
+            "confidence": 1.0
+          },
+          "gst_rate": {
+            "value": 5.0,
+            "confidence": 1.0
+          },
+          "cgst": {
+            "value": null,
+            "confidence": 0.0
+          },
+          "sgst": {
+            "value": null,
+            "confidence": 0.0
+          },
+          "igst": {
+            "value": null,
+            "confidence": 0.0
+          },
+          "line_total": {
+            "value": 1817.08,
+            "confidence": 1.0
+          }
+        },
+        {
+          "description": {
+            "value": "Toilet Soap Case (72 pcs)",
+            "confidence": 1.0
+          },
+          "hsn_code": {
+            "value": "3401",
+            "confidence": 1.0
+          },
+          "quantity": {
+            "value": 6,
+            "confidence": 1.0
+          },
+          "unit_price": {
+            "value": 2015.47,
+            "confidence": 1.0
+          },
+          "taxable_value": {
+            "value": 12092.82,
+            "confidence": 1.0
+          },
+          "gst_rate": {
+            "value": 18.0,
+            "confidence": 1.0
+          },
+          "cgst": {
+            "value": null,
+            "confidence": 0.0
+          },
+          "sgst": {
+            "value": null,
+            "confidence": 0.0
+          },
+          "igst": {
+            "value": null,
+            "confidence": 0.0
+          },
+          "line_total": {
+            "value": 14269.53,
+            "confidence": 1.0
+          }
+        },
+        {
+          "description": {
+            "value": "Coriander & Chilli Masala",
+            "confidence": 1.0
+          },
+          "hsn_code": {
+            "value": "0910",
+            "confidence": 1.0
+          },
+          "quantity": {
+            "value": 4,
+            "confidence": 1.0
+          },
+          "unit_price": {
+            "value": 1278.02,
+            "confidence": 1.0
+          },
+          "taxable_value": {
+            "value": 5112.08,
+            "confidence": 1.0
+          },
+          "gst_rate": {
+            "value": 5.0,
+            "confidence": 1.0
+          },
+          "cgst": {
+            "value": null,
+            "confidence": 0.0
+          },
+          "sgst": {
+            "value": null,
+            "confidence": 0.0
+          },
+          "igst": {
+            "value": null,
+            "confidence": 0.0
+          },
+          "line_total": {
+            "value": 5367.68,
+            "confidence": 1.0
+          }
+        }
+      ]
+    },
+    "tokens_in": 1329,
+    "tokens_out": 1666,
+    "latency_s": 11.186,
+    "from_cache": false
+  },
+  {
+    "bill_id": "BILL-016",
+    "pdf_filename": "bill_016.pdf",
+    "file_hash": "be8d6e555d96023d62228efa2251dc3a458369ecee52378916af5b488b3270ab",
+    "mode": "image",
+    "model_name": "gemini-2.5-flash",
+    "extracted": {
+      "invoice_number": {
+        "value": "INV-2606-0016",
+        "confidence": 1.0
+      },
+      "bill_date": {
+        "value": "2026-06-19",
+        "confidence": 1.0
+      },
+      "due_date": {
+        "value": "2026-07-04",
+        "confidence": 1.0
+      },
+      "supplier_name": {
+        "value": "Capital Paper & Stationery",
+        "confidence": 1.0
+      },
+      "supplier_gstin": {
+        "value": "07AOPAS0003Q4ZB",
+        "confidence": 1.0
+      },
+      "buyer_gstin": {
+        "value": null,
+        "confidence": 0.0
+      },
+      "subtotal": {
+        "value": 25212.05,
+        "confidence": 1.0
+      },
+      "cgst_total": {
+        "value": 0.0,
+        "confidence": 1.0
+      },
+      "sgst_total": {
+        "value": 0.0,
+        "confidence": 1.0
+      },
+      "igst_total": {
+        "value": 3710.33,
+        "confidence": 1.0
+      },
+      "tax_total": {
+        "value": 3710.33,
+        "confidence": 1.0
+      },
+      "grand_total": {
+        "value": 28922.38,
+        "confidence": 1.0
+      },
+      "items": [
+        {
+          "description": {
+            "value": "Basmati Rice 25kg Bag",
+            "confidence": 1.0
+          },
+          "hsn_code": {
+            "value": "1006",
+            "confidence": 1.0
+          },
+          "quantity": {
+            "value": 1,
+            "confidence": 1.0
+          },
+          "unit_price": {
+            "value": 1876.41,
+            "confidence": 1.0
+          },
+          "taxable_value": {
+            "value": 1876.41,
+            "confidence": 1.0
+          },
+          "gst_rate": {
+            "value": 5.0,
+            "confidence": 1.0
+          },
+          "cgst": {
+            "value": null,
+            "confidence": 0.0
+          },
+          "sgst": {
+            "value": null,
+            "confidence": 0.0
+          },
+          "igst": {
+            "value": null,
+            "confidence": 0.0
+          },
+          "line_total": {
+            "value": 1970.23,
+            "confidence": 1.0
+          }
+        },
+        {
+          "description": {
+            "value": "Biscuits Assorted Carton",
+            "confidence": 1.0
+          },
+          "hsn_code": {
+            "value": "1905",
+            "confidence": 1.0
+          },
+          "quantity": {
+            "value": 2,
+            "confidence": 1.0
+          },
+          "unit_price": {
+            "value": 995.22,
+            "confidence": 1.0
+          },
+          "taxable_value": {
+            "value": 1990.44,
+            "confidence": 1.0
+          },
+          "gst_rate": {
+            "value": 18.0,
+            "confidence": 1.0
+          },
+          "cgst": {
+            "value": null,
+            "confidence": 0.0
+          },
+          "sgst": {
+            "value": null,
+            "confidence": 0.0
+          },
+          "igst": {
+            "value": null,
+            "confidence": 0.0
+          },
+          "line_total": {
+            "value": 2348.72,
+            "confidence": 1.0
+          }
+        },
+        {
+          "description": {
+            "value": "Ghee Pure Cow 15kg Tin",
+            "confidence": 1.0
+          },
+          "hsn_code": {
+            "value": "0405",
+            "confidence": 1.0
+          },
+          "quantity": {
+            "value": 2,
+            "confidence": 1.0
+          },
+          "unit_price": {
+            "value": 7449.22,
+            "confidence": 1.0
+          },
+          "taxable_value": {
+            "value": 14898.44,
+            "confidence": 1.0
+          },
+          "gst_rate": {
+            "value": 12.0,
+            "confidence": 1.0
+          },
+          "cgst": {
+            "value": null,
+            "confidence": 0.0
+          },
+          "sgst": {
+            "value": null,
+            "confidence": 0.0
+          },
+          "igst": {
+            "value": null,
+            "confidence": 0.0
+          },
+          "line_total": {
+            "value": 16686.25,
+            "confidence": 1.0
+          }
+        },
+        {
+          "description": {
+            "value": "Toothpaste Family Pack Box",
+            "confidence": 1.0
+          },
+          "hsn_code": {
+            "value": "3306",
+            "confidence": 1.0
+          },
+          "quantity": {
+            "value": 4,
+            "confidence": 1.0
+          },
+          "unit_price": {
+            "value": 1611.69,
+            "confidence": 1.0
+          },
+          "taxable_value": {
+            "value": 6446.76,
+            "confidence": 1.0
+          },
+          "gst_rate": {
+            "value": 18.0,
+            "confidence": 1.0
+          },
+          "cgst": {
+            "value": null,
+            "confidence": 0.0
+          },
+          "sgst": {
+            "value": null,
+            "confidence": 0.0
+          },
+          "igst": {
+            "value": null,
+            "confidence": 0.0
+          },
+          "line_total": {
+            "value": 7607.18,
+            "confidence": 1.0
+          }
+        }
+      ]
+    },
+    "tokens_in": 1329,
+    "tokens_out": 1654,
+    "latency_s": 8.076,
+    "from_cache": false
+  },
+  {
+    "bill_id": "BILL-017",
+    "pdf_filename": "bill_017.pdf",
+    "file_hash": "1a7fc8881d0cc0394d6428958614b8f2e0dc70173dc40c854a606c665509e355",
+    "mode": "image",
+    "model_name": "gemini-2.5-flash",
+    "extracted": {
+      "invoice_number": {
+        "value": "INV-2605-0017",
+        "confidence": 1.0
+      },
+      "bill_date": {
+        "value": "2026-05-06",
+        "confidence": 1.0
+      },
+      "due_date": {
+        "value": "2026-05-13",
+        "confidence": 1.0
+      },
+      "supplier_name": {
+        "value": "Western Snacks & Biscuits",
+        "confidence": 1.0
+      },
+      "supplier_gstin": {
+        "value": "24HMOSW5244D2Z4",
+        "confidence": 1.0
+      },
+      "buyer_gstin": {
+        "value": "33AABCS1429B1Z1",
+        "confidence": 1.0
+      },
+      "subtotal": {
+        "value": 9468.54,
+        "confidence": 1.0
+      },
+      "cgst_total": {
+        "value": 0.0,
+        "confidence": 1.0
+      },
+      "sgst_total": {
+        "value": 0.0,
+        "confidence": 1.0
+      },
+      "igst_total": {
+        "value": 1224.33,
+        "confidence": 1.0
+      },
+      "tax_total": {
+        "value": 1224.33,
+        "confidence": 1.0
+      },
+      "grand_total": {
+        "value": 10692.87,
+        "confidence": 1.0
+      },
+      "items": [
+        {
+          "description": {
+            "value": "Assam CTC Tea 5kg Pack",
+            "confidence": 1.0
+          },
+          "hsn_code": {
+            "value": "0902",
+            "confidence": 1.0
+          },
+          "quantity": {
+            "value": 1,
+            "confidence": 1.0
+          },
+          "unit_price": {
+            "value": 1434.86,
+            "confidence": 1.0
+          },
+          "taxable_value": {
+            "value": 1434.86,
+            "confidence": 1.0
+          },
+          "gst_rate": {
+            "value": 5.0,
+            "confidence": 1.0
+          },
+          "cgst": {
+            "value": null,
+            "confidence": 0.0
+          },
+          "sgst": {
+            "value": null,
+            "confidence": 0.0
+          },
+          "igst": {
+            "value": null,
+            "confidence": 0.0
+          },
+          "line_total": {
+            "value": 1506.6,
+            "confidence": 1.0
+          }
+        },
+        {
+          "description": {
+            "value": "Refined Sunflower Oil 15L",
+            "confidence": 1.0
+          },
+          "hsn_code": {
+            "value": "1512",
+            "confidence": 1.0
+          },
+          "quantity": {
+            "value": 1,
+            "confidence": 1.0
+          },
+          "unit_price": {
+            "value": 2257.48,
+            "confidence": 1.0
+          },
+          "taxable_value": {
+            "value": 2257.48,
+            "confidence": 1.0
+          },
+          "gst_rate": {
+            "value": 5.0,
+            "confidence": 1.0
+          },
+          "cgst": {
+            "value": null,
+            "confidence": 0.0
+          },
+          "sgst": {
+            "value": null,
+            "confidence": 0.0
+          },
+          "igst": {
+            "value": null,
+            "confidence": 0.0
+          },
+          "line_total": {
+            "value": 2370.35,
+            "confidence": 1.0
+          }
+        },
+        {
+          "description": {
+            "value": "Toilet Soap Case (72 pcs)",
+            "confidence": 1.0
+          },
+          "hsn_code": {
+            "value": "3401",
+            "confidence": 1.0
+          },
+          "quantity": {
+            "value": 3,
+            "confidence": 1.0
+          },
+          "unit_price": {
+            "value": 1925.4,
+            "confidence": 1.0
+          },
+          "taxable_value": {
+            "value": 5776.2,
+            "confidence": 1.0
+          },
+          "gst_rate": {
+            "value": 18.0,
+            "confidence": 1.0
+          },
+          "cgst": {
+            "value": null,
+            "confidence": 0.0
+          },
+          "sgst": {
+            "value": null,
+            "confidence": 0.0
+          },
+          "igst": {
+            "value": null,
+            "confidence": 0.0
+          },
+          "line_total": {
+            "value": 6815.92,
+            "confidence": 1.0
+          }
+        }
+      ]
+    },
+    "tokens_in": 1329,
+    "tokens_out": 1361,
+    "latency_s": 7.172,
+    "from_cache": false
+  },
+  {
+    "bill_id": "BILL-018",
+    "pdf_filename": "bill_018.pdf",
+    "file_hash": "6a6f6e1fd84ff0ff7e1ed144f81f6cb25aa93464de61919c83902e311abede85",
+    "mode": "image",
+    "model_name": "gemini-2.5-flash",
+    "extracted": {
+      "invoice_number": {
+        "value": "INV-2607-0018",
+        "confidence": 1.0
+      },
+      "bill_date": {
+        "value": "2026-07-31",
+        "confidence": 1.0
+      },
+      "due_date": {
+        "value": "2026-08-15",
+        "confidence": 1.0
+      },
+      "supplier_name": {
+        "value": "Malabar Coconut Products",
+        "confidence": 1.0
+      },
+      "supplier_gstin": {
+        "value": "27RJKWB6607Z2ZD",
+        "confidence": 1.0
+      },
+      "buyer_gstin": {
+        "value": "33AABCS1429B1Z1",
+        "confidence": 1.0
+      },
+      "subtotal": {
+        "value": 12136.07,
+        "confidence": 1.0
+      },
+      "cgst_total": {
+        "value": 0.0,
+        "confidence": 1.0
+      },
+      "sgst_total": {
+        "value": 0.0,
+        "confidence": 1.0
+      },
+      "igst_total": {
+        "value": 606.8,
+        "confidence": 1.0
+      },
+      "tax_total": {
+        "value": 606.8,
+        "confidence": 1.0
+      },
+      "grand_total": {
+        "value": 12742.87,
+        "confidence": 1.0
+      },
+      "items": [
+        {
+          "description": {
+            "value": "Wheat Flour Atta 50kg",
+            "confidence": 1.0
+          },
+          "hsn_code": {
+            "value": "1101",
+            "confidence": 1.0
+          },
+          "quantity": {
+            "value": 5,
+            "confidence": 1.0
+          },
+          "unit_price": {
+            "value": 1689.17,
+            "confidence": 1.0
+          },
+          "taxable_value": {
+            "value": 8445.85,
+            "confidence": 1.0
+          },
+          "gst_rate": {
+            "value": 5.0,
+            "confidence": 1.0
+          },
+          "cgst": {
+            "value": null,
+            "confidence": 0.0
+          },
+          "sgst": {
+            "value": null,
+            "confidence": 0.0
+          },
+          "igst": {
+            "value": null,
+            "confidence": 0.0
+          },
+          "line_total": {
+            "value": 8868.14,
+            "confidence": 1.0
+          }
+        },
+        {
+          "description": {
+            "value": "Basmati Rice 25kg Bag",
+            "confidence": 1.0
+          },
+          "hsn_code": {
+            "value": "1006",
+            "confidence": 1.0
+          },
+          "quantity": {
+            "value": 2,
+            "confidence": 1.0
+          },
+          "unit_price": {
+            "value": 1845.11,
+            "confidence": 1.0
+          },
+          "taxable_value": {
+            "value": 3690.22,
+            "confidence": 1.0
+          },
+          "gst_rate": {
+            "value": 5.0,
+            "confidence": 1.0
+          },
+          "cgst": {
+            "value": null,
+            "confidence": 0.0
+          },
+          "sgst": {
+            "value": null,
+            "confidence": 0.0
+          },
+          "igst": {
+            "value": null,
+            "confidence": 0.0
+          },
+          "line_total": {
+            "value": 3874.73,
+            "confidence": 1.0
+          }
+        }
+      ]
+    },
+    "tokens_in": 1329,
+    "tokens_out": 1050,
+    "latency_s": 6.137,
+    "from_cache": false
+  },
+  {
+    "bill_id": "BILL-019",
+    "pdf_filename": "bill_019.pdf",
+    "file_hash": "4f0d301bdec3f36fc214efc42ef7e7e366329d396c273128dd7ea528ab54b7fe",
+    "mode": "image",
+    "model_name": "gemini-2.5-flash",
+    "extracted": {
+      "invoice_number": {
+        "value": "INV-2606-0019",
+        "confidence": 1.0
+      },
+      "bill_date": {
+        "value": "2026-06-29",
+        "confidence": 1.0
+      },
+      "due_date": {
+        "value": "2026-07-06",
+        "confidence": 1.0
+      },
+      "supplier_name": {
+        "value": "NAVRANG PERSONAL CARE",
+        "confidence": 1.0
+      },
+      "supplier_gstin": {
+        "value": "29GELKH2948R2ZO",
+        "confidence": 1.0
+      },
+      "buyer_gstin": {
+        "value": null,
+        "confidence": 0.0
+      },
+      "subtotal": {
+        "value": 48602.44,
+        "confidence": 1.0
+      },
+      "cgst_total": {
+        "value": 0.0,
+        "confidence": 1.0
+      },
+      "sgst_total": {
+        "value": 0.0,
+        "confidence": 1.0
+      },
+      "igst_total": {
+        "value": 5069.19,
+        "confidence": 1.0
+      },
+      "tax_total": {
+        "value": 5069.19,
+        "confidence": 1.0
+      },
+      "grand_total": {
+        "value": 53671.63,
+        "confidence": 1.0
+      },
+      "items": [
+        {
+          "description": {
+            "value": "Detergent Powder 25kg",
+            "confidence": 1.0
+          },
+          "hsn_code": {
+            "value": "3402",
+            "confidence": 1.0
+          },
+          "quantity": {
+            "value": 5,
+            "confidence": 1.0
+          },
+          "unit_price": {
+            "value": 2302.02,
+            "confidence": 1.0
+          },
+          "taxable_value": {
+            "value": 11510.1,
+            "confidence": 1.0
+          },
+          "gst_rate": {
+            "value": 18.0,
+            "confidence": 1.0
+          },
+          "cgst": {
+            "value": 0.0,
+            "confidence": 1.0
+          },
+          "sgst": {
+            "value": 0.0,
+            "confidence": 1.0
+          },
+          "igst": {
+            "value": 2071.82,
+            "confidence": 0.8
+          },
+          "line_total": {
+            "value": 13581.92,
+            "confidence": 1.0
+          }
+        },
+        {
+          "description": {
+            "value": "Toor Dal Premium 30kg",
+            "confidence": 1.0
+          },
+          "hsn_code": {
+            "value": "0713",
+            "confidence": 1.0
+          },
+          "quantity": {
+            "value": 6,
+            "confidence": 1.0
+          },
+          "unit_price": {
+            "value": 3461.23,
+            "confidence": 1.0
+          },
+          "taxable_value": {
+            "value": 20767.38,
+            "confidence": 1.0
+          },
+          "gst_rate": {
+            "value": 5.0,
+            "confidence": 1.0
+          },
+          "cgst": {
+            "value": 0.0,
+            "confidence": 1.0
+          },
+          "sgst": {
+            "value": 0.0,
+            "confidence": 1.0
+          },
+          "igst": {
+            "value": 1038.37,
+            "confidence": 0.8
+          },
+          "line_total": {
+            "value": 21805.75,
+            "confidence": 1.0
+          }
+        },
+        {
+          "description": {
+            "value": "Ghee Pure Cow 15kg Tin",
+            "confidence": 1.0
+          },
+          "hsn_code": {
+            "value": "0405",
+            "confidence": 1.0
+          },
+          "quantity": {
+            "value": 2,
+            "confidence": 1.0
+          },
+          "unit_price": {
+            "value": 8162.48,
+            "confidence": 1.0
+          },
+          "taxable_value": {
+            "value": 16324.96,
+            "confidence": 1.0
+          },
+          "gst_rate": {
+            "value": 12.0,
+            "confidence": 1.0
+          },
+          "cgst": {
+            "value": 0.0,
+            "confidence": 1.0
+          },
+          "sgst": {
+            "value": 0.0,
+            "confidence": 1.0
+          },
+          "igst": {
+            "value": 1959.0,
+            "confidence": 0.8
+          },
+          "line_total": {
+            "value": 18283.96,
+            "confidence": 1.0
+          }
+        }
+      ]
+    },
+    "tokens_in": 1329,
+    "tokens_out": 1395,
+    "latency_s": 8.46,
+    "from_cache": false
+  },
+  {
+    "bill_id": "BILL-026",
+    "pdf_filename": "bill_026.pdf",
+    "file_hash": "45ff4d3403d959faa176fa044f283792feffd159a207992700c5d70270224253",
+    "mode": "image",
+    "model_name": "gemini-2.5-flash",
+    "extracted": {
+      "invoice_number": {
+        "value": "INV-2607-0026",
+        "confidence": 0.99
+      },
+      "bill_date": {
+        "value": "2026-07-01",
+        "confidence": 0.99
+      },
+      "due_date": {
+        "value": "2026-07-16",
+        "confidence": 0.99
+      },
+      "supplier_name": {
+        "value": "Surya Packaging Supplies",
+        "confidence": 0.99
+      },
+      "supplier_gstin": {
+        "value": "07FGYQP1713U9ZW",
+        "confidence": 0.99
+      },
+      "buyer_gstin": {
+        "value": "33AABCS1429B1Z1",
+        "confidence": 0.99
+      },
+      "subtotal": {
+        "value": 29594.88,
+        "confidence": 0.99
+      },
+      "cgst_total": {
+        "value": 0.0,
+        "confidence": 0.9
+      },
+      "sgst_total": {
+        "value": 0.0,
+        "confidence": 0.9
+      },
+      "igst_total": {
+        "value": 2230.45,
+        "confidence": 0.99
+      },
+      "tax_total": {
+        "value": 2230.45,
+        "confidence": 0.99
+      },
+      "grand_total": {
+        "value": 31825.33,
+        "confidence": 0.99
+      },
+      "items": [
+        {
+          "description": {
+            "value": "Toilet Soap Case (72 pcs)",
+            "confidence": 0.99
+          },
+          "hsn_code": {
+            "value": "3401",
+            "confidence": 0.99
+          },
+          "quantity": {
+            "value": 3,
+            "confidence": 0.99
+          },
+          "unit_price": {
+            "value": 1924.88,
+            "confidence": 0.99
+          },
+          "taxable_value": {
+            "value": 5774.64,
+            "confidence": 0.99
+          },
+          "gst_rate": {
+            "value": 18.0,
+            "confidence": 0.99
+          },
+          "cgst": {
+            "value": null,
+            "confidence": 0.0
+          },
+          "sgst": {
+            "value": null,
+            "confidence": 0.0
+          },
+          "igst": {
+            "value": null,
+            "confidence": 0.0
+          },
+          "line_total": {
+            "value": 6814.08,
+            "confidence": 0.99
+          }
+        },
+        {
+          "description": {
+            "value": "Basmati Rice 25kg Bag",
+            "confidence": 0.99
+          },
+          "hsn_code": {
+            "value": "1006",
+            "confidence": 0.99
+          },
+          "quantity": {
+            "value": 6,
+            "confidence": 0.99
+          },
+          "unit_price": {
+            "value": 1802.51,
+            "confidence": 0.99
+          },
+          "taxable_value": {
+            "value": 10815.06,
+            "confidence": 0.99
+          },
+          "gst_rate": {
+            "value": 5.0,
+            "confidence": 0.99
+          },
+          "cgst": {
+            "value": null,
+            "confidence": 0.0
+          },
+          "sgst": {
+            "value": null,
+            "confidence": 0.0
+          },
+          "igst": {
+            "value": null,
+            "confidence": 0.0
+          },
+          "line_total": {
+            "value": 11355.81,
+            "confidence": 0.99
+          }
+        },
+        {
+          "description": {
+            "value": "Refined Sunflower Oil 15L",
+            "confidence": 0.99
+          },
+          "hsn_code": {
+            "value": "1512",
+            "confidence": 0.99
+          },
+          "quantity": {
+            "value": 6,
+            "confidence": 0.99
+          },
+          "unit_price": {
+            "value": 2167.53,
+            "confidence": 0.99
+          },
+          "taxable_value": {
+            "value": 13005.18,
+            "confidence": 0.99
+          },
+          "gst_rate": {
+            "value": 5.0,
+            "confidence": 0.99
+          },
+          "cgst": {
+            "value": null,
+            "confidence": 0.0
+          },
+          "sgst": {
+            "value": null,
+            "confidence": 0.0
+          },
+          "igst": {
+            "value": null,
+            "confidence": 0.0
+          },
+          "line_total": {
+            "value": 13655.44,
+            "confidence": 0.99
+          }
+        }
+      ]
+    },
+    "tokens_in": 1329,
+    "tokens_out": 1395,
+    "latency_s": 8.458,
+    "from_cache": false
+  }
+]
