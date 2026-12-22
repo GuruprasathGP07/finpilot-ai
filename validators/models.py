@@ -62,5 +62,5 @@ class ValidatorConfig(BaseModel):
     gst_rounding_tolerance: float = 1.0
     near_dup_similarity_threshold: float = 85.0
     near_dup_date_window_days: int = 7
-    near_dup_total_tolerance: float = 5.0
-    near_dup_total_rel_tolerance: float = 0.01
+    near_dup_total_tolerance: float = 1.0
+    near_dup_total_rel_tolerance: float = 0.0

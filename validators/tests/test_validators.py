@@ -421,6 +421,30 @@ def test_queries_supplier_balances_and_due_this_week():
     assert due_week[0]["days_until_due"] == 0
 
 
+def test_near_duplicate_sequential_invoices_not_flagged():
+    sup = _make_supplier()
+    # Case A: sequential invoice numbers, same supplier, 4 days apart, diff=152.47 -> NOT near duplicate
+    b_a1 = _make_bill("BILL-005", "INV-2604-0005", date(2026, 4, 21), sup, grand_total=17610.49)
+    b_a2 = _make_bill("BILL-065", "INV-2604-0065", date(2026, 4, 17), sup, grand_total=17762.96)
+    assert check_near_duplicates([b_a1, b_a2]) == []
+
+    # Case B: sequential invoice numbers, same supplier, 1 day apart, diff=153.45 -> NOT near duplicate
+    b_b1 = _make_bill("BILL-119", "INV-2606-0119", date(2026, 6, 26), sup, grand_total=20116.27)
+    b_b2 = _make_bill("BILL-139", "INV-2606-0139", date(2026, 6, 25), sup, grand_total=19962.82)
+    assert check_near_duplicates([b_b1, b_b2]) == []
+
+    # Case C: true re-entered duplicate with "/A" suffix, 1 day apart, diff=0.00 -> IS near duplicate
+    b_c_dup = _make_bill("BILL-050", "INV-2604-0005/A", date(2026, 4, 22), sup, grand_total=17610.49)
+    found_c = check_near_duplicates([b_a1, b_c_dup])
+    assert [f.record_ids for f in found_c] == [["BILL-005", "BILL-050"]]
+
+    # Case D: rounding boundary (diff=0.51 <= 1.0 IS flagged; diff=1.51 > 1.0 is NOT flagged)
+    b_d_in = _make_bill("BILL-051", "INV-2604-0005/A", date(2026, 4, 22), sup, grand_total=17611.00)
+    assert [f.record_ids for f in check_near_duplicates([b_a1, b_d_in])] == [["BILL-005", "BILL-051"]]
+    b_d_out = _make_bill("BILL-052", "INV-2604-0005/A", date(2026, 4, 22), sup, grand_total=17612.00)
+    assert check_near_duplicates([b_a1, b_d_out]) == []
+
+
 def test_run_all_validators_smoke():
     sup = _make_supplier()
     b1 = _make_bill("BILL-1", "INV-1", date(2026, 8, 10), sup)
