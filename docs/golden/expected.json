@@ -1,0 +1,55 @@
+{
+  "validators_seed42_rules_only": {
+    "total": {
+      "tp": 104,
+      "fp": 0,
+      "fn": 0
+    },
+    "clean_false_alarms": 0,
+    "per_type": {
+      "exact_duplicate": { "tp": 8, "fp": 0, "fn": 0 },
+      "near_duplicate": { "tp": 8, "fp": 0, "fn": 0 },
+      "bill_vs_ledger_mismatch": { "tp": 8, "fp": 0, "fn": 0 },
+      "bill_with_no_ledger_entry": { "tp": 8, "fp": 0, "fn": 0 },
+      "ledger_entry_with_no_bill": { "tp": 8, "fp": 0, "fn": 0 },
+      "payment_not_credited": { "tp": 8, "fp": 0, "fn": 0 },
+      "overdue_unpaid_bill": { "tp": 8, "fp": 0, "fn": 0 },
+      "wrong_gst_amount": { "tp": 8, "fp": 0, "fn": 0 },
+      "cgst_sgst_vs_igst_mixup": { "tp": 8, "fp": 0, "fn": 0 },
+      "invalid_gstin": { "tp": 8, "fp": 0, "fn": 0 },
+      "bill_missing_from_gstr2b": { "tp": 8, "fp": 0, "fn": 0 },
+      "gstr2b_entry_with_no_bill": { "tp": 8, "fp": 0, "fn": 0 },
+      "amount_mismatch_against_gstr2b": { "tp": 8, "fp": 0, "fn": 0 }
+    }
+  },
+  "extraction_seed42_round2": {
+    "count": 150,
+    "wrong_fields": 0,
+    "overall": {
+      "invoice_number": { "correct": 150, "total": 150 },
+      "bill_date": { "correct": 150, "total": 150 },
+      "supplier_name": { "correct": 150, "total": 150 },
+      "supplier_gstin": { "correct": 150, "total": 150 },
+      "subtotal": { "correct": 150, "total": 150 },
+      "cgst_total": { "correct": 150, "total": 150 },
+      "sgst_total": { "correct": 150, "total": 150 },
+      "igst_total": { "correct": 150, "total": 150 },
+      "grand_total": { "correct": 150, "total": 150 }
+    }
+  },
+  "extraction_seed7_heldout": {
+    "count": 150,
+    "wrong_fields": 3,
+    "overall": {
+      "invoice_number": { "correct": 150, "total": 150 },
+      "bill_date": { "correct": 150, "total": 150 },
+      "supplier_name": { "correct": 150, "total": 150 },
+      "supplier_gstin": { "correct": 147, "total": 150 },
+      "subtotal": { "correct": 150, "total": 150 },
+      "cgst_total": { "correct": 150, "total": 150 },
+      "sgst_total": { "correct": 150, "total": 150 },
+      "igst_total": { "correct": 150, "total": 150 },
+      "grand_total": { "correct": 150, "total": 150 }
+    }
+  }
+}
