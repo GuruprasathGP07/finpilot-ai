@@ -1,0 +1,10 @@
+{
+  "collection_name": "gst_corpus",
+  "embedding_model": "BAAI/bge-small-en-v1.5",
+  "embedding_dimension": 384,
+  "top_k": 4,
+  "distance_threshold": 0.3561,
+  "prompt_version": "rag_v1",
+  "chunk_size": 800,
+  "chunk_overlap": 100
+}

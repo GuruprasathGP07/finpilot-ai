@@ -1,0 +1,772 @@
+{
+  "embedding_model": "BAAI/bge-small-en-v1.5",
+  "llm_model": "gemini-2.5-flash",
+  "chosen_threshold": 0.3561,
+  "dev_tuning": {
+    "threshold": 0.3561,
+    "dev_balanced_accuracy": 0.875,
+    "dev_accuracy": 0.8,
+    "dev_correct_refusals": 4,
+    "dev_total_unanswerable": 4,
+    "dev_wrong_refusals": 4,
+    "dev_total_answerable": 16
+  },
+  "gemini_live_calls": 19,
+  "test_metrics": {
+    "test_total": 30,
+    "answerable_total": 24,
+    "unanswerable_total": 6,
+    "retrieval_hits": 4,
+    "retrieval_hit_rate": 0.1667,
+    "correct_refusals_on_unanswerable": 6,
+    "correct_refusal_rate": 1.0,
+    "wrong_refusals_on_answerable": 20,
+    "wrong_refusal_rate": 0.8333,
+    "non_refused_answers": 4,
+    "valid_citations": 4,
+    "citation_validity_rate": 1.0
+  },
+  "misses": [
+    {
+      "question_id": "Q-001",
+      "question": "What are the mandatory fields required on a GST tax invoice?",
+      "answerable": true,
+      "expected_sources": [
+        "CGST_Rules_2017_Rule_46.md"
+      ],
+      "retrieved_sources": [
+        "CGST_Rules_2017_Part_A.pdf (Rule 8: Application for registration, p.10, d=0.2747)",
+        "CGST_Rules_2017_Part_A.pdf (Rule 10: Issue of registration certificate, p.14, d=0.2958)",
+        "CGST_Rules_2017_Part_A.pdf (CHAPTER XIV, p.128, d=0.2999)",
+        "CGST_Rules_2017_Part_A.pdf (Rule 48: Manner of issuing invoice, p.58, d=0.3048)"
+      ],
+      "retrieval_hit": false,
+      "refused": true,
+      "reason": "insufficient_context"
+    },
+    {
+      "question_id": "Q-002",
+      "question": "When should CGST and SGST be charged instead of IGST?",
+      "answerable": true,
+      "expected_sources": [
+        "IGST_Act_2017_Sec_7_8.md"
+      ],
+      "retrieved_sources": [
+        "CBIC_GST_An_Update_2019.pdf (General, p.32, d=0.3066)",
+        "CBIC_GST_An_Update_2019.pdf (General, p.1, d=0.3628)",
+        "CGST_Rules_2017_Part_A.pdf (General, p.1, d=0.3644)",
+        "CBIC_GST_An_Update_2019.pdf (General, p.16, d=0.3691)"
+      ],
+      "retrieval_hit": false,
+      "refused": true,
+      "reason": "insufficient_context"
+    },
+    {
+      "question_id": "Q-003",
+      "question": "When is IGST applicable on a supply of goods?",
+      "answerable": true,
+      "expected_sources": [
+        "IGST_Act_2017_Sec_7.md"
+      ],
+      "retrieved_sources": [
+        "CBIC_GST_An_Update_2019.pdf (General, p.32, d=0.3084)",
+        "CGST_Rules_2017_Part_A.pdf (Rule 33: Value of supply of services in case of pure agent, p.33, d=0.3354)",
+        "CGST_Rules_2017_Part_A.pdf (CHAPTER VIII, p.70, d=0.3521)",
+        "CGST_Act_2017.pdf (CHAPTER IV TIME AND VALUE OF SUPPLY, p.32, d=0.3522)"
+      ],
+      "retrieval_hit": false,
+      "refused": false,
+      "reason": "ok"
+    },
+    {
+      "question_id": "Q-006",
+      "question": "What is Form GSTR-2B and when is it generated?",
+      "answerable": true,
+      "expected_sources": [
+        "CGST_Rules_2017_Rule_60.md"
+      ],
+      "retrieved_sources": [
+        "CGST_Rules_2017_Part_A.pdf (CHAPTER VIII, p.72, d=0.3280)",
+        "CGST_Rules_2017_Part_A.pdf (CHAPTER VIII, p.74, d=0.3283)",
+        "CGST_Rules_2017_Part_A.pdf (Rule 63: Form and manner of submission of return by non-resident taxable person, p.79, d=0.3336)",
+        "CGST_Rules_2017_Part_A.pdf (CHAPTER VIII, p.73, d=0.3360)"
+      ],
+      "retrieval_hit": false,
+      "refused": false,
+      "reason": "ok"
+    },
+    {
+      "question_id": "Q-007",
+      "question": "Why must a buyer reconcile purchase bills against GSTR-2B before claiming ITC?",
+      "answerable": true,
+      "expected_sources": [
+        "CGST_Act_2017_Sec_16_2_aa.md"
+      ],
+      "retrieved_sources": [
+        "CGST_Rules_2017_Part_A.pdf (Rule 77: Refund of interest paid on reclaim of reversals, p.83, d=0.3425)",
+        "CGST_Rules_2017_Part_A.pdf (Rule 41: Transfer of credit on sale, merger, amalgamation, lease or transfer of a business, p.40, d=0.3480)",
+        "CGST_Rules_2017_Part_A.pdf (Rule 41: Transfer of credit on sale, merger, amalgamation, lease or transfer of a business, p.39, d=0.3514)",
+        "CGST_Rules_2017_Part_A.pdf (CHAPTER VIII, p.71, d=0.3573)"
+      ],
+      "retrieval_hit": false,
+      "refused": true,
+      "reason": "insufficient_context"
+    },
+    {
+      "question_id": "Q-008",
+      "question": "What happens if a supplier invoice is missing from the buyer's GSTR-2B?",
+      "answerable": true,
+      "expected_sources": [
+        "CGST_Rules_2017_Rule_36_4.md"
+      ],
+      "retrieved_sources": [
+        "CGST_Rules_2017_Part_A.pdf (CHAPTER VIII, p.73, d=0.3046)",
+        "CGST_Rules_2017_Part_A.pdf (CHAPTER VIII, p.73, d=0.3277)",
+        "CGST_Rules_2017_Part_A.pdf (CHAPTER VIII, p.74, d=0.3317)",
+        "CGST_Rules_2017_Part_A.pdf (Rule 69: Matching of claim of input tax credit, p.81, d=0.3388)"
+      ],
+      "retrieval_hit": false,
+      "refused": true,
+      "reason": "insufficient_context"
+    },
+    {
+      "question_id": "Q-009",
+      "question": "Within how many days must a buyer pay the supplier to retain Input Tax Credit?",
+      "answerable": true,
+      "expected_sources": [
+        "CGST_Act_2017_Sec_16_2_Proviso.md"
+      ],
+      "retrieved_sources": [
+        "CGST_Act_2017.pdf (Section 18: Availability of credit in special circumstances, p.45, d=0.2595)",
+        "CGST_Act_2017.pdf (CHAPTER V INPUT TAX CREDIT, p.46, d=0.2676)",
+        "CGST_Act_2017.pdf (CHAPTER V INPUT TAX CREDIT, p.40, d=0.2678)",
+        "CGST_Act_2017.pdf (CHAPTER XX TRANSITIONAL PROVISIONS, p.174, d=0.2811)"
+      ],
+      "retrieval_hit": false,
+      "refused": false,
+      "reason": "ok"
+    },
+    {
+      "question_id": "Q-014",
+      "question": "How is GST calculated on an inter-state supply at 12% GST rate?",
+      "answerable": true,
+      "expected_sources": [
+        "IGST_Act_2017_Sec_5.md"
+      ],
+      "retrieved_sources": [
+        "CGST_Rules_2017_Part_A.pdf (Rule 33: Value of supply of services in case of pure agent, p.33, d=0.3046)",
+        "CGST_Rules_2017_Part_A.pdf (Rule 98: Provisional Assessment, p.118, d=0.3288)",
+        "CGST_Rules_2017_Part_A.pdf (CHAPTER XIV, p.128, d=0.3300)",
+        "CBIC_GST_An_Update_2019.pdf (General, p.29, d=0.3326)"
+      ],
+      "retrieval_hit": false,
+      "refused": true,
+      "reason": "insufficient_context"
+    },
+    {
+      "question_id": "Q-015",
+      "question": "What is an HSN code and when is it mandatory on a B2B invoice?",
+      "answerable": true,
+      "expected_sources": [
+        "CBIC_HSN_Notification_78_2020.md"
+      ],
+      "retrieved_sources": [
+        "CGST_Rules_2017_Part_A.pdf (Rule 46: Tax invoice, p.56, d=0.4150)",
+        "CGST_Act_2017.pdf (CHAPTER VII TAX INVOICE, CREDIT AND DEBIT NOTES, p.61, d=0.4151)",
+        "CGST_Rules_2017_Part_A.pdf (CHAPTER VI, p.55, d=0.4176)",
+        "CGST_Rules_2017_Part_A.pdf (Rule 54: Tax invoice in special cases, p.63, d=0.4211)"
+      ],
+      "retrieval_hit": false,
+      "refused": true,
+      "reason": "below_threshold"
+    },
+    {
+      "question_id": "Q-016",
+      "question": "How should duplicate supplier invoices be handled in purchase accounting?",
+      "answerable": true,
+      "expected_sources": [
+        "ICAI_GST_Audit_Checklist.md"
+      ],
+      "retrieved_sources": [
+        "CGST_Rules_2017_Part_A.pdf (Rule 48: Manner of issuing invoice, p.58, d=0.2988)",
+        "CGST_Rules_2017_Part_A.pdf (Rule 72: Claim of input tax credit on the same invoice more than once, p.82, d=0.3094)",
+        "CGST_Act_2017.pdf (CHAPTER IX RETURNS, p.75, d=0.3283)",
+        "CGST_Rules_2017_Part_A.pdf (Rule 48: Manner of issuing invoice, p.57, d=0.3400)"
+      ],
+      "retrieval_hit": false,
+      "refused": true,
+      "reason": "insufficient_context"
+    },
+    {
+      "question_id": "Q-017",
+      "question": "What is the time limit for claiming Input Tax Credit for a financial year?",
+      "answerable": true,
+      "expected_sources": [
+        "CGST_Act_2017_Sec_16_4.md"
+      ],
+      "retrieved_sources": [
+        "CGST_Act_2017.pdf (Section 18: Availability of credit in special circumstances, p.45, d=0.2737)",
+        "CGST_Rules_2017_Part_A.pdf (Rule 47: Time limit for issuing tax invoice, p.57, d=0.2812)",
+        "CGST_Act_2017.pdf (Section 44: Annual return, p.76, d=0.2823)",
+        "CGST_Rules_2017_Part_A.pdf (Rule 40: Manner of claiming credit in special circumstances, p.38, d=0.2921)"
+      ],
+      "retrieval_hit": false,
+      "refused": true,
+      "reason": "insufficient_context"
+    },
+    {
+      "question_id": "Q-018",
+      "question": "Can a buyer claim ITC if the tax charged on the invoice is higher than the statutory rate?",
+      "answerable": true,
+      "expected_sources": [
+        "CGST_Act_2017_Sec_16_1.md"
+      ],
+      "retrieved_sources": [
+        "CGST_Act_2017.pdf (CHAPTER III LEVY AND COLLECTION OF TAX, p.26, d=0.3390)",
+        "CGST_Act_2017.pdf (Section 16: Eligibility and conditions for taking input tax credit, p.39, d=0.3411)",
+        "CGST_Act_2017.pdf (CHAPTER X PAYMENT OF TAX 78, p.2, d=0.3413)",
+        "CGST_Act_2017.pdf (CHAPTER X PAYMENT OF TAX, p.79, d=0.3413)"
+      ],
+      "retrieval_hit": true,
+      "refused": true,
+      "reason": "insufficient_context"
+    },
+    {
+      "question_id": "Q-020",
+      "question": "What is the place of supply for goods delivered to the recipient's shop?",
+      "answerable": true,
+      "expected_sources": [
+        "IGST_Act_2017_Sec_10.md"
+      ],
+      "retrieved_sources": [
+        "IGST_Act_2017.pdf (CHAPTER V, p.7, d=0.2775)",
+        "IGST_Act_2017.pdf (CHAPTER V, p.7, d=0.3042)",
+        "CGST_Act_2017.pdf (CHAPTER I PRELIMINARY, p.13, d=0.3170)",
+        "IGST_Act_2017.pdf (CHAPTER V, p.7, d=0.3210)"
+      ],
+      "retrieval_hit": false,
+      "refused": false,
+      "reason": "ok"
+    },
+    {
+      "question_id": "Q-021",
+      "question": "What is a credit note under GST and when does a supplier issue one?",
+      "answerable": true,
+      "expected_sources": [
+        "CGST_Act_2017_Sec_34.md"
+      ],
+      "retrieved_sources": [
+        "CGST_Rules_2017_Part_A.pdf (CHAPTER XIV, p.128, d=0.3006)",
+        "CGST_Rules_2017_Part_A.pdf (Rule 86: Electronic Credit Ledger, p.93, d=0.3169)",
+        "CGST_Rules_2017_Part_A.pdf (Rule 53: Revised tax invoice and credit or debit notes, p.61, d=0.3173)",
+        "CGST_Act_2017.pdf (Section 34: Credit and debit notes, p.64, d=0.3175)"
+      ],
+      "retrieval_hit": true,
+      "refused": true,
+      "reason": "insufficient_context"
+    },
+    {
+      "question_id": "Q-023",
+      "question": "Is a tax invoice valid without the supplier's signature or digital signature?",
+      "answerable": true,
+      "expected_sources": [
+        "CGST_Rules_2017_Rule_46.md"
+      ],
+      "retrieved_sources": [
+        "CGST_Rules_2017_Part_A.pdf (Rule 54: Tax invoice in special cases, p.63, d=0.2194)",
+        "CGST_Rules_2017_Part_A.pdf (Rule 54: Tax invoice in special cases, p.63, d=0.2519)",
+        "CGST_Rules_2017_Part_A.pdf (Rule 46: Tax invoice, p.57, d=0.2771)",
+        "CGST_Act_2017.pdf (CHAPTER VII TAX INVOICE, CREDIT AND DEBIT NOTES, p.63, d=0.3004)"
+      ],
+      "retrieval_hit": true,
+      "refused": true,
+      "reason": "insufficient_context"
+    },
+    {
+      "question_id": "Q-027",
+      "question": "How does a composition dealer differ from a regular GST-registered supplier?",
+      "answerable": true,
+      "expected_sources": [
+        "CGST_Act_2017_Sec_10.md"
+      ],
+      "retrieved_sources": [
+        "CBIC_GST_An_Update_2019.pdf (General, p.14, d=0.3702)",
+        "CBIC_GST_An_Update_2019.pdf (General, p.33, d=0.3807)",
+        "CGST_Rules_2017_Part_A.pdf (section 10, p.8, d=0.3897)",
+        "CGST_Act_2017.pdf (CHAPTER XXI MISCELLANEOUS, p.204, d=0.3972)"
+      ],
+      "retrieval_hit": true,
+      "refused": true,
+      "reason": "below_threshold"
+    },
+    {
+      "question_id": "Q-028",
+      "question": "Can a buyer claim ITC on purchases made from a composition taxpayer?",
+      "answerable": true,
+      "expected_sources": [
+        "CGST_Act_2017_Sec_17_5.md",
+        "CGST_Act_2017_Sec_10_4.md"
+      ],
+      "retrieved_sources": [
+        "CGST_Rules_2017_Part_A.pdf (Rule 83: Provisions relating to a goods and services tax practitioner, p.87, d=0.3191)",
+        "CGST_Act_2017.pdf (CHAPTER X PAYMENT OF TAX, p.86, d=0.3216)",
+        "CGST_Act_2017.pdf (Section 41: Claim of input tax credit and provisional acceptance thereof, p.72, d=0.3349)",
+        "CGST_Rules_2017_Part_A.pdf (Rule 89: Application for refund of tax, interest, penalty, fees or any other amount, p.100, d=0.3369)"
+      ],
+      "retrieval_hit": false,
+      "refused": true,
+      "reason": "insufficient_context"
+    },
+    {
+      "question_id": "Q-030",
+      "question": "What is the difference between GSTR-2A and GSTR-2B?",
+      "answerable": true,
+      "expected_sources": [
+        "GSTN_GSTR2B_FAQ.md"
+      ],
+      "retrieved_sources": [
+        "CGST_Rules_2017_Part_A.pdf (CHAPTER VIII, p.74, d=0.4040)",
+        "CGST_Rules_2017_Part_A.pdf (Rule 63: Form and manner of submission of return by non-resident taxable person, p.79, d=0.4061)",
+        "CGST_Rules_2017_Part_A.pdf (Rule 69: Matching of claim of input tax credit, p.81, d=0.4121)",
+        "CGST_Rules_2017_Part_A.pdf (CHAPTER VIII, p.73, d=0.4145)"
+      ],
+      "retrieval_hit": false,
+      "refused": true,
+      "reason": "below_threshold"
+    },
+    {
+      "question_id": "Q-032",
+      "question": "What is an e-Invoice (IRN) and which suppliers must generate it?",
+      "answerable": true,
+      "expected_sources": [
+        "CBIC_eInvoice_Notification_10_2023.md"
+      ],
+      "retrieved_sources": [
+        "CGST_Rules_2017_Part_A.pdf (Rule 54: Tax invoice in special cases, p.62, d=0.3618)",
+        "CGST_Rules_2017_Part_A.pdf (Rule 46: Tax invoice, p.56, d=0.3730)",
+        "CGST_Rules_2017_Part_A.pdf (Rule 138A: Documents and devices to be carried by a person-in-charge of a conveyance, p.144, d=0.3886)",
+        "IGST_Act_2017.pdf (CHAPTER V, p.12, d=0.3904)"
+      ],
+      "retrieval_hit": false,
+      "refused": true,
+      "reason": "below_threshold"
+    },
+    {
+      "question_id": "Q-034",
+      "question": "What interest rate applies on reversal of wrongly availed and utilized ITC?",
+      "answerable": true,
+      "expected_sources": [
+        "CGST_Act_2017_Sec_50_3.md"
+      ],
+      "retrieved_sources": [
+        "CGST_Rules_2017_Part_A.pdf (Rule 89: Application for refund of tax, interest, penalty, fees or any other amount, p.103, d=0.3019)",
+        "CGST_Rules_2017_Part_A.pdf (Rule 133: Order of the Authority, p.135, d=0.3027)",
+        "CGST_Rules_2017_Part_A.pdf (Rule 90: Acknowledgement, p.103, d=0.3098)",
+        "CGST_Rules_2017_Part_A.pdf (Rule 134: Decision to be taken by the majority, p.136, d=0.3201)"
+      ],
+      "retrieval_hit": false,
+      "refused": true,
+      "reason": "insufficient_context"
+    },
+    {
+      "question_id": "Q-036",
+      "question": "What is the first two digits' meaning in a GSTIN?",
+      "answerable": true,
+      "expected_sources": [
+        "GSTN_State_Code_List.md"
+      ],
+      "retrieved_sources": [
+        "CGST_Rules_2017_Part_A.pdf (Rule 69: Matching of claim of input tax credit, p.80, d=0.3776)",
+        "CGST_Rules_2017_Part_A.pdf (Rule 65: Form and manner of submission of return by an Input Service Distributor, p.80, d=0.4058)",
+        "CGST_Rules_2017_Part_A.pdf (Rule 54: Tax invoice in special cases, p.63, d=0.4125)",
+        "CGST_Rules_2017_Part_A.pdf (CHAPTER VIII, p.73, d=0.4234)"
+      ],
+      "retrieval_hit": false,
+      "refused": true,
+      "reason": "below_threshold"
+    },
+    {
+      "question_id": "Q-038",
+      "question": "What is Form GSTR-1 and how does it feed into the buyer's GSTR-2B?",
+      "answerable": true,
+      "expected_sources": [
+        "CGST_Rules_2017_Rule_59_60.md"
+      ],
+      "retrieved_sources": [
+        "CGST_Rules_2017_Part_A.pdf (Rule 77: Refund of interest paid on reclaim of reversals, p.83, d=0.2895)",
+        "CGST_Rules_2017_Part_A.pdf (CHAPTER VIII, p.73, d=0.3105)",
+        "CGST_Rules_2017_Part_A.pdf (CHAPTER VIII, p.74, d=0.3167)",
+        "CGST_Rules_2017_Part_A.pdf (CHAPTER VIII, p.73, d=0.3384)"
+      ],
+      "retrieval_hit": false,
+      "refused": true,
+      "reason": "insufficient_context"
+    },
+    {
+      "question_id": "Q-039",
+      "question": "What should a buyer do if a supplier wrongly charges IGST on an intra-state sale?",
+      "answerable": true,
+      "expected_sources": [
+        "CGST_Act_2017_Sec_77.md"
+      ],
+      "retrieved_sources": [
+        "CGST_Act_2017.pdf (CHAPTER XV DEMANDS AND RECOVERY, p.115, d=0.3919)",
+        "CBIC_GST_An_Update_2019.pdf (General, p.32, d=0.3922)",
+        "CGST_Rules_2017_Part_A.pdf (Rule 36: Documentary requirements and conditions for claiming input tax credit, p.34, d=0.3992)",
+        "CGST_Act_2017.pdf (CHAPTER IX RETURNS, p.75, d=0.4015)"
+      ],
+      "retrieval_hit": false,
+      "refused": true,
+      "reason": "below_threshold"
+    },
+    {
+      "question_id": "Q-040",
+      "question": "Can ITC be claimed on a scanned copy of an original supplier tax invoice?",
+      "answerable": true,
+      "expected_sources": [
+        "CGST_Rules_2017_Rule_36_1.md"
+      ],
+      "retrieved_sources": [
+        "CGST_Rules_2017_Part_A.pdf (Rule 48: Manner of issuing invoice, p.58, d=0.3064)",
+        "CGST_Rules_2017_Part_A.pdf (Rule 54: Tax invoice in special cases, p.63, d=0.3206)",
+        "CGST_Rules_2017_Part_A.pdf (Rule 54: Tax invoice in special cases, p.63, d=0.3258)",
+        "CGST_Rules_2017_Part_A.pdf (Rule 89: Application for refund of tax, interest, penalty, fees or any other amount, p.100, d=0.3297)"
+      ],
+      "retrieval_hit": false,
+      "refused": true,
+      "reason": "insufficient_context"
+    }
+  ],
+  "details": [
+    {
+      "question_id": "Q-001",
+      "answerable": true,
+      "best_distance": 0.2747,
+      "retrieval_hit": false,
+      "refused": true,
+      "reason": "insufficient_context",
+      "citation_valid": null,
+      "citations_count": 0,
+      "from_cache": false
+    },
+    {
+      "question_id": "Q-002",
+      "answerable": true,
+      "best_distance": 0.3066,
+      "retrieval_hit": false,
+      "refused": true,
+      "reason": "insufficient_context",
+      "citation_valid": null,
+      "citations_count": 0,
+      "from_cache": false
+    },
+    {
+      "question_id": "Q-003",
+      "answerable": true,
+      "best_distance": 0.3084,
+      "retrieval_hit": false,
+      "refused": false,
+      "reason": "ok",
+      "citation_valid": true,
+      "citations_count": 1,
+      "from_cache": false
+    },
+    {
+      "question_id": "Q-006",
+      "answerable": true,
+      "best_distance": 0.328,
+      "retrieval_hit": false,
+      "refused": false,
+      "reason": "ok",
+      "citation_valid": true,
+      "citations_count": 1,
+      "from_cache": false
+    },
+    {
+      "question_id": "Q-007",
+      "answerable": true,
+      "best_distance": 0.3425,
+      "retrieval_hit": false,
+      "refused": true,
+      "reason": "insufficient_context",
+      "citation_valid": null,
+      "citations_count": 0,
+      "from_cache": false
+    },
+    {
+      "question_id": "Q-008",
+      "answerable": true,
+      "best_distance": 0.3046,
+      "retrieval_hit": false,
+      "refused": true,
+      "reason": "insufficient_context",
+      "citation_valid": null,
+      "citations_count": 0,
+      "from_cache": false
+    },
+    {
+      "question_id": "Q-009",
+      "answerable": true,
+      "best_distance": 0.2595,
+      "retrieval_hit": false,
+      "refused": false,
+      "reason": "ok",
+      "citation_valid": true,
+      "citations_count": 1,
+      "from_cache": false
+    },
+    {
+      "question_id": "Q-014",
+      "answerable": true,
+      "best_distance": 0.3046,
+      "retrieval_hit": false,
+      "refused": true,
+      "reason": "insufficient_context",
+      "citation_valid": null,
+      "citations_count": 0,
+      "from_cache": false
+    },
+    {
+      "question_id": "Q-015",
+      "answerable": true,
+      "best_distance": 0.415,
+      "retrieval_hit": false,
+      "refused": true,
+      "reason": "below_threshold",
+      "citation_valid": null,
+      "citations_count": 0,
+      "from_cache": false
+    },
+    {
+      "question_id": "Q-016",
+      "answerable": true,
+      "best_distance": 0.2988,
+      "retrieval_hit": false,
+      "refused": true,
+      "reason": "insufficient_context",
+      "citation_valid": null,
+      "citations_count": 0,
+      "from_cache": false
+    },
+    {
+      "question_id": "Q-017",
+      "answerable": true,
+      "best_distance": 0.2737,
+      "retrieval_hit": false,
+      "refused": true,
+      "reason": "insufficient_context",
+      "citation_valid": null,
+      "citations_count": 0,
+      "from_cache": false
+    },
+    {
+      "question_id": "Q-018",
+      "answerable": true,
+      "best_distance": 0.339,
+      "retrieval_hit": true,
+      "refused": true,
+      "reason": "insufficient_context",
+      "citation_valid": null,
+      "citations_count": 0,
+      "from_cache": false
+    },
+    {
+      "question_id": "Q-020",
+      "answerable": true,
+      "best_distance": 0.2775,
+      "retrieval_hit": false,
+      "refused": false,
+      "reason": "ok",
+      "citation_valid": true,
+      "citations_count": 2,
+      "from_cache": false
+    },
+    {
+      "question_id": "Q-021",
+      "answerable": true,
+      "best_distance": 0.3006,
+      "retrieval_hit": true,
+      "refused": true,
+      "reason": "insufficient_context",
+      "citation_valid": null,
+      "citations_count": 0,
+      "from_cache": false
+    },
+    {
+      "question_id": "Q-023",
+      "answerable": true,
+      "best_distance": 0.2194,
+      "retrieval_hit": true,
+      "refused": true,
+      "reason": "insufficient_context",
+      "citation_valid": null,
+      "citations_count": 0,
+      "from_cache": false
+    },
+    {
+      "question_id": "Q-027",
+      "answerable": true,
+      "best_distance": 0.3702,
+      "retrieval_hit": true,
+      "refused": true,
+      "reason": "below_threshold",
+      "citation_valid": null,
+      "citations_count": 0,
+      "from_cache": false
+    },
+    {
+      "question_id": "Q-028",
+      "answerable": true,
+      "best_distance": 0.3191,
+      "retrieval_hit": false,
+      "refused": true,
+      "reason": "insufficient_context",
+      "citation_valid": null,
+      "citations_count": 0,
+      "from_cache": false
+    },
+    {
+      "question_id": "Q-030",
+      "answerable": true,
+      "best_distance": 0.404,
+      "retrieval_hit": false,
+      "refused": true,
+      "reason": "below_threshold",
+      "citation_valid": null,
+      "citations_count": 0,
+      "from_cache": false
+    },
+    {
+      "question_id": "Q-032",
+      "answerable": true,
+      "best_distance": 0.3618,
+      "retrieval_hit": false,
+      "refused": true,
+      "reason": "below_threshold",
+      "citation_valid": null,
+      "citations_count": 0,
+      "from_cache": false
+    },
+    {
+      "question_id": "Q-034",
+      "answerable": true,
+      "best_distance": 0.3019,
+      "retrieval_hit": false,
+      "refused": true,
+      "reason": "insufficient_context",
+      "citation_valid": null,
+      "citations_count": 0,
+      "from_cache": false
+    },
+    {
+      "question_id": "Q-036",
+      "answerable": true,
+      "best_distance": 0.3776,
+      "retrieval_hit": false,
+      "refused": true,
+      "reason": "below_threshold",
+      "citation_valid": null,
+      "citations_count": 0,
+      "from_cache": false
+    },
+    {
+      "question_id": "Q-038",
+      "answerable": true,
+      "best_distance": 0.2895,
+      "retrieval_hit": false,
+      "refused": true,
+      "reason": "insufficient_context",
+      "citation_valid": null,
+      "citations_count": 0,
+      "from_cache": false
+    },
+    {
+      "question_id": "Q-039",
+      "answerable": true,
+      "best_distance": 0.3919,
+      "retrieval_hit": false,
+      "refused": true,
+      "reason": "below_threshold",
+      "citation_valid": null,
+      "citations_count": 0,
+      "from_cache": false
+    },
+    {
+      "question_id": "Q-040",
+      "answerable": true,
+      "best_distance": 0.3064,
+      "retrieval_hit": false,
+      "refused": true,
+      "reason": "insufficient_context",
+      "citation_valid": null,
+      "citations_count": 0,
+      "from_cache": false
+    },
+    {
+      "question_id": "Q-041",
+      "answerable": false,
+      "best_distance": 0.4257,
+      "retrieval_hit": null,
+      "refused": true,
+      "reason": "below_threshold",
+      "citation_valid": null,
+      "citations_count": 0,
+      "from_cache": false
+    },
+    {
+      "question_id": "Q-044",
+      "answerable": false,
+      "best_distance": 0.4384,
+      "retrieval_hit": null,
+      "refused": true,
+      "reason": "below_threshold",
+      "citation_valid": null,
+      "citations_count": 0,
+      "from_cache": false
+    },
+    {
+      "question_id": "Q-045",
+      "answerable": false,
+      "best_distance": 0.4307,
+      "retrieval_hit": null,
+      "refused": true,
+      "reason": "below_threshold",
+      "citation_valid": null,
+      "citations_count": 0,
+      "from_cache": false
+    },
+    {
+      "question_id": "Q-046",
+      "answerable": false,
+      "best_distance": 0.4836,
+      "retrieval_hit": null,
+      "refused": true,
+      "reason": "below_threshold",
+      "citation_valid": null,
+      "citations_count": 0,
+      "from_cache": false
+    },
+    {
+      "question_id": "Q-047",
+      "answerable": false,
+      "best_distance": 0.4312,
+      "retrieval_hit": null,
+      "refused": true,
+      "reason": "below_threshold",
+      "citation_valid": null,
+      "citations_count": 0,
+      "from_cache": false
+    },
+    {
+      "question_id": "Q-050",
+      "answerable": false,
+      "best_distance": 0.332,
+      "retrieval_hit": null,
+      "refused": true,
+      "reason": "insufficient_context",
+      "citation_valid": null,
+      "citations_count": 0,
+      "from_cache": false
+    }
+  ]
+}

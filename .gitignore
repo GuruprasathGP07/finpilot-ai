@@ -4,6 +4,7 @@ __pycache__/
 .pytest_cache/
 real_data/
 extraction/.cache/
+rag/.cache/
 data_gen/output/bills/
 data_gen/output_heldout/bills/
 data_gen/output_heldout2/bills/
