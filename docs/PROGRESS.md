@@ -11,8 +11,8 @@
 | Stage 5a (`database & API`) | done | `stage-5a-done` (`e7896ad`) | 10 |
 | Stage 4 (`RAG`) | done | `stage-4-done` (`2a861a0`) | 5 |
 | Stage 6 (`agents`) | done | `stage-6-done` (`20cd460`) | 5 offline + 1 live |
-| Stage 7 (`React frontend`) | done | `stage-7-done` | 10 vitest + 1 E2E smoke (50 pytest + 10 vitest) |
-| Stage 7b (`UI redesign`) | not started | - | 0 |
+| Stage 7 (`React frontend`) | done | `stage-7-done` (`2086325`) | 10 vitest + 1 E2E smoke |
+| Stage 7b (`UI redesign`) | done | `stage-7b-done` | 50 pytest + 10 vitest + 1 E2E smoke |
 | Stage 8 (`packaging`) | not started | - | 0 |
 
 ## Decisions Made
@@ -29,16 +29,16 @@
 - Tuned `distance_threshold = 0.3561` strictly on the 20-question dev split (`eval/rag_split.json`) and recorded it in `rag/config.json`; evaluated the 30-question test split once without re-tuning.
 - Registered `live` and `slow` markers in `pytest.ini` with `addopts = -m "not live"` so live Gemini smoke tests stay opt-in (`pytest -m live`).
 - Used `PostgresSaver.from_conn_string(...)` with `setup()` called during FastAPI lifespan so LangGraph `interrupt` / `Command(resume=...)` persists across process restarts.
-- Built Stage 7 React frontend with Vite + TypeScript + Tailwind + `react-router-dom` (zero state-management or UI libraries), plain functional styling before Stage 7b redesign, and inline confirmation before approving/rejecting findings.
+- Stage 7b redesigned `web/` with a ledger-first warm neutral palette (`#F7F6F2` canvas, `#1E4E5F` single accent, WCAG AA/AAA contrast), self-hosted `IBM Plex Sans` + `IBM Plex Mono` fonts (zero CDN), marker+label `StatusBadge`, sticky tables/inspectors, accessible `ConfirmDialog`, keyboard-navigable rows, `prefers-reduced-motion`, and task-named navigation (`What I owe`, `Needs checking`, `Ask about GST`, `Bills`).
 
 ## Known Issues
 
-- `fitz` deprecation `FutureWarning` from PyMuPDF during tests (`extraction/pdf_render.py` is frozen from Stage 2; left untouched per spec rule 12).
-- `alembic/config.py` emits a `DeprecationWarning` about `path_separator` not being set in `alembic.ini`.
-- `langchain-community` emits a `DeprecationWarning` on `PyPDFLoader` import.
+- Chrome DevTools remote debugging was not enabled during Stage 7b (`DevToolsActivePort` not found), so visual audit and verification were performed via structured code review + responsive CSS audit + Vitest + Vite build + E2E smoke.
+- `web/tsconfig.tsbuildinfo` is untracked after `tsc -b` (will be added to `.gitignore` in Stage 8).
+- Existing Python deprecation warnings remain (PyMuPDF `fitz`, `langchain-community`, `alembic.ini`).
 - SEED=7 held-out extraction has 3 `supplier_gstin` misreads on noisy scans (147/150), which propagate to 3 `invalid_gstin` false positives in full-pipeline validation.
 - Stage 4 RAG test retrieval hit rate (`4/24 = 16.7%`) and wrong-refusal rate (`20/24 = 83.3%`) are weak due to missing standalone CBIC/GSTN/ICAI PDFs and dense-only top-4 retrieval over 1,906 statutory chunks.
 
 ## Next Step
 
-- Stage 7b (UI Redesign — audit, design direction for approval, implement, verify) — awaiting user confirmation ("continue").
+- Stage 8 (Packaging: Dockerfiles, compose stack, CI workflow, `make_results.py`, README, `real_bills_eval.py`, LICENSE, ARCHITECTURE.md) — awaiting user confirmation ("continue").

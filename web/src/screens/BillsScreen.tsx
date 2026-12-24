@@ -2,6 +2,9 @@ import { useCallback, useEffect, useState, type ChangeEvent } from "react";
 import { api } from "../api/client";
 import type { BillDetailOut, BillSummaryOut } from "../api/types";
 import { EmptyState, ErrorBanner, LoadingState } from "../components/StatusStates";
+import { StatusBadge } from "../components/ui/Badge";
+import { InspectorPanel } from "../components/ui/Panel";
+import { LedgerHead, LedgerRow, LedgerTable } from "../components/ui/Table";
 import {
   formatDate,
   formatINR,
@@ -9,18 +12,18 @@ import {
   validateUploadFile,
 } from "../lib/format";
 
-const HEADER_CONF_FIELDS: Array<{ key: string; label: string }> = [
-  { key: "invoice_number", label: "Invoice Number" },
+const HEADER_CONF_FIELDS: Array<{ key: string; label: string; mono?: boolean; money?: boolean }> = [
+  { key: "invoice_number", label: "Invoice Number", mono: true },
   { key: "bill_date", label: "Bill Date" },
   { key: "due_date", label: "Due Date" },
   { key: "supplier_name", label: "Supplier Name" },
-  { key: "supplier_gstin", label: "Supplier GSTIN" },
-  { key: "subtotal", label: "Subtotal" },
-  { key: "cgst_total", label: "CGST" },
-  { key: "sgst_total", label: "SGST" },
-  { key: "igst_total", label: "IGST" },
-  { key: "tax_total", label: "Tax Total" },
-  { key: "grand_total", label: "Grand Total" },
+  { key: "supplier_gstin", label: "Supplier GSTIN", mono: true },
+  { key: "subtotal", label: "Subtotal", money: true },
+  { key: "cgst_total", label: "CGST", money: true },
+  { key: "sgst_total", label: "SGST", money: true },
+  { key: "igst_total", label: "IGST", money: true },
+  { key: "tax_total", label: "Tax Total", money: true },
+  { key: "grand_total", label: "Grand Total", money: true },
 ];
 
 export function BillsScreen() {
@@ -97,35 +100,46 @@ export function BillsScreen() {
   }
 
   return (
-    <div className="space-y-4">
-      <div className="flex flex-wrap items-center justify-between gap-4">
+    <div className="space-y-5">
+      <div className="flex flex-wrap items-end justify-between gap-4 border-b border-[var(--border-hairline)] pb-4">
         <div>
-          <h1 className="text-xl font-semibold">Supplier Bills</h1>
-          <p className="text-sm text-gray-600">
-            Showing {bills.length} of {total} bills
+          <h1 className="text-xl font-semibold tracking-tight text-[var(--ink-primary)]">Bills</h1>
+          <p className="mt-0.5 text-sm text-[var(--ink-secondary)]">
+            Showing <span className="num-tabular font-medium">{bills.length}</span> of{" "}
+            <span className="num-tabular font-medium">{total}</span> supplier bills
           </p>
         </div>
 
-        <label className="inline-flex cursor-pointer items-center gap-2 rounded bg-gray-900 px-4 py-2 text-sm font-medium text-white hover:bg-gray-800">
-          <span>{uploading ? "Uploading..." : "Upload Bill (PNG / JPG / PDF)"}</span>
+        <label className="inline-flex cursor-pointer items-center gap-2 rounded-[var(--radius-md)] border border-[var(--accent)] bg-[var(--accent)] px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-[var(--accent-hover)] focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-[var(--accent)]">
+          <span>{uploading ? "Uploading..." : "Upload Bill"}</span>
           <input
             type="file"
+            aria-label="Upload supplier bill (PNG, JPG, or PDF, max 10 MB)"
             accept=".png,.jpg,.jpeg,.pdf,image/png,image/jpeg,application/pdf"
             disabled={uploading}
             onChange={(e) => void handleFileChange(e)}
-            className="hidden"
+            className="sr-only"
           />
         </label>
       </div>
 
-      <div className="rounded border border-blue-200 bg-blue-50 px-4 py-2.5 text-xs text-blue-900">
-        <strong>Privacy notice:</strong> Uploaded bills are sent to the Gemini API for structured
-        field extraction (PNG, JPG, or PDF, max 10 MB).
+      <div
+        role="note"
+        className="rounded-[var(--radius-md)] border border-[var(--border-hairline)] bg-[var(--bg-subtle)] px-4 py-2.5 text-xs text-[var(--ink-secondary)]"
+      >
+        <strong className="text-[var(--ink-primary)]">Privacy notice:</strong> Uploaded bills are
+        sent to the Gemini API for structured field extraction (PNG, JPG, or PDF, max 10 MB).
       </div>
 
       {uploadError && <ErrorBanner message={uploadError} />}
       {uploadNotice && (
-        <div className="rounded border border-green-300 bg-green-50 px-4 py-2.5 text-sm text-green-900">
+        <div
+          role="status"
+          className="rounded-[var(--radius-md)] border border-[var(--status-ok-border)] bg-[var(--status-ok-bg)] px-4 py-2.5 text-sm text-[var(--status-ok-fg)]"
+        >
+          <strong aria-hidden="true" className="mr-1.5">
+            ✓
+          </strong>
           {uploadNotice}
         </div>
       )}
@@ -136,130 +150,170 @@ export function BillsScreen() {
       ) : bills.length === 0 ? (
         <EmptyState message="No bills found. Load demo data or upload a supplier bill." />
       ) : (
-        <div className="grid gap-6 lg:grid-cols-3">
-          <div className="overflow-x-auto rounded border border-gray-200 bg-white lg:col-span-2">
-            <table className="min-w-full divide-y divide-gray-200 text-sm">
-              <thead className="bg-gray-50 text-left text-xs font-medium uppercase text-gray-500">
+        <div className="grid gap-6 lg:grid-cols-12">
+          <div className="lg:col-span-8">
+            <LedgerTable caption="Supplier bills register">
+              <LedgerHead>
                 <tr>
-                  <th className="px-3 py-2">Bill ID</th>
-                  <th className="px-3 py-2">Invoice #</th>
-                  <th className="px-3 py-2">Date</th>
-                  <th className="px-3 py-2">Supplier</th>
-                  <th className="px-3 py-2">GSTIN</th>
-                  <th className="px-3 py-2 text-right">Grand Total</th>
-                  <th className="px-3 py-2">Check</th>
+                  <th scope="col" className="px-3 py-2.5">
+                    Bill ID
+                  </th>
+                  <th scope="col" className="px-3 py-2.5">
+                    Invoice #
+                  </th>
+                  <th scope="col" className="px-3 py-2.5">
+                    Date
+                  </th>
+                  <th scope="col" className="px-3 py-2.5">
+                    Supplier
+                  </th>
+                  <th scope="col" className="px-3 py-2.5">
+                    GSTIN
+                  </th>
+                  <th scope="col" className="px-3 py-2.5 text-right">
+                    Grand Total
+                  </th>
+                  <th scope="col" className="px-3 py-2.5">
+                    Read Check
+                  </th>
                 </tr>
-              </thead>
-              <tbody className="divide-y divide-gray-100">
+              </LedgerHead>
+              <tbody>
                 {bills.map((bill) => {
                   const misread =
                     bill.possibly_misread ||
                     isPossiblyMisread(bill.supplier_gstin, bill.confidences?.supplier_gstin);
                   const active = selected?.bill_id === bill.bill_id;
                   return (
-                    <tr
+                    <LedgerRow
                       key={bill.bill_id}
-                      onClick={() => void handleSelectBill(bill.bill_id)}
-                      className={`cursor-pointer hover:bg-gray-50 ${
-                        active ? "bg-blue-50" : ""
-                      }`}
+                      selected={active}
+                      onActivate={() => void handleSelectBill(bill.bill_id)}
                     >
-                      <td className="px-3 py-2 font-mono text-xs">{bill.bill_id}</td>
-                      <td className="px-3 py-2 font-mono text-xs">{bill.invoice_number || "—"}</td>
-                      <td className="px-3 py-2 whitespace-nowrap">{formatDate(bill.bill_date)}</td>
-                      <td className="px-3 py-2">{bill.supplier_name || "—"}</td>
-                      <td className="px-3 py-2 font-mono text-xs">{bill.supplier_gstin || "—"}</td>
-                      <td className="px-3 py-2 text-right tabular-nums">
+                      <td className="font-mono-code whitespace-nowrap px-3 py-2.5 text-xs">
+                        {bill.bill_id}
+                      </td>
+                      <td className="font-mono-code whitespace-nowrap px-3 py-2.5 text-xs">
+                        {bill.invoice_number || "—"}
+                      </td>
+                      <td className="whitespace-nowrap px-3 py-2.5 text-xs text-[var(--ink-secondary)]">
+                        {formatDate(bill.bill_date)}
+                      </td>
+                      <td className="px-3 py-2.5 font-medium text-[var(--ink-primary)]">
+                        {bill.supplier_name || "—"}
+                      </td>
+                      <td className="font-mono-code whitespace-nowrap px-3 py-2.5 text-xs text-[var(--ink-secondary)]">
+                        {bill.supplier_gstin || "—"}
+                      </td>
+                      <td className="num-tabular whitespace-nowrap px-3 py-2.5 text-right font-medium">
                         {formatINR(bill.grand_total)}
                       </td>
-                      <td className="px-3 py-2">
+                      <td className="px-3 py-2.5">
                         {misread ? (
-                          <span className="rounded bg-amber-100 px-2 py-0.5 text-xs font-medium text-amber-900">
-                            possibly misread
-                          </span>
+                          <StatusBadge tone="warn" label="Possibly misread" />
                         ) : (
-                          <span className="text-xs text-gray-500">OK</span>
+                          <StatusBadge tone="ok" label="Verified" />
                         )}
                       </td>
-                    </tr>
+                    </LedgerRow>
                   );
                 })}
               </tbody>
-            </table>
+            </LedgerTable>
           </div>
 
-          <div className="rounded border border-gray-200 bg-white p-4">
-            <h2 className="mb-3 text-base font-semibold">Extracted Fields &amp; Confidence</h2>
-            {detailLoading ? (
-              <p className="text-sm text-gray-600">Loading bill details...</p>
-            ) : !selected ? (
-              <p className="text-sm text-gray-600">Select a bill to inspect extracted fields.</p>
-            ) : (
-              <div className="space-y-4 text-sm">
-                <div className="flex items-center justify-between">
-                  <span className="font-mono font-medium">{selected.bill_id}</span>
-                  {(selected.possibly_misread ||
+          <div className="lg:col-span-4">
+            <InspectorPanel
+              title="Extracted Fields & Confidence"
+              subtitle={selected ? selected.bill_id : "Select a bill row to inspect"}
+              sticky
+            >
+              {detailLoading ? (
+                <p className="text-sm text-[var(--ink-secondary)]">Loading bill details...</p>
+              ) : !selected ? (
+                <p className="text-sm text-[var(--ink-secondary)]">
+                  Click or press Enter on any bill in the ledger to inspect its extracted fields and
+                  per-field confidence scores.
+                </p>
+              ) : (
+                <div className="space-y-4 text-sm">
+                  <div className="flex items-center justify-between">
+                    <span className="font-mono-code text-xs font-medium text-[var(--ink-primary)]">
+                      {selected.source_file || selected.bill_id}
+                    </span>
+                    {selected.possibly_misread ||
                     isPossiblyMisread(
                       selected.supplier_gstin,
                       selected.confidences?.supplier_gstin
-                    )) && (
-                    <span className="rounded bg-amber-100 px-2 py-0.5 text-xs font-medium text-amber-900">
-                      possibly misread
-                    </span>
-                  )}
-                </div>
+                    ) ? (
+                      <StatusBadge tone="warn" label="Possibly misread" />
+                    ) : (
+                      <StatusBadge tone="ok" label="Verified" />
+                    )}
+                  </div>
 
-                <dl className="divide-y divide-gray-100 text-xs">
-                  {HEADER_CONF_FIELDS.map(({ key, label }) => {
-                    const rawVal = selected[key as keyof BillDetailOut];
-                    const formatted =
-                      typeof rawVal === "number"
-                        ? formatINR(rawVal)
+                  <dl className="divide-y divide-[var(--border-hairline)] text-xs">
+                    {HEADER_CONF_FIELDS.map(({ key, label, mono, money }) => {
+                      const rawVal = selected[key as keyof BillDetailOut];
+                      const formatted = money
+                        ? formatINR(rawVal as number | null)
                         : key.includes("date")
                           ? formatDate(rawVal as string | null)
                           : String(rawVal ?? "—");
-                    const conf = selected.confidences?.[key];
-                    return (
-                      <div key={key} className="flex items-center justify-between py-1.5">
-                        <dt className="text-gray-600">{label}</dt>
-                        <dd className="text-right">
-                          <span className="font-medium text-gray-900">{formatted}</span>
-                          {conf !== undefined && (
-                            <span className="ml-2 text-gray-500">
-                              ({Math.round(conf * 100)}%)
+                      const conf = selected.confidences?.[key];
+                      return (
+                        <div key={key} className="flex items-baseline justify-between gap-2 py-1.5">
+                          <dt className="text-[var(--ink-secondary)]">{label}</dt>
+                          <dd className="text-right">
+                            <span
+                              className={`font-medium text-[var(--ink-primary)] ${
+                                mono ? "font-mono-code" : ""
+                              } ${money ? "num-tabular" : ""}`}
+                            >
+                              {formatted}
                             </span>
-                          )}
-                        </dd>
-                      </div>
-                    );
-                  })}
-                </dl>
+                            {conf !== undefined && (
+                              <span className="num-tabular ml-2 text-[var(--ink-muted)]">
+                                {Math.round(conf * 100)}%
+                              </span>
+                            )}
+                          </dd>
+                        </div>
+                      );
+                    })}
+                  </dl>
 
-                <div>
-                  <h3 className="mb-1.5 text-xs font-semibold uppercase text-gray-500">
-                    Line Items ({selected.items.length})
-                  </h3>
-                  {selected.items.length === 0 ? (
-                    <p className="text-xs text-gray-500">No line items extracted.</p>
-                  ) : (
-                    <ul className="space-y-1.5 text-xs">
-                      {selected.items.map((item) => (
-                        <li
-                          key={item.id}
-                          className="rounded border border-gray-100 bg-gray-50 p-2"
-                        >
-                          <div className="font-medium">{item.description || "Item"}</div>
-                          <div className="text-gray-600">
-                            HSN {item.hsn_code || "—"} · Qty {item.quantity ?? "—"} · GST{" "}
-                            {item.gst_rate ?? "—"}% · Total {formatINR(item.line_total)}
-                          </div>
-                        </li>
-                      ))}
-                    </ul>
-                  )}
+                  <div>
+                    <h3 className="mb-2 text-xs font-semibold uppercase tracking-wider text-[var(--ink-secondary)]">
+                      Line Items ({selected.items.length})
+                    </h3>
+                    {selected.items.length === 0 ? (
+                      <p className="text-xs text-[var(--ink-muted)]">No line items extracted.</p>
+                    ) : (
+                      <ul className="divide-y divide-[var(--border-hairline)] border-t border-[var(--border-hairline)] text-xs">
+                        {selected.items.map((item) => (
+                          <li key={item.id} className="py-2">
+                            <div className="font-medium text-[var(--ink-primary)]">
+                              {item.description || "Item"}
+                            </div>
+                            <div className="mt-0.5 flex flex-wrap justify-between gap-2 text-[var(--ink-secondary)]">
+                              <span>
+                                HSN <span className="font-mono-code">{item.hsn_code || "—"}</span> ·
+                                Qty <span className="num-tabular">{item.quantity ?? "—"}</span> ·
+                                GST <span className="num-tabular">{item.gst_rate ?? "—"}%</span>
+                              </span>
+                              <span className="num-tabular font-medium text-[var(--ink-primary)]">
+                                {formatINR(item.line_total)}
+                              </span>
+                            </div>
+                          </li>
+                        ))}
+                      </ul>
+                    )}
+                  </div>
                 </div>
-              </div>
-            )}
+              )}
+            </InspectorPanel>
           </div>
         </div>
       )}

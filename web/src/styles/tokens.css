@@ -1,0 +1,90 @@
+:root {
+  --bg-canvas: #f7f6f2;
+  --bg-surface: #ffffff;
+  --bg-subtle: #efece4;
+  --bg-row-hover: #f4f2ec;
+  --bg-row-selected: #e7f0f3;
+
+  --ink-primary: #18181b;
+  --ink-secondary: #4a4d52;
+  --ink-muted: #595d62;
+
+  --border-hairline: #d8d4c8;
+  --border-strong: #b8b2a2;
+
+  --accent: #1e4e5f;
+  --accent-hover: #163b48;
+  --accent-soft: #e7f0f3;
+
+  --status-ok-fg: #165b33;
+  --status-ok-bg: #eaf6ee;
+  --status-ok-border: #b8dfc4;
+
+  --status-warn-fg: #7c4a03;
+  --status-warn-bg: #fef5e6;
+  --status-warn-border: #ebd0a0;
+
+  --status-err-fg: #8e1b1b;
+  --status-err-bg: #fdecec;
+  --status-err-border: #ebbaba;
+
+  --status-neutral-fg: #3f444a;
+  --status-neutral-bg: #f1f0ec;
+  --status-neutral-border: #d5d1c6;
+
+  --font-sans: "IBM Plex Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+  --radius-sm: 3px;
+  --radius-md: 4px;
+}
+
+html,
+body {
+  background-color: var(--bg-canvas);
+  color: var(--ink-primary);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  line-height: 1.5;
+}
+
+.font-mono-code {
+  font-family: var(--font-mono);
+}
+
+.num-tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  z-index: 50;
+  background: var(--accent);
+  color: #ffffff;
+  padding: 0.5rem 1rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.skip-link:focus {
+  left: 0.75rem;
+  top: 0.75rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

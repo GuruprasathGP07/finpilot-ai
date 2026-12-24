@@ -1,7 +1,11 @@
-import { useCallback, useEffect, useState, type FormEvent } from "react";
+import { useCallback, useEffect, useState, type FormEvent, type KeyboardEvent } from "react";
 import { api } from "../api/client";
 import type { AgentRunOut, AskOut } from "../api/types";
 import { EmptyState, ErrorBanner, LoadingState } from "../components/StatusStates";
+import { StatusBadge } from "../components/ui/Badge";
+import { Button } from "../components/ui/Button";
+import { TextInput } from "../components/ui/Input";
+import { InspectorPanel } from "../components/ui/Panel";
 import { formatDate } from "../lib/format";
 
 type ActiveResult = {
@@ -13,6 +17,17 @@ type ActiveResult = {
   flags: string[];
   status: AgentRunOut["status"];
 };
+
+function runStatusTone(status: AgentRunOut["status"]): "ok" | "error" | "warn" | "neutral" {
+  if (status === "approved") return "ok";
+  if (status === "rejected") return "error";
+  if (status === "pending_approval") return "warn";
+  return "neutral";
+}
+
+function runStatusLabel(status: AgentRunOut["status"]): string {
+  return status.replace(/_/g, " ");
+}
 
 export function AskScreen() {
   const [question, setQuestion] = useState("");
@@ -81,172 +96,209 @@ export function AskScreen() {
     }
   }
 
+  function selectRun(run: AgentRunOut) {
+    setActive({
+      thread_id: run.thread_id,
+      question: run.question,
+      route: run.route,
+      report: run.report,
+      citations: run.citations,
+      flags: run.flags,
+      status: run.status,
+    });
+  }
+
+  function handleRunKeyDown(e: KeyboardEvent<HTMLLIElement>, run: AgentRunOut) {
+    if (e.key === "Enter" || e.key === " ") {
+      e.preventDefault();
+      selectRun(run);
+    }
+  }
+
   return (
-    <div className="space-y-6">
-      <div>
-        <h1 className="text-xl font-semibold">Ask FinPilot</h1>
-        <p className="text-sm text-gray-600">
-          Ask about supplier balances, audit problems, or Indian GST compliance rules.
+    <div className="space-y-5">
+      <div className="border-b border-[var(--border-hairline)] pb-4">
+        <h1 className="text-xl font-semibold tracking-tight text-[var(--ink-primary)]">
+          Ask about GST
+        </h1>
+        <p className="mt-0.5 text-sm text-[var(--ink-secondary)]">
+          Query supplier balances, audit findings, or Indian GST compliance rules with citations.
         </p>
       </div>
 
-      <form onSubmit={(e) => void handleAsk(e)} className="flex gap-2">
-        <input
-          type="text"
+      <form
+        onSubmit={(e) => void handleAsk(e)}
+        className="flex flex-col gap-2 sm:flex-row sm:items-end"
+      >
+        <TextInput
+          id="ask-question-input"
+          label="Question"
           value={question}
           onChange={(e) => setQuestion(e.target.value)}
           placeholder="e.g., How much do we owe suppliers this week? or What is the 180-day ITC rule?"
-          aria-label="Ask a question"
-          className="flex-1 rounded border border-gray-300 bg-white px-3 py-2 text-sm"
         />
-        <button
-          type="submit"
-          disabled={submitting || !question.trim()}
-          className="rounded bg-gray-900 px-4 py-2 text-sm font-medium text-white hover:bg-gray-800 disabled:opacity-50"
-        >
+        <Button type="submit" variant="primary" disabled={submitting || !question.trim()}>
           {submitting ? "Asking..." : "Ask"}
-        </button>
+        </Button>
       </form>
 
       {error && <ErrorBanner message={error} onRetry={() => void loadRuns()} />}
 
-      <div className="grid gap-6 lg:grid-cols-3">
-        <div className="space-y-4 lg:col-span-2">
+      <div className="grid gap-6 lg:grid-cols-12">
+        <div className="lg:col-span-8">
           {active ? (
-            <div className="space-y-4 rounded border border-gray-200 bg-white p-5">
-              <div className="flex flex-wrap items-center justify-between gap-2">
-                <div className="text-xs text-gray-500">
-                  Route: <strong>{active.route}</strong> · Thread{" "}
-                  <span className="font-mono">{active.thread_id}</span>
+            <section
+              aria-label="Current answer"
+              className="space-y-4 rounded-[var(--radius-md)] border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-5"
+            >
+              <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--border-hairline)] pb-3">
+                <div className="text-xs text-[var(--ink-secondary)]">
+                  Route: <strong className="text-[var(--ink-primary)]">{active.route}</strong> ·
+                  Thread <span className="font-mono-code">{active.thread_id}</span>
                 </div>
-                <span
-                  className={`rounded px-2 py-0.5 text-xs font-medium ${
-                    active.status === "approved"
-                      ? "bg-green-100 text-green-800"
-                      : active.status === "rejected"
-                        ? "bg-red-100 text-red-800"
-                        : active.status === "pending_approval"
-                          ? "bg-amber-100 text-amber-900"
-                          : "bg-gray-100 text-gray-800"
-                  }`}
-                >
-                  {active.status}
-                </span>
+                <StatusBadge
+                  tone={runStatusTone(active.status)}
+                  label={runStatusLabel(active.status)}
+                />
               </div>
 
-              <div className="text-sm font-medium text-gray-900">{active.question}</div>
+              <h2 className="text-base font-semibold text-[var(--ink-primary)]">
+                {active.question}
+              </h2>
 
               {active.flags.includes("unverified_numbers") && (
-                <div className="rounded border border-amber-300 bg-amber-50 px-3 py-2 text-xs text-amber-950">
-                  Warning: Flagged as <strong>unverified_numbers</strong>. Verify amounts against
-                  source records before approving.
+                <div
+                  role="alert"
+                  className="rounded-[var(--radius-sm)] border border-[var(--status-warn-border)] bg-[var(--status-warn-bg)] px-3 py-2 text-xs text-[var(--status-warn-fg)]"
+                >
+                  <strong aria-hidden="true" className="mr-1">
+                    ▲
+                  </strong>
+                  Flagged as <strong>unverified_numbers</strong>. Verify amounts against source
+                  records before approving.
                 </div>
               )}
 
               {active.status === "refused" && (
-                <div className="rounded border border-gray-300 bg-gray-50 px-3 py-2 text-xs text-gray-800">
+                <div
+                  role="status"
+                  className="rounded-[var(--radius-sm)] border border-[var(--status-neutral-border)] bg-[var(--status-neutral-bg)] px-3 py-2 text-xs text-[var(--status-neutral-fg)]"
+                >
+                  <strong aria-hidden="true" className="mr-1">
+                    ●
+                  </strong>
                   <strong>Refused:</strong> Not enough supporting evidence in the GST corpus.
                 </div>
               )}
 
               {active.status === "unclear" && (
-                <div className="rounded border border-blue-200 bg-blue-50 px-3 py-2 text-xs text-blue-900">
+                <div
+                  role="status"
+                  className="rounded-[var(--radius-sm)] border border-[var(--border-strong)] bg-[var(--accent-soft)] px-3 py-2 text-xs text-[var(--accent)]"
+                >
                   <strong>Clarification needed:</strong> Try rephrasing using one of the examples
                   below.
                 </div>
               )}
 
-              <div className="whitespace-pre-wrap rounded bg-gray-50 p-3 text-sm text-gray-900">
+              <div className="whitespace-pre-wrap rounded-[var(--radius-sm)] border border-[var(--border-hairline)] bg-[var(--bg-canvas)] p-3.5 text-sm text-[var(--ink-primary)]">
                 {active.report}
               </div>
 
               {active.citations.length > 0 && (
                 <div className="space-y-2">
-                  <h3 className="text-xs font-semibold uppercase text-gray-500">
+                  <h3 className="text-xs font-semibold uppercase tracking-wider text-[var(--ink-secondary)]">
                     Citations ({active.citations.length})
                   </h3>
-                  <ul className="space-y-2 text-xs">
+                  <ol className="space-y-2 text-xs">
                     {active.citations.map((c, idx) => (
                       <li
                         key={`${c.document}-${c.page}-${idx}`}
-                        className="rounded border border-gray-200 bg-gray-50 p-2.5"
+                        className="rounded-[var(--radius-sm)] border border-[var(--border-hairline)] bg-[var(--bg-canvas)] p-2.5"
                       >
-                        <div className="font-medium text-gray-900">
-                          [{idx + 1}] {c.document} — {c.section} (p. {c.page})
+                        <div className="font-medium text-[var(--ink-primary)]">
+                          <span className="font-mono-code">[{idx + 1}]</span> {c.document} —{" "}
+                          {c.section} (p. <span className="num-tabular">{c.page}</span>)
                         </div>
-                        <p className="mt-1 text-gray-600">{c.excerpt}</p>
+                        <p className="mt-1 text-[var(--ink-secondary)]">{c.excerpt}</p>
                       </li>
                     ))}
-                  </ul>
+                  </ol>
                 </div>
               )}
 
               {active.status === "pending_approval" && (
-                <div className="flex items-center justify-between gap-3 border-t border-gray-200 pt-3">
-                  <span className="text-xs text-amber-900">
-                    Pending human approval — review before accepting.
+                <div className="flex flex-wrap items-center justify-between gap-3 border-t border-[var(--border-hairline)] pt-3">
+                  <span className="text-xs font-medium text-[var(--status-warn-fg)]">
+                    ▲ Pending human approval — review before accepting.
                   </span>
                   <div className="flex gap-2">
-                    <button
-                      type="button"
+                    <Button
+                      variant="approve"
+                      size="sm"
                       disabled={deciding}
                       onClick={() => void handleDecide("approve")}
-                      className="rounded bg-green-700 px-3 py-1.5 text-xs font-medium text-white hover:bg-green-800 disabled:opacity-50"
                     >
                       Approve Report
-                    </button>
-                    <button
-                      type="button"
+                    </Button>
+                    <Button
+                      variant="reject"
+                      size="sm"
                       disabled={deciding}
                       onClick={() => void handleDecide("reject")}
-                      className="rounded bg-red-700 px-3 py-1.5 text-xs font-medium text-white hover:bg-red-800 disabled:opacity-50"
                     >
                       Reject Report
-                    </button>
+                    </Button>
                   </div>
                 </div>
               )}
-            </div>
+            </section>
           ) : (
             <EmptyState message="Submit a question above or select a previous run from the history list." />
           )}
         </div>
 
-        <div className="rounded border border-gray-200 bg-white p-4">
-          <h2 className="mb-3 text-base font-semibold">Recent Runs ({runs.length})</h2>
-          {runsLoading ? (
-            <LoadingState label="Loading history..." />
-          ) : runs.length === 0 ? (
-            <p className="text-sm text-gray-600">No previous runs yet.</p>
-          ) : (
-            <ul className="divide-y divide-gray-100 text-xs">
-              {runs.map((run) => (
-                <li
-                  key={run.thread_id}
-                  onClick={() =>
-                    setActive({
-                      thread_id: run.thread_id,
-                      question: run.question,
-                      route: run.route,
-                      report: run.report,
-                      citations: run.citations,
-                      flags: run.flags,
-                      status: run.status,
-                    })
-                  }
-                  className="cursor-pointer py-2.5 hover:bg-gray-50"
-                >
-                  <div className="line-clamp-2 font-medium text-gray-900">{run.question}</div>
-                  <div className="mt-1 flex items-center justify-between text-gray-500">
-                    <span>
-                      {run.route} · {run.status}
-                    </span>
-                    <span>{formatDate(run.created_at)}</span>
-                  </div>
-                </li>
-              ))}
-            </ul>
-          )}
+        <div className="lg:col-span-4">
+          <InspectorPanel title="Recent Runs" subtitle={`${runs.length} recorded`} sticky>
+            {runsLoading ? (
+              <LoadingState label="Loading history..." />
+            ) : runs.length === 0 ? (
+              <p className="text-sm text-[var(--ink-secondary)]">No previous runs yet.</p>
+            ) : (
+              <ul className="divide-y divide-[var(--border-hairline)] text-xs">
+                {runs.map((run) => {
+                  const isSelected = active?.thread_id === run.thread_id;
+                  return (
+                    <li
+                      key={run.thread_id}
+                      tabIndex={0}
+                      aria-selected={isSelected}
+                      onClick={() => selectRun(run)}
+                      onKeyDown={(e) => handleRunKeyDown(e, run)}
+                      className={`cursor-pointer px-2 py-2.5 transition-colors ${
+                        isSelected
+                          ? "bg-[var(--bg-row-selected)]"
+                          : "hover:bg-[var(--bg-row-hover)]"
+                      }`}
+                    >
+                      <div className="line-clamp-2 font-medium text-[var(--ink-primary)]">
+                        {run.question}
+                      </div>
+                      <div className="mt-1.5 flex items-center justify-between gap-2">
+                        <StatusBadge
+                          tone={runStatusTone(run.status)}
+                          label={`${run.route} · ${runStatusLabel(run.status)}`}
+                        />
+                        <span className="text-[var(--ink-muted)]">
+                          {formatDate(run.created_at)}
+                        </span>
+                      </div>
+                    </li>
+                  );
+                })}
+              </ul>
+            )}
+          </InspectorPanel>
         </div>
       </div>
     </div>

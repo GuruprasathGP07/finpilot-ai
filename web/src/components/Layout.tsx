@@ -1,31 +1,38 @@
 import { NavLink, Outlet } from "react-router-dom";
 
 const NAV_ITEMS = [
+  { to: "/balances", label: "What I owe" },
+  { to: "/issues", label: "Needs checking" },
+  { to: "/ask", label: "Ask about GST" },
   { to: "/bills", label: "Bills" },
-  { to: "/balances", label: "Balances" },
-  { to: "/issues", label: "Issues" },
-  { to: "/ask", label: "Ask" },
 ];
 
 export function Layout() {
   return (
-    <div className="min-h-screen bg-gray-50 text-gray-900">
-      <header className="border-b border-gray-200 bg-white">
-        <div className="mx-auto flex max-w-7xl items-center justify-between px-4 py-3">
-          <div>
-            <span className="text-lg font-semibold text-gray-900">FinPilot AI</span>
-            <span className="ml-2 text-xs text-gray-500">GST Compliance Copilot</span>
+    <div className="min-h-screen bg-[var(--bg-canvas)] text-[var(--ink-primary)]">
+      <a href="#main-content" className="skip-link">
+        Skip to main content
+      </a>
+
+      <header className="border-b border-[var(--border-strong)] bg-[var(--bg-surface)]">
+        <div className="mx-auto flex max-w-[1440px] flex-col gap-3 px-4 py-3 sm:flex-row sm:items-center sm:justify-between sm:px-6 lg:px-8">
+          <div className="flex items-baseline gap-2.5">
+            <span className="text-base font-semibold tracking-tight text-[var(--ink-primary)]">
+              FinPilot AI
+            </span>
+            <span className="text-xs text-[var(--ink-muted)]">GST &amp; Credit Ledger</span>
           </div>
-          <nav aria-label="Main navigation" className="flex gap-2">
+
+          <nav aria-label="Primary navigation" className="flex flex-wrap gap-1">
             {NAV_ITEMS.map((item) => (
               <NavLink
                 key={item.to}
                 to={item.to}
                 className={({ isActive }) =>
-                  `rounded px-3 py-1.5 text-sm font-medium ${
+                  `rounded-[var(--radius-sm)] border-b-2 px-3 py-1.5 text-sm font-medium transition-colors ${
                     isActive
-                      ? "bg-gray-900 text-white"
-                      : "text-gray-700 hover:bg-gray-100"
+                      ? "border-[var(--accent)] bg-[var(--accent-soft)] text-[var(--accent)]"
+                      : "border-transparent text-[var(--ink-secondary)] hover:bg-[var(--bg-subtle)] hover:text-[var(--ink-primary)]"
                   }`
                 }
               >
@@ -35,7 +42,8 @@ export function Layout() {
           </nav>
         </div>
       </header>
-      <main className="mx-auto max-w-7xl px-4 py-6">
+
+      <main id="main-content" className="mx-auto max-w-[1440px] px-4 py-6 sm:px-6 lg:px-8">
         <Outlet />
       </main>
     </div>

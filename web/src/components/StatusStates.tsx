@@ -1,3 +1,5 @@
+import { Button } from "./ui/Button";
+
 interface ErrorBannerProps {
   message: string;
   onRetry?: () => void;
@@ -5,7 +7,11 @@ interface ErrorBannerProps {
 
 export function LoadingState({ label = "Loading..." }: { label?: string }) {
   return (
-    <div className="rounded border border-gray-200 bg-white p-6 text-sm text-gray-600">
+    <div
+      role="status"
+      aria-live="polite"
+      className="rounded-[var(--radius-md)] border border-[var(--border-hairline)] bg-[var(--bg-surface)] px-4 py-6 text-sm text-[var(--ink-secondary)]"
+    >
       {label}
     </div>
   );
@@ -13,7 +19,7 @@ export function LoadingState({ label = "Loading..." }: { label?: string }) {
 
 export function EmptyState({ message }: { message: string }) {
   return (
-    <div className="rounded border border-dashed border-gray-300 bg-white p-6 text-sm text-gray-600">
+    <div className="rounded-[var(--radius-md)] border border-dashed border-[var(--border-strong)] bg-[var(--bg-surface)] px-4 py-6 text-sm text-[var(--ink-secondary)]">
       {message}
     </div>
   );
@@ -23,17 +29,18 @@ export function ErrorBanner({ message, onRetry }: ErrorBannerProps) {
   return (
     <div
       role="alert"
-      className="flex flex-wrap items-center justify-between gap-3 rounded border border-red-300 bg-red-50 px-4 py-3 text-sm text-red-800"
+      className="flex flex-wrap items-center justify-between gap-3 rounded-[var(--radius-md)] border border-[var(--status-err-border)] bg-[var(--status-err-bg)] px-4 py-3 text-sm text-[var(--status-err-fg)]"
     >
-      <span>{message}</span>
+      <span>
+        <strong aria-hidden="true" className="mr-1.5">
+          ✕
+        </strong>
+        {message}
+      </span>
       {onRetry && (
-        <button
-          type="button"
-          onClick={onRetry}
-          className="rounded border border-red-400 bg-white px-3 py-1 text-xs font-medium text-red-800 hover:bg-red-100"
-        >
+        <Button variant="secondary" size="sm" onClick={onRetry}>
           Retry
-        </button>
+        </Button>
       )}
     </div>
   );

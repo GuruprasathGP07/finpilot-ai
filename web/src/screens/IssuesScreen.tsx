@@ -2,6 +2,12 @@ import { useCallback, useEffect, useState } from "react";
 import { api } from "../api/client";
 import type { BillDetailOut, FindingOut, FindingStatus } from "../api/types";
 import { EmptyState, ErrorBanner, LoadingState } from "../components/StatusStates";
+import { StatusBadge } from "../components/ui/Badge";
+import { Button } from "../components/ui/Button";
+import { ConfirmDialog } from "../components/ui/Dialog";
+import { SelectInput } from "../components/ui/Input";
+import { InspectorPanel } from "../components/ui/Panel";
+import { LedgerHead, LedgerRow, LedgerTable } from "../components/ui/Table";
 import { formatDate, formatErrorTypeLabel, formatINR } from "../lib/format";
 
 const ERROR_TYPES = [
@@ -19,6 +25,12 @@ const ERROR_TYPES = [
   "gstr2b_entry_with_no_bill",
   "amount_mismatch_against_gstr2b",
 ];
+
+function findingStatusTone(status: FindingStatus): "ok" | "error" | "warn" {
+  if (status === "approved") return "ok";
+  if (status === "rejected") return "error";
+  return "warn";
+}
 
 export function IssuesScreen() {
   const [findings, setFindings] = useState<FindingOut[]>([]);
@@ -104,56 +116,53 @@ export function IssuesScreen() {
   }
 
   return (
-    <div className="space-y-4">
-      <div className="flex flex-wrap items-center justify-between gap-3">
+    <div className="space-y-5">
+      <div className="flex flex-wrap items-end justify-between gap-4 border-b border-[var(--border-hairline)] pb-4">
         <div>
-          <h1 className="text-xl font-semibold">Audit Issues</h1>
-          <p className="text-sm text-gray-600">
-            Deterministic validator findings ({total} matching). Every decision requires human
-            confirmation.
+          <h1 className="text-xl font-semibold tracking-tight text-[var(--ink-primary)]">
+            Needs checking
+          </h1>
+          <p className="mt-0.5 text-sm text-[var(--ink-secondary)]">
+            Deterministic validator findings (<span className="num-tabular font-medium">{total}</span>{" "}
+            matching). Nothing is accepted without your confirmation.
           </p>
         </div>
 
-        <button
-          type="button"
+        <Button
+          variant="primary"
           disabled={runningAudit}
           onClick={() => void handleRunInvestigate()}
-          className="rounded bg-gray-900 px-4 py-2 text-sm font-medium text-white hover:bg-gray-800 disabled:opacity-50"
         >
           {runningAudit ? "Running Validators..." : "Run Validators"}
-        </button>
+        </Button>
       </div>
 
-      <div className="flex flex-wrap gap-3 rounded border border-gray-200 bg-white p-3 text-sm">
-        <label className="flex items-center gap-2">
-          <span className="text-gray-600">Type:</span>
-          <select
-            value={errorTypeFilter}
-            onChange={(e) => setErrorTypeFilter(e.target.value)}
-            className="rounded border border-gray-300 px-2 py-1"
-          >
-            <option value="">All types</option>
-            {ERROR_TYPES.map((t) => (
-              <option key={t} value={t}>
-                {formatErrorTypeLabel(t)}
-              </option>
-            ))}
-          </select>
-        </label>
+      <div className="flex flex-wrap items-center gap-4 rounded-[var(--radius-md)] border border-[var(--border-hairline)] bg-[var(--bg-surface)] px-4 py-3">
+        <SelectInput
+          id="filter-error-type"
+          label="Type"
+          value={errorTypeFilter}
+          onChange={(e) => setErrorTypeFilter(e.target.value)}
+        >
+          <option value="">All types</option>
+          {ERROR_TYPES.map((t) => (
+            <option key={t} value={t}>
+              {formatErrorTypeLabel(t)}
+            </option>
+          ))}
+        </SelectInput>
 
-        <label className="flex items-center gap-2">
-          <span className="text-gray-600">Status:</span>
-          <select
-            value={statusFilter}
-            onChange={(e) => setStatusFilter(e.target.value as FindingStatus | "")}
-            className="rounded border border-gray-300 px-2 py-1"
-          >
-            <option value="">All statuses</option>
-            <option value="open">Open</option>
-            <option value="approved">Approved</option>
-            <option value="rejected">Rejected</option>
-          </select>
-        </label>
+        <SelectInput
+          id="filter-status"
+          label="Status"
+          value={statusFilter}
+          onChange={(e) => setStatusFilter(e.target.value as FindingStatus | "")}
+        >
+          <option value="">All statuses</option>
+          <option value="open">Open</option>
+          <option value="approved">Approved</option>
+          <option value="rejected">Rejected</option>
+        </SelectInput>
       </div>
 
       {error && <ErrorBanner message={error} onRetry={() => void loadFindings()} />}
@@ -163,153 +172,175 @@ export function IssuesScreen() {
       ) : findings.length === 0 ? (
         <EmptyState message="No findings match the current filter. Click 'Run Validators' to audit loaded bills." />
       ) : (
-        <div className="grid gap-6 lg:grid-cols-3">
-          <div className="overflow-x-auto rounded border border-gray-200 bg-white lg:col-span-2">
-            <table className="min-w-full divide-y divide-gray-200 text-sm">
-              <thead className="bg-gray-50 text-left text-xs font-medium uppercase text-gray-500">
+        <div className="grid gap-6 lg:grid-cols-12">
+          <div className="lg:col-span-8">
+            <LedgerTable caption="Deterministic validation findings">
+              <LedgerHead>
                 <tr>
-                  <th className="px-3 py-2">ID</th>
-                  <th className="px-3 py-2">Error Type</th>
-                  <th className="px-3 py-2">Records</th>
-                  <th className="px-3 py-2">Status</th>
+                  <th scope="col" className="px-3 py-2.5">
+                    ID
+                  </th>
+                  <th scope="col" className="px-3 py-2.5">
+                    Error Type
+                  </th>
+                  <th scope="col" className="px-3 py-2.5">
+                    Records
+                  </th>
+                  <th scope="col" className="px-3 py-2.5">
+                    Status
+                  </th>
                 </tr>
-              </thead>
-              <tbody className="divide-y divide-gray-100">
+              </LedgerHead>
+              <tbody>
                 {findings.map((f) => (
-                  <tr
+                  <LedgerRow
                     key={f.id}
-                    onClick={() => void handleSelectFinding(f)}
-                    className={`cursor-pointer hover:bg-gray-50 ${
-                      selected?.id === f.id ? "bg-blue-50" : ""
-                    }`}
+                    selected={selected?.id === f.id}
+                    onActivate={() => void handleSelectFinding(f)}
                   >
-                    <td className="px-3 py-2 font-mono text-xs">#{f.id}</td>
-                    <td className="px-3 py-2">{formatErrorTypeLabel(f.error_type)}</td>
-                    <td className="px-3 py-2 font-mono text-xs">{f.record_ids.join(", ")}</td>
-                    <td className="px-3 py-2">
-                      <span
-                        className={`rounded px-2 py-0.5 text-xs font-medium ${
-                          f.status === "approved"
-                            ? "bg-green-100 text-green-800"
-                            : f.status === "rejected"
-                              ? "bg-red-100 text-red-800"
-                              : "bg-gray-100 text-gray-800"
-                        }`}
-                      >
-                        {f.status}
-                      </span>
+                    <td className="font-mono-code whitespace-nowrap px-3 py-2.5 text-xs">
+                      #{f.id}
                     </td>
-                  </tr>
+                    <td className="px-3 py-2.5 font-medium text-[var(--ink-primary)]">
+                      {formatErrorTypeLabel(f.error_type)}
+                    </td>
+                    <td className="font-mono-code px-3 py-2.5 text-xs text-[var(--ink-secondary)]">
+                      {f.record_ids.join(", ")}
+                    </td>
+                    <td className="px-3 py-2.5">
+                      <StatusBadge tone={findingStatusTone(f.status)} label={f.status} />
+                    </td>
+                  </LedgerRow>
                 ))}
               </tbody>
-            </table>
+            </LedgerTable>
           </div>
 
-          <div className="rounded border border-gray-200 bg-white p-4">
-            <h2 className="mb-3 text-base font-semibold">Finding Detail</h2>
-            {!selected ? (
-              <p className="text-sm text-gray-600">Select a finding to inspect evidence.</p>
-            ) : (
-              <div className="space-y-4 text-sm">
-                <div>
-                  <div className="text-xs text-gray-500">
-                    Finding #{selected.id} · {formatErrorTypeLabel(selected.error_type)}
-                  </div>
-                  <p className="mt-1 rounded bg-gray-50 p-2.5 text-gray-900">
+          <div className="lg:col-span-4">
+            <InspectorPanel
+              title="Finding Detail"
+              subtitle={
+                selected
+                  ? `Finding #${selected.id} · ${formatErrorTypeLabel(selected.error_type)}`
+                  : "Select a finding to inspect evidence"
+              }
+              sticky
+            >
+              {!selected ? (
+                <p className="text-sm text-[var(--ink-secondary)]">
+                  Click or press Enter on a finding to review compared values, inspect the source
+                  bill, and record your decision.
+                </p>
+              ) : (
+                <div className="space-y-4 text-sm">
+                  <p className="rounded-[var(--radius-sm)] border border-[var(--border-hairline)] bg-[var(--bg-subtle)] p-3 text-sm text-[var(--ink-primary)]">
                     {selected.evidence.summary}
                   </p>
-                </div>
 
-                <div>
-                  <h3 className="mb-1 text-xs font-semibold uppercase text-gray-500">
-                    Compared Values
-                  </h3>
-                  <dl className="divide-y divide-gray-100 text-xs">
-                    {Object.entries(selected.evidence.values_compared || {}).map(([k, v]) => (
-                      <div key={k} className="flex justify-between gap-2 py-1">
-                        <dt className="text-gray-600">{k}</dt>
-                        <dd className="font-mono text-right text-gray-900">{String(v)}</dd>
-                      </div>
-                    ))}
-                  </dl>
-                </div>
-
-                {sourceBill && (
-                  <div className="rounded border border-gray-200 bg-gray-50 p-2.5 text-xs">
-                    <div className="font-semibold text-gray-700">
-                      Source Bill: {sourceBill.bill_id}
-                    </div>
-                    <div>Invoice: {sourceBill.invoice_number || "—"}</div>
-                    <div>Supplier: {sourceBill.supplier_name || "—"}</div>
-                    <div>GSTIN: {sourceBill.supplier_gstin || "—"}</div>
-                    <div>
-                      Date: {formatDate(sourceBill.bill_date)} · Total:{" "}
-                      {formatINR(sourceBill.grand_total)}
-                    </div>
+                  <div>
+                    <h3 className="mb-1.5 text-xs font-semibold uppercase tracking-wider text-[var(--ink-secondary)]">
+                      Compared Values
+                    </h3>
+                    <dl className="divide-y divide-[var(--border-hairline)] text-xs">
+                      {Object.entries(selected.evidence.values_compared || {}).map(([k, v]) => (
+                        <div key={k} className="flex justify-between gap-2 py-1.5">
+                          <dt className="text-[var(--ink-secondary)]">{k}</dt>
+                          <dd className="font-mono-code num-tabular text-right text-[var(--ink-primary)]">
+                            {String(v)}
+                          </dd>
+                        </div>
+                      ))}
+                    </dl>
                   </div>
-                )}
 
-                {selected.status === "open" ? (
-                  <div className="space-y-2 border-t border-gray-200 pt-3">
-                    {!pendingDecision ? (
-                      <div className="flex gap-2">
-                        <button
-                          type="button"
-                          onClick={() => setPendingDecision("approve")}
-                          className="flex-1 rounded bg-green-700 px-3 py-1.5 text-xs font-medium text-white hover:bg-green-800"
-                        >
-                          Approve
-                        </button>
-                        <button
-                          type="button"
-                          onClick={() => setPendingDecision("reject")}
-                          className="flex-1 rounded bg-red-700 px-3 py-1.5 text-xs font-medium text-white hover:bg-red-800"
-                        >
-                          Reject
-                        </button>
+                  {sourceBill && (
+                    <div className="rounded-[var(--radius-sm)] border border-[var(--border-hairline)] bg-[var(--bg-canvas)] p-3 text-xs">
+                      <div className="font-semibold text-[var(--ink-primary)]">
+                        Source Bill:{" "}
+                        <span className="font-mono-code">{sourceBill.bill_id}</span>
                       </div>
-                    ) : (
-                      <div className="space-y-2 rounded border border-amber-300 bg-amber-50 p-3 text-xs">
-                        <p>
-                          Confirm <strong>{pendingDecision}</strong> for Finding #{selected.id}?
-                          This cannot be undone.
-                        </p>
-                        <div className="flex gap-2">
-                          <button
-                            type="button"
-                            disabled={deciding}
-                            onClick={() => void handleConfirmDecision()}
-                            className="rounded bg-gray-900 px-3 py-1 text-white"
-                          >
-                            {deciding ? "Saving..." : "Confirm"}
-                          </button>
-                          <button
-                            type="button"
-                            disabled={deciding}
-                            onClick={() => setPendingDecision(null)}
-                            className="rounded border border-gray-300 bg-white px-3 py-1"
-                          >
-                            Cancel
-                          </button>
+                      <div className="mt-1 space-y-0.5 text-[var(--ink-secondary)]">
+                        <div>
+                          Invoice:{" "}
+                          <span className="font-mono-code text-[var(--ink-primary)]">
+                            {sourceBill.invoice_number || "—"}
+                          </span>
+                        </div>
+                        <div>Supplier: {sourceBill.supplier_name || "—"}</div>
+                        <div>
+                          GSTIN:{" "}
+                          <span className="font-mono-code text-[var(--ink-primary)]">
+                            {sourceBill.supplier_gstin || "—"}
+                          </span>
+                        </div>
+                        <div>
+                          Date: {formatDate(sourceBill.bill_date)} · Total:{" "}
+                          <span className="num-tabular font-medium text-[var(--ink-primary)]">
+                            {formatINR(sourceBill.grand_total)}
+                          </span>
                         </div>
                       </div>
-                    )}
-                  </div>
-                ) : (
-                  <div className="rounded border border-gray-200 bg-gray-50 p-2.5 text-xs">
-                    Decision: <strong className="uppercase">{selected.status}</strong>
-                    {selected.decided_at && (
-                      <span className="ml-2 text-gray-500">
-                        on {formatDate(selected.decided_at)}
-                      </span>
-                    )}
-                  </div>
-                )}
-              </div>
-            )}
+                    </div>
+                  )}
+
+                  {selected.status === "open" ? (
+                    <div className="flex gap-2 border-t border-[var(--border-hairline)] pt-3">
+                      <Button
+                        variant="approve"
+                        size="sm"
+                        className="flex-1"
+                        onClick={() => setPendingDecision("approve")}
+                      >
+                        Approve
+                      </Button>
+                      <Button
+                        variant="reject"
+                        size="sm"
+                        className="flex-1"
+                        onClick={() => setPendingDecision("reject")}
+                      >
+                        Reject
+                      </Button>
+                    </div>
+                  ) : (
+                    <div className="flex items-center justify-between border-t border-[var(--border-hairline)] pt-3 text-xs">
+                      <StatusBadge tone={findingStatusTone(selected.status)} label={selected.status} />
+                      {selected.decided_at && (
+                        <span className="text-[var(--ink-muted)]">
+                          Decided {formatDate(selected.decided_at)}
+                        </span>
+                      )}
+                    </div>
+                  )}
+                </div>
+              )}
+            </InspectorPanel>
           </div>
         </div>
       )}
+
+      <ConfirmDialog
+        open={Boolean(selected && pendingDecision)}
+        title={
+          pendingDecision === "approve"
+            ? `Approve Finding #${selected?.id}?`
+            : `Reject Finding #${selected?.id}?`
+        }
+        description={
+          <p>
+            You are about to mark finding{" "}
+            <span className="font-mono-code font-medium">#{selected?.id}</span> (
+            {selected ? formatErrorTypeLabel(selected.error_type) : ""}) as{" "}
+            <strong>{pendingDecision === "approve" ? "approved" : "rejected"}</strong>. Decisions
+            are final and preserved across future validator runs.
+          </p>
+        }
+        confirmLabel={pendingDecision === "approve" ? "Confirm Approve" : "Confirm Reject"}
+        confirmVariant={pendingDecision === "approve" ? "approve" : "reject"}
+        busy={deciding}
+        onConfirm={() => void handleConfirmDecision()}
+        onCancel={() => setPendingDecision(null)}
+      />
     </div>
   );
 }
