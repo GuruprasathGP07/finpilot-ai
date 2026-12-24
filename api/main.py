@@ -9,8 +9,9 @@ from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
 from starlette.exceptions import HTTPException as StarletteHTTPException
 
+from agents.graph import setup_checkpointer_tables
 from api.errors import APIError
-from api.routes import findings, records, system, uploads
+from api.routes import ask, findings, records, system, uploads
 from api.settings import get_settings
 
 
@@ -23,9 +24,10 @@ def _error_response(status_code: int, code: str, message: str) -> JSONResponse:
 
 @asynccontextmanager
 async def lifespan(_app: FastAPI) -> AsyncIterator[None]:
-    """Application lifespan hook (ensures uploads directory exists)."""
+    """Application lifespan hook (ensures uploads directory and LangGraph checkpoint tables exist)."""
     settings = get_settings()
     settings.uploads_dir.mkdir(parents=True, exist_ok=True)
+    setup_checkpointer_tables(settings.database_url)
     yield
 
 
@@ -80,6 +82,7 @@ def create_app() -> FastAPI:
     application.include_router(records.router)
     application.include_router(findings.router)
     application.include_router(uploads.router)
+    application.include_router(ask.router)
     return application
 
 

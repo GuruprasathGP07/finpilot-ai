@@ -1,0 +1,25 @@
+[
+  { "id": "R-01", "question": "How much do we owe all our suppliers right now?", "expected_route": "data" },
+  { "id": "R-02", "question": "Which supplier bills are due this week?", "expected_route": "data" },
+  { "id": "R-03", "question": "What is our outstanding balance with Mahalaxmi Agro Traders?", "expected_route": "data" },
+  { "id": "R-04", "question": "Show total billed and total paid per supplier.", "expected_route": "data" },
+  { "id": "R-05", "question": "How much remaining payment is due in the next 7 days?", "expected_route": "data" },
+
+  { "id": "R-06", "question": "Are there any duplicate supplier bills in our records?", "expected_route": "problems" },
+  { "id": "R-07", "question": "List all bills that have an invalid supplier GSTIN.", "expected_route": "problems" },
+  { "id": "R-08", "question": "Which bills are missing from GSTR-2B or have amount mismatches?", "expected_route": "problems" },
+  { "id": "R-09", "question": "Show me all open audit findings and GST math errors.", "expected_route": "problems" },
+  { "id": "R-10", "question": "Which payments were not credited in the supplier ledger?", "expected_route": "problems" },
+
+  { "id": "R-11", "question": "Within how many days must a buyer pay a supplier to retain Input Tax Credit?", "expected_route": "gst" },
+  { "id": "R-12", "question": "When should CGST and SGST be charged instead of IGST?", "expected_route": "gst" },
+  { "id": "R-13", "question": "What are the mandatory fields required on a GST tax invoice?", "expected_route": "gst" },
+  { "id": "R-14", "question": "What is blocked credit under Section 17(5) of the CGST Act?", "expected_route": "gst" },
+  { "id": "R-15", "question": "How long must a registered shop keep purchase invoices under GST law?", "expected_route": "gst" },
+
+  { "id": "R-16", "question": "Hello, good morning!", "expected_route": "unclear" },
+  { "id": "R-17", "question": "What is the weather forecast in Chennai tomorrow?", "expected_route": "unclear" },
+  { "id": "R-18", "question": "Can you give me a recipe for masala dosa?", "expected_route": "unclear" },
+  { "id": "R-19", "question": "Check that thing from yesterday please.", "expected_route": "unclear" },
+  { "id": "R-20", "question": "Who won the cricket match last night?", "expected_route": "unclear" }
+]

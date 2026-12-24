@@ -121,3 +121,37 @@ Multipart form upload (`file` field) for a supplier bill.
 - **400**: `empty_file`
 - **413**: `file_too_large`
 - **415**: `unsupported_file_type`
+
+---
+
+## Agent Endpoints (Stage 6)
+
+### `POST /ask`
+Runs the LangGraph workflow (`router -> data | problems | gst | unclear -> report -> approval`) using `PostgresSaver` checkpointing, stores an `agent_runs` row, and pauses at human approval when applicable.
+- **Body**: `{"question": "...", "thread_id": "optional-id"}`
+- **200**:
+```json
+{
+  "thread_id": "thr-1234567890ab",
+  "route": "data",
+  "report": "...",
+  "citations": [],
+  "flags": [],
+  "status": "pending_approval"
+}
+```
+  - `status` is one of `pending_approval`, `refused`, or `unclear`.
+  - `flags` includes `"unverified_numbers"` if report number verification failed even after one regeneration.
+- **409**: `thread_already_exists`
+
+### `POST /decide`
+Resumes an interrupted LangGraph thread with a human approval/rejection decision and updates `agent_runs`.
+- **Body**: `{"thread_id": "thr-1234567890ab", "decision": "approve"}` (`"approve"` or `"reject"`)
+- **200**: `{"thread_id": "thr-1234567890ab", "status": "approved"}` (`"approved"` or `"rejected"`)
+- **404**: `thread_not_found`
+- **409**: `already_decided`
+
+### `GET /runs`
+Paginated list of recent `agent_runs` ordered by `created_at DESC`.
+- **Query**: `limit`, `offset`
+- **200**: `PaginatedResponse<AgentRunOut>`

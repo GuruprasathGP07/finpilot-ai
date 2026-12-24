@@ -152,3 +152,47 @@ class UploadBillOut(BaseModel):
     possibly_misread: bool
     from_cache: bool
     investigation: InvestigateOut
+
+
+class CitationOut(BaseModel):
+    document: str
+    section: str
+    page: int
+    excerpt: str
+
+
+class AskIn(BaseModel):
+    question: str = Field(min_length=1)
+    thread_id: str | None = None
+
+
+class AskOut(BaseModel):
+    thread_id: str
+    route: Literal["data", "problems", "gst", "unclear"]
+    report: str
+    citations: list[CitationOut] = Field(default_factory=list)
+    flags: list[str] = Field(default_factory=list)
+    status: Literal["pending_approval", "refused", "unclear"]
+
+
+class DecideIn(BaseModel):
+    thread_id: str = Field(min_length=1)
+    decision: Literal["approve", "reject"]
+
+
+class DecideOut(BaseModel):
+    thread_id: str
+    status: Literal["approved", "rejected"]
+
+
+class AgentRunOut(BaseModel):
+    thread_id: str
+    question: str
+    route: str
+    report: str
+    citations: list[dict[str, Any]] = Field(default_factory=list)
+    flags: list[str] = Field(default_factory=list)
+    decision: str | None = None
+    status: Literal["pending_approval", "approved", "rejected", "refused", "unclear"]
+    created_at: datetime
+    decided_at: datetime | None = None
