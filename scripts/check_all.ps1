@@ -27,7 +27,7 @@ try {
     $WebDir = Join-Path $RepoRoot "web"
     $WebPackageJson = Join-Path $WebDir "package.json"
     if (Test-Path $WebPackageJson) {
-        Write-Output "==> Step 3: Building frontend (web/)"
+        Write-Output "==> Step 3: Testing and building frontend (web/)"
         Push-Location $WebDir
         try {
             if (-not (Test-Path (Join-Path $WebDir "node_modules"))) {
@@ -36,6 +36,11 @@ try {
                     Write-Output "FAIL: npm ci failed (exit code $LASTEXITCODE)"
                     exit 1
                 }
+            }
+            npm test
+            if ($LASTEXITCODE -ne 0) {
+                Write-Output "FAIL: frontend unit tests failed (exit code $LASTEXITCODE)"
+                exit 1
             }
             npm run build
             if ($LASTEXITCODE -ne 0) {
@@ -51,7 +56,17 @@ try {
         Write-Output "==> Step 3: Skipping web build (web/package.json not found)"
     }
 
-    Write-Output "PASS: pytest, golden regression, and web checks succeeded."
+    $SmokeScript = Join-Path $RepoRoot "scripts\smoke_e2e.py"
+    if (Test-Path $SmokeScript) {
+        Write-Output "==> Step 4: Running HTTP E2E smoke walkthrough"
+        & $Python $SmokeScript
+        if ($LASTEXITCODE -ne 0) {
+            Write-Output "FAIL: smoke_e2e.py failed (exit code $LASTEXITCODE)"
+            exit 1
+        }
+    }
+
+    Write-Output "PASS: pytest, golden regression, web, and smoke E2E checks succeeded."
     exit 0
 }
 finally {
