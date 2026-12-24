@@ -1,0 +1,123 @@
+# FinPilot AI API (Stage 5a)
+
+Base URL (local): `http://localhost:8000`
+Interactive OpenAPI schema: `GET /openapi.json` and `GET /docs`.
+
+> **Privacy notice:** Uploaded bills sent to `POST /bills/upload` are forwarded to the Gemini API for structured field extraction.
+
+## Conventions
+
+### Error format
+
+All non-2xx responses use one JSON envelope:
+
+```json
+{
+  "error": {
+    "code": "finding_not_found",
+    "message": "Finding 999 was not found."
+  }
+}
+```
+
+### Pagination format
+
+All list endpoints accept `limit` (default `50`, range `1..500`) and `offset` (default `0`, `>= 0`) and return:
+
+```json
+{
+  "items": [],
+  "total": 0,
+  "limit": 50,
+  "offset": 0
+}
+```
+
+---
+
+## Endpoints
+
+### `GET /health`
+Returns API and PostgreSQL connectivity status.
+- **200**: `{"status": "ok", "db": true}`
+- **503**: `{"error": {"code": "db_unavailable", "message": "..."}}`
+
+### `GET /meta`
+Returns shop metadata and the fixed reference date used by all validator date calculations. The UI should display that dates are relative to `as_of_date`.
+- **200**:
+```json
+{
+  "shop_name": "Shree Ganesh Kirana & General Stores",
+  "shop_state_code": "33",
+  "as_of_date": "2026-08-15",
+  "data_source": "demo (SEED=42)"
+}
+```
+
+### `GET /suppliers`
+Paginated list of suppliers ordered by `supplier_id`.
+- **Query**: `limit`, `offset`
+- **200**: `PaginatedResponse<SupplierOut>` (`supplier_id`, `name`, `gstin`, `state_code`, `state_name`, `credit_days`, `address`, `layout_id`).
+
+### `GET /bills`
+Paginated list of bills ordered by `bill_date DESC NULLS LAST, bill_id`.
+- **Query**: `supplier_id`, `date_from` (`YYYY-MM-DD`), `date_to` (`YYYY-MM-DD`), `limit`, `offset`
+- **200**: `PaginatedResponse<BillSummaryOut>` (includes `confidences`, `possibly_misread`, `source_file`, `extraction_mode`, `model_name`, `created_at`).
+
+### `GET /bills/{bill_id}`
+Returns one bill including `items` (ordered by `item_index`) and per-field confidence scores.
+- **200**: `BillDetailOut`
+- **404**: `bill_not_found`
+
+### `GET /balances`
+Returns per-supplier billed, paid, outstanding balance, and open record IDs computed by `validators.queries.get_supplier_balances`.
+- **Query**: `supplier_id`, `limit`, `offset`
+- **200**: `PaginatedResponse<SupplierBalanceOut>`
+
+### `GET /due-this-week`
+Returns unpaid or partially paid bills due between `as_of_date` and `as_of_date + window_days` computed by `validators.queries.get_due_this_week`.
+- **Query**: `supplier_id`, `window_days` (default `7`, range `1..90`), `limit`, `offset`
+- **200**: `PaginatedResponse<DueThisWeekOut>`
+
+### `GET /findings`
+Paginated list of deterministic validation findings ordered by `id`.
+- **Query**: `error_type`, `status` (`open` | `approved` | `rejected`), `bill_id`, `limit`, `offset`
+- **200**: `PaginatedResponse<FindingOut>` where `evidence` is `{"summary": "...", "values_compared": {...}}`.
+
+### `GET /findings/{finding_id}`
+Returns one validation finding by integer ID.
+- **200**: `FindingOut`
+- **404**: `finding_not_found`
+
+### `POST /investigate`
+Runs all Stage 3 deterministic validators on current PostgreSQL data and upserts findings by `(error_type, sorted(record_ids))`. Never resets `status` or `decided_at` of findings already `approved` or `rejected`.
+- **200**:
+```json
+{
+  "total_findings": 104,
+  "new_findings": 104,
+  "counts_by_type": {
+    "amount_mismatch_against_gstr2b": 8
+  }
+}
+```
+
+### `POST /findings/{finding_id}/decision`
+Records a human approve/reject decision on an open finding.
+- **Body**: `{"decision": "approve"}` or `{"decision": "reject"}`
+- **200**: updated `FindingOut` (`status` set to `approved` or `rejected`, `decided_at` timestamped)
+- **404**: `finding_not_found`
+- **409**: `already_decided` (if finding was already approved or rejected)
+- **422**: `validation_error`
+
+### `POST /bills/upload`
+Multipart form upload (`file` field) for a supplier bill.
+- Allowed types checked strictly by **file signature (magic bytes)**: PNG, JPG, PDF.
+- Max size: **10 MB** (`10485760` bytes).
+- Saved under `uploads/` with a random UUID filename (never uses the client filename).
+- Runs the existing extraction pipeline (disk cache, prompt v2, plain-Python postprocess), stores the bill and line items with per-field confidence scores, then re-runs all validators.
+- Sets `"possibly_misread"` in `flags` (and `possibly_misread: true`) when `len(supplier_gstin.strip()) != 15` or `confidences.supplier_gstin < 0.9`.
+- **201**: `UploadBillOut` (`bill`, `flags`, `possibly_misread`, `from_cache`, `investigation`)
+- **400**: `empty_file`
+- **413**: `file_too_large`
+- **415**: `unsupported_file_type`
