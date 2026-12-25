@@ -6,6 +6,7 @@ import { ErrorBanner, LoadingState } from "../components/StatusStates";
 import { StatusBadge } from "../components/ui/Badge";
 import { formatINR } from "../lib/format";
 import { formatLongDateInTimezone, getGreetingInTimezone } from "../lib/greeting";
+import { buildOnboardingSteps, shouldShowOnboarding } from "../lib/onboarding";
 
 export function OverviewScreen() {
   const [meta, setMeta] = useState<MetaOut | null>(null);
@@ -46,6 +47,8 @@ export function OverviewScreen() {
 
   const greeting = getGreetingInTimezone(meta.server_time, meta.timezone);
   const todayLabel = formatLongDateInTimezone(meta.server_time, meta.timezone);
+  const showOnboarding = shouldShowOnboarding(overview);
+  const onboardingSteps = buildOnboardingSteps(overview);
 
   return (
     <div className="space-y-6">
@@ -56,40 +59,86 @@ export function OverviewScreen() {
         <h1 className="mt-1 text-2xl font-semibold tracking-tight text-[var(--ink-primary)]">
           {greeting}, {meta.first_name}
         </h1>
-        <p className="mt-2 text-sm text-[var(--ink-secondary)]">
-          Total outstanding is{" "}
-          <strong className="num-tabular text-[var(--ink-primary)]">
-            {formatINR(overview.outstanding)}
-          </strong>
-          , with{" "}
-          <strong className="num-tabular text-[var(--ink-primary)]">
-            {formatINR(overview.due_this_week_amount)}
-          </strong>{" "}
-          due this week across{" "}
-          <strong className="num-tabular text-[var(--ink-primary)]">
-            {overview.due_this_week_suppliers}
-          </strong>{" "}
-          {overview.due_this_week_suppliers === 1 ? "supplier" : "suppliers"}, and{" "}
-          <strong className="num-tabular text-[var(--ink-primary)]">
-            {overview.findings_awaiting_decision}
-          </strong>{" "}
-          {overview.findings_awaiting_decision === 1 ? "finding" : "findings"} awaiting your
-          decision.
-        </p>
+        {showOnboarding ? (
+          <p className="mt-2 text-sm text-[var(--ink-secondary)]">
+            Your shop ledger is empty. Complete the four steps below to start checking supplier
+            bills and credit balances.
+          </p>
+        ) : (
+          <p className="mt-2 text-sm text-[var(--ink-secondary)]">
+            Total outstanding is{" "}
+            <strong className="num-tabular text-[var(--ink-primary)]">
+              {formatINR(overview.outstanding)}
+            </strong>
+            , with{" "}
+            <strong className="num-tabular text-[var(--ink-primary)]">
+              {formatINR(overview.due_this_week_amount)}
+            </strong>{" "}
+            due this week across{" "}
+            <strong className="num-tabular text-[var(--ink-primary)]">
+              {overview.due_this_week_suppliers}
+            </strong>{" "}
+            {overview.due_this_week_suppliers === 1 ? "supplier" : "suppliers"}, and{" "}
+            <strong className="num-tabular text-[var(--ink-primary)]">
+              {overview.findings_awaiting_decision}
+            </strong>{" "}
+            {overview.findings_awaiting_decision === 1 ? "finding" : "findings"} awaiting your
+            decision.
+          </p>
+        )}
       </header>
 
-      <div
-        role="status"
-        className="rounded-[var(--radius-md)] border border-[var(--status-warn-border)] bg-[var(--status-warn-bg)] px-4 py-2.5 text-sm text-[var(--status-warn-fg)]"
-      >
-        <strong aria-hidden="true" className="mr-1.5">
-          ▲
-        </strong>
-        Ledger dates are as of <strong className="font-mono-code">{overview.as_of_date}</strong>{" "}
-        (demo data)
-      </div>
+      {overview.is_demo_shop && (
+        <div
+          role="status"
+          className="rounded-[var(--radius-md)] border border-[var(--status-warn-border)] bg-[var(--status-warn-bg)] px-4 py-2.5 text-sm text-[var(--status-warn-fg)]"
+        >
+          <strong aria-hidden="true" className="mr-1.5">
+            ▲
+          </strong>
+          Ledger dates are as of <strong className="font-mono-code">{overview.as_of_date}</strong>{" "}
+          (demo data)
+        </div>
+      )}
 
-      <section aria-labelledby="attention-heading" className="space-y-3">
+      {showOnboarding ? (
+        <section aria-labelledby="onboarding-heading" className="space-y-3">
+          <h2
+            id="onboarding-heading"
+            className="text-sm font-semibold uppercase tracking-wider text-[var(--ink-secondary)]"
+          >
+            Get started checklist
+          </h2>
+          <ol className="divide-y divide-[var(--border-hairline)] rounded-[var(--radius-md)] border border-[var(--border-hairline)] bg-[var(--bg-surface)]">
+            {onboardingSteps.map((step, idx) => (
+              <li
+                key={step.id}
+                className="flex flex-wrap items-center justify-between gap-4 px-4 py-4"
+              >
+                <div className="space-y-1">
+                  <div className="flex items-center gap-2">
+                    <span className="text-sm font-semibold text-[var(--ink-primary)]">
+                      {idx + 1}. {step.title}
+                    </span>
+                    <StatusBadge
+                      tone={step.done ? "ok" : "neutral"}
+                      label={step.done ? "Done" : "To do"}
+                    />
+                  </div>
+                  <p className="text-sm text-[var(--ink-secondary)]">{step.description}</p>
+                </div>
+                <Link
+                  to={step.to}
+                  className="rounded-[var(--radius-md)] border border-[var(--border-strong)] bg-[var(--bg-surface)] px-3.5 py-2 text-sm font-medium text-[var(--accent)] hover:bg-[var(--bg-subtle)]"
+                >
+                  {step.ctaLabel} →
+                </Link>
+              </li>
+            ))}
+          </ol>
+        </section>
+      ) : (
+        <section aria-labelledby="attention-heading" className="space-y-3">
         <h2
           id="attention-heading"
           className="text-sm font-semibold uppercase tracking-wider text-[var(--ink-secondary)]"
@@ -190,6 +239,7 @@ export function OverviewScreen() {
           </div>
         </div>
       </section>
+      )}
     </div>
   );
 }

@@ -1,13 +1,10 @@
-"""Service that runs Stage 3 deterministic validators on DB data and upserts findings."""
+"""Service that runs Stage 3 deterministic validators for a single shop and upserts findings."""
 
 from collections import Counter
 from typing import Any
 
-from sqlalchemy import select
-from sqlalchemy.orm import Session
-
-from api.db.adapters import load_validation_inputs_from_db
 from api.db.models import FindingRow
+from api.db.tenant import TenantRepository
 from validators.checks import run_all_validators
 from validators.models import ValidatorConfig
 
@@ -18,15 +15,15 @@ def make_record_ids_key(record_ids: list[str]) -> str:
 
 
 def run_investigation(
-    session: Session,
+    repo: TenantRepository,
     config: ValidatorConfig | None = None,
 ) -> dict[str, Any]:
-    """Run all plain-Python validators against database records and upsert findings.
+    """Run all plain-Python validators for repo.shop_id and upsert findings.
 
     Never resets the status or decided_at of a finding that was already approved or rejected.
     """
-    cfg = config or ValidatorConfig()
-    inputs = load_validation_inputs_from_db(session)
+    cfg = config or repo.validator_config()
+    inputs = repo.load_validation_inputs()
     findings = run_all_validators(
         bills=inputs["bills"],
         ledger_entries=inputs["ledger_entries"],
@@ -48,8 +45,8 @@ def run_investigation(
         }
         counts_by_type[finding.error_type] += 1
 
-        existing = session.scalar(
-            select(FindingRow).where(
+        existing = repo.session.scalar(
+            repo.select_findings().where(
                 FindingRow.error_type == finding.error_type,
                 FindingRow.record_ids_key == rec_key,
             )
@@ -58,8 +55,9 @@ def run_investigation(
             existing.record_ids = sorted_ids
             existing.evidence = evidence_payload
         else:
-            session.add(
+            repo.session.add(
                 FindingRow(
+                    shop_id=repo.shop_id,
                     error_type=finding.error_type,
                     record_ids=sorted_ids,
                     record_ids_key=rec_key,
@@ -70,7 +68,7 @@ def run_investigation(
             )
             new_count += 1
 
-    session.commit()
+    repo.session.commit()
     return {
         "total_findings": len(findings),
         "new_findings": new_count,

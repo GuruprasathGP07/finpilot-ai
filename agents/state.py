@@ -22,6 +22,7 @@ class AgentState(TypedDict, total=False):
 
     question: str
     thread_id: str
+    shop_id: int
     route: RouteName
     supplier_name: str | None
     evidence: dict[str, Any]

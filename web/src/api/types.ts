@@ -40,6 +40,11 @@ export interface OverviewOut {
   open_findings_count: number;
   findings_awaiting_decision: number;
   as_of_date: string;
+  suppliers_count: number;
+  bills_count: number;
+  ledger_entries_count: number;
+  findings_total_count: number;
+  is_demo_shop: boolean;
 }
 
 export interface SupplierOut {
@@ -51,6 +56,25 @@ export interface SupplierOut {
   credit_days: number;
   address: string;
   layout_id: number;
+  is_active: boolean;
+}
+
+export interface SupplierCreateIn {
+  name: string;
+  gstin: string;
+  state_code: string;
+  state_name?: string;
+  credit_days: 7 | 15;
+  address?: string;
+}
+
+export interface SupplierUpdateIn {
+  name?: string;
+  gstin?: string;
+  state_code?: string;
+  state_name?: string;
+  credit_days?: 7 | 15;
+  address?: string;
 }
 
 export interface LineItemOut {
@@ -93,8 +117,118 @@ export interface BillSummaryOut {
   created_at: string;
 }
 
+export interface BillEditHistoryEntry {
+  field: string;
+  old_value: unknown;
+  new_value: unknown;
+  edited_by_user_id: number;
+  edited_by_email?: string;
+  edited_at: string;
+}
+
 export interface BillDetailOut extends BillSummaryOut {
   items: LineItemOut[];
+  original_extracted?: Record<string, unknown> | null;
+  edited_by_user_id?: number | null;
+  edited_at?: string | null;
+  edit_history?: BillEditHistoryEntry[];
+}
+
+export interface BillUpdateIn {
+  invoice_number?: string;
+  bill_date?: string | null;
+  due_date?: string | null;
+  supplier_name?: string;
+  supplier_gstin?: string;
+  supplier_state_code?: string | null;
+  buyer_gstin?: string | null;
+  subtotal?: number | null;
+  cgst_total?: number | null;
+  sgst_total?: number | null;
+  igst_total?: number | null;
+  tax_total?: number | null;
+  grand_total?: number | null;
+}
+
+export interface BillEditOut {
+  bill: BillDetailOut;
+  investigation: InvestigateOut;
+}
+
+export interface LedgerEntryOut {
+  ledger_id: string;
+  bill_id: string | null;
+  invoice_number: string;
+  supplier_id: string;
+  entry_date: string;
+  due_date: string;
+  amount: number;
+  paid_amount: number;
+  status: "paid" | "unpaid" | "partial";
+}
+
+export interface LedgerEntryCreateIn {
+  supplier_id: string;
+  invoice_number: string;
+  entry_date: string;
+  due_date: string;
+  amount: number;
+  paid_amount?: number;
+  status?: "paid" | "unpaid" | "partial";
+  bill_id?: string | null;
+}
+
+export interface PaymentOut {
+  payment_id: string;
+  bill_id: string;
+  supplier_id: string;
+  payment_date: string;
+  amount: number;
+  mode: "UPI" | "NEFT" | "RTGS" | "CHEQUE";
+  reference: string;
+}
+
+export interface PaymentCreateIn {
+  supplier_id: string;
+  bill_id?: string;
+  payment_date: string;
+  amount: number;
+  mode?: "UPI" | "NEFT" | "RTGS" | "CHEQUE";
+  reference?: string;
+}
+
+export interface GSTR2BEntryOut {
+  gstr2b_id: string;
+  supplier_gstin: string;
+  supplier_name: string;
+  invoice_number: string;
+  invoice_date: string;
+  taxable_value: number;
+  cgst: number;
+  sgst: number;
+  igst: number;
+  invoice_value: number;
+}
+
+export type ImportKind = "ledger" | "payments" | "gstr2b";
+
+export interface ImportPreviewOut {
+  kind: ImportKind;
+  total_rows: number;
+  valid_count: number;
+  duplicate_count: number;
+  error_count: number;
+  valid_rows: Array<Record<string, unknown>>;
+  duplicate_rows: Array<Record<string, unknown>>;
+  error_rows: Array<Record<string, unknown>>;
+}
+
+export interface ImportConfirmOut {
+  kind: ImportKind;
+  inserted: number;
+  skipped_duplicates: number;
+  error_count: number;
+  error_rows: Array<Record<string, unknown>>;
 }
 
 export interface FindingEvidenceOut {
@@ -243,6 +377,31 @@ export interface AdminUserOut {
 }
 
 export interface AdminTempPasswordOut {
+  user: AdminUserOut;
+  temporary_password: string;
+}
+
+export interface AdminShopOut {
+  id: number;
+  name: string;
+  state_code: string;
+  gstin: string | null;
+  timezone: string;
+  is_demo: boolean;
+  created_at: string;
+}
+
+export interface AdminCreateShopIn {
+  shop_name: string;
+  state_code: string;
+  gstin?: string | null;
+  timezone?: string;
+  owner_email: string;
+  owner_full_name: string;
+}
+
+export interface AdminCreateShopOut {
+  shop: AdminShopOut;
   user: AdminUserOut;
   temporary_password: string;
 }

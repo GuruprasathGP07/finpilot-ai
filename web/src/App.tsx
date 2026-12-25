@@ -7,6 +7,7 @@ import { AdminScreen } from "./screens/AdminScreen";
 import { AskScreen } from "./screens/AskScreen";
 import { BalancesScreen } from "./screens/BalancesScreen";
 import { BillsScreen } from "./screens/BillsScreen";
+import { DataEntryScreen } from "./screens/DataEntryScreen";
 import { ForcePasswordChangeScreen } from "./screens/ForcePasswordChangeScreen";
 import { IssuesScreen } from "./screens/IssuesScreen";
 import { LoginScreen } from "./screens/LoginScreen";
@@ -94,6 +95,7 @@ export function App() {
           >
             <Route path="/" element={<OverviewScreen />} />
             <Route path="/bills" element={<BillsScreen />} />
+            <Route path="/records" element={<DataEntryScreen />} />
             <Route path="/balances" element={<BalancesScreen />} />
             <Route path="/issues" element={<IssuesScreen />} />
             <Route path="/ask" element={<AskScreen />} />

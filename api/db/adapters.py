@@ -130,15 +130,34 @@ def gstr2b_entries_from_db(rows: Sequence[GSTR2BEntryRow]) -> list[GSTR2BEntry]:
     ]
 
 
-def load_validation_inputs_from_db(session: Session) -> dict[str, Any]:
-    """Load all five validator inputs from PostgreSQL via adapters."""
-    sup_rows = session.scalars(select(SupplierRow).order_by(SupplierRow.supplier_id)).all()
-    bill_rows = session.scalars(
-        select(BillRow).options(selectinload(BillRow.items)).order_by(BillRow.bill_id)
+def load_validation_inputs_from_db(session: Session, shop_id: int) -> dict[str, Any]:
+    """Load all five validator inputs for a single shop_id from PostgreSQL via adapters."""
+    sup_rows = session.scalars(
+        select(SupplierRow)
+        .where(SupplierRow.shop_id == shop_id)
+        .order_by(SupplierRow.supplier_id)
     ).all()
-    led_rows = session.scalars(select(LedgerEntryRow).order_by(LedgerEntryRow.ledger_id)).all()
-    pay_rows = session.scalars(select(PaymentRow).order_by(PaymentRow.payment_id)).all()
-    g2b_rows = session.scalars(select(GSTR2BEntryRow).order_by(GSTR2BEntryRow.gstr2b_id)).all()
+    bill_rows = session.scalars(
+        select(BillRow)
+        .options(selectinload(BillRow.items))
+        .where(BillRow.shop_id == shop_id)
+        .order_by(BillRow.bill_id)
+    ).all()
+    led_rows = session.scalars(
+        select(LedgerEntryRow)
+        .where(LedgerEntryRow.shop_id == shop_id)
+        .order_by(LedgerEntryRow.ledger_id)
+    ).all()
+    pay_rows = session.scalars(
+        select(PaymentRow)
+        .where(PaymentRow.shop_id == shop_id)
+        .order_by(PaymentRow.payment_id)
+    ).all()
+    g2b_rows = session.scalars(
+        select(GSTR2BEntryRow)
+        .where(GSTR2BEntryRow.shop_id == shop_id)
+        .order_by(GSTR2BEntryRow.gstr2b_id)
+    ).all()
     return {
         "suppliers": suppliers_from_db(sup_rows),
         "bills": bills_from_db(bill_rows),

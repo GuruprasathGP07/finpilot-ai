@@ -2,6 +2,7 @@
 
 from collections.abc import Generator
 from io import BytesIO
+import os
 from pathlib import Path
 import sys
 import tempfile
@@ -129,10 +130,20 @@ def _png_bytes() -> bytes:
 
 
 def run_smoke_e2e() -> None:
-    """Execute upload -> investigate -> approve finding -> ask GST -> approve report over HTTP."""
+    """Execute upload -> edit -> investigate -> approve -> ask -> decide against finpilot_test only."""
     settings = get_settings()
+    dev_url = settings.database_url
     test_url = settings.test_database_url
+    if test_url.rstrip("/") == dev_url.rstrip("/"):
+        raise RuntimeError(
+            "Refusing to run smoke_e2e against the development database; "
+            "TEST_DATABASE_URL must differ from DATABASE_URL."
+        )
     ensure_test_database(test_url)
+
+    prev_db_url = os.environ.get("DATABASE_URL")
+    os.environ["DATABASE_URL"] = test_url
+    get_settings.cache_clear()
 
     alembic_cfg = Config(str(REPO_ROOT / "alembic.ini"))
     alembic_cfg.set_main_option("sqlalchemy.url", test_url)
@@ -150,8 +161,13 @@ def run_smoke_e2e() -> None:
 
         factory = create_session_factory(engine)
         with factory() as seed_session:
-            load_demo_data(seed_session, settings.data_dir, settings.extracted_bills_path)
             shop = ensure_default_shop(seed_session)
+            load_demo_data(
+                seed_session,
+                settings.data_dir,
+                settings.extracted_bills_path,
+                shop_id=shop.id,
+            )
             seed_session.add(
                 UserRow(
                     email="smoke-owner@finpilot.local",
@@ -164,6 +180,7 @@ def run_smoke_e2e() -> None:
                 )
             )
             seed_session.commit()
+            demo_shop_id = shop.id
 
         with tempfile.TemporaryDirectory(prefix="finpilot_smoke_") as tmpdir:
             tmp_root = Path(tmpdir)
@@ -205,13 +222,18 @@ def run_smoke_e2e() -> None:
                 assert meta["first_name"] == "Arjun"
                 assert client.get("/overview").status_code == 200
 
-                # 1. Upload bill
+                # 1. Upload bill (scoped under uploads/<shop_id>/) and fetch file back
                 r_up = client.post(
                     "/bills/upload",
                     files={"file": ("smoke_bill.png", _png_bytes(), "image/png")},
                 )
                 assert r_up.status_code == 201, r_up.text
-                uploaded_id = r_up.json()["bill"]["bill_id"]
+                uploaded_bill = r_up.json()["bill"]
+                uploaded_id = uploaded_bill["bill_id"]
+                assert uploaded_bill["source_file"].startswith(f"uploads/{demo_shop_id}/")
+                r_file = client.get(f"/bills/{uploaded_id}/file")
+                assert r_file.status_code == 200
+                assert r_file.headers["content-type"].startswith("image/png")
 
                 # 2. Investigate
                 r_inv = client.post("/investigate")
@@ -259,6 +281,11 @@ def run_smoke_e2e() -> None:
                 )
     finally:
         engine.dispose()
+        if prev_db_url is None:
+            os.environ.pop("DATABASE_URL", None)
+        else:
+            os.environ["DATABASE_URL"] = prev_db_url
+        get_settings.cache_clear()
 
 
 if __name__ == "__main__":

@@ -7,6 +7,7 @@ from typing import Any
 from sqlalchemy import delete
 from sqlalchemy.orm import Session
 
+from api.auth.security import ensure_default_shop
 from api.db.models import (
     BillRow,
     GSTR2BEntryRow,
@@ -94,16 +95,19 @@ def load_demo_data(
     session: Session,
     data_dir: Path,
     extracted_bills_path: Path,
+    shop_id: int | None = None,
 ) -> dict[str, int]:
-    """Load suppliers, bills, ledger, payments, and simulated GSTR-2B idempotently.
+    """Load suppliers, bills, ledger, payments, and simulated GSTR-2B idempotently into shop_id.
 
     Never reads ground_truth.json. Safe to run multiple times without creating duplicates.
     """
+    resolved_shop_id = shop_id if shop_id is not None else ensure_default_shop(session).id
     suppliers = load_suppliers(data_dir / "suppliers.json")
     for sup in suppliers:
         session.merge(
             SupplierRow(
                 supplier_id=sup.supplier_id,
+                shop_id=resolved_shop_id,
                 name=sup.name,
                 gstin=sup.gstin,
                 state_code=sup.state_code,
@@ -111,6 +115,7 @@ def load_demo_data(
                 credit_days=sup.credit_days,
                 address=sup.address,
                 layout_id=sup.layout_id,
+                is_active=True,
             )
         )
     session.flush()
@@ -123,6 +128,7 @@ def load_demo_data(
         confs = extract_field_confidences(ext)
         bill_row = BillRow(
             bill_id=norm.bill_id,
+            shop_id=resolved_shop_id,
             source_file=raw.get("pdf_filename"),
             file_hash=raw.get("file_hash"),
             invoice_number=norm.invoice_number,
@@ -143,16 +149,23 @@ def load_demo_data(
             possibly_misread=is_possibly_misread(norm.supplier_gstin, confs),
             extraction_mode=raw.get("mode"),
             model_name=raw.get("model_name"),
+            edit_history=[],
         )
         session.merge(bill_row)
         session.flush()
 
-        session.execute(delete(LineItemRow).where(LineItemRow.bill_id == norm.bill_id))
+        session.execute(
+            delete(LineItemRow).where(
+                LineItemRow.bill_id == norm.bill_id,
+                LineItemRow.shop_id == resolved_shop_id,
+            )
+        )
         raw_items = ext.get("items") or []
         for idx, item in enumerate(norm.items):
             raw_item = raw_items[idx] if idx < len(raw_items) and isinstance(raw_items[idx], dict) else {}
             session.add(
                 LineItemRow(
+                    shop_id=resolved_shop_id,
                     bill_id=norm.bill_id,
                     item_index=idx,
                     description=item.description,
@@ -175,6 +188,7 @@ def load_demo_data(
         session.merge(
             LedgerEntryRow(
                 ledger_id=led.ledger_id,
+                shop_id=resolved_shop_id,
                 bill_id=led.bill_id,
                 invoice_number=led.invoice_number,
                 supplier_id=led.supplier_id,
@@ -191,6 +205,7 @@ def load_demo_data(
         session.merge(
             PaymentRow(
                 payment_id=pay.payment_id,
+                shop_id=resolved_shop_id,
                 bill_id=pay.bill_id,
                 supplier_id=pay.supplier_id,
                 payment_date=pay.payment_date,
@@ -205,6 +220,7 @@ def load_demo_data(
         session.merge(
             GSTR2BEntryRow(
                 gstr2b_id=entry.gstr2b_id,
+                shop_id=resolved_shop_id,
                 supplier_gstin=entry.supplier_gstin,
                 supplier_name=entry.supplier_name,
                 invoice_number=entry.invoice_number,

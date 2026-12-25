@@ -1,10 +1,10 @@
-"""Bill upload route with injectable storage and extractor dependencies."""
+"""Shop-scoped bill upload route with injectable storage and extractor dependencies."""
 
 from fastapi import APIRouter, Depends, File, UploadFile
-from sqlalchemy.orm import Session
 
 from api.auth.deps import require_active_user
-from api.db.session import get_db
+from api.db.models import UserRow
+from api.db.tenant import TenantRepository, get_tenant_repo
 from api.schemas import BillDetailOut, InvestigateOut, UploadBillOut
 from api.services.storage import FileStorage, LocalFileStorage
 from api.services.uploads import process_bill_upload
@@ -28,15 +28,17 @@ def get_bill_extractor_llm() -> BaseBillExtractorLLM:
 @router.post("/bills/upload", response_model=UploadBillOut, status_code=201)
 async def upload_bill(
     file: UploadFile = File(...),
-    db: Session = Depends(get_db),
+    user: UserRow = Depends(require_active_user),
+    repo: TenantRepository = Depends(get_tenant_repo),
     storage: FileStorage = Depends(get_file_storage),
     llm: BaseBillExtractorLLM = Depends(get_bill_extractor_llm),
 ) -> UploadBillOut:
-    """Upload a PNG, JPG, or PDF supplier bill (max 10 MB), extract fields, and re-run checks."""
+    """Upload a PNG, JPG, or PDF supplier bill under uploads/<shop_id>/, extract, and re-run checks."""
     settings = get_settings()
     file_bytes = await file.read(settings.max_upload_bytes + 1)
     result = process_bill_upload(
-        session=db,
+        repo=repo,
+        user_id=user.id,
         file_bytes=file_bytes,
         storage=storage,
         llm=llm,

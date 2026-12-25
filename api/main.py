@@ -12,7 +12,7 @@ from starlette.exceptions import HTTPException as StarletteHTTPException
 from agents.graph import setup_checkpointer_tables
 from api.auth.security import validate_jwt_secret_on_startup
 from api.errors import APIError
-from api.routes import admin, ask, auth, findings, records, system, uploads
+from api.routes import admin, ask, auth, findings, imports, records, system, uploads
 from api.settings import get_settings
 
 
@@ -101,6 +101,7 @@ def create_app() -> FastAPI:
     application.include_router(records.router)
     application.include_router(findings.router)
     application.include_router(uploads.router)
+    application.include_router(imports.router)
     application.include_router(ask.router)
     return application
 

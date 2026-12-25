@@ -17,8 +17,8 @@ from rapidfuzz import fuzz
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 
-from api.db.adapters import load_validation_inputs_from_db
 from api.db.models import BillRow, FindingRow, SupplierRow
+from api.db.tenant import TenantRepository
 from agents.checks import find_unverified_numbers
 from agents.state import AgentState, RouterDecision
 from validators.models import ValidatorConfig
@@ -241,13 +241,15 @@ def make_router_node(llm: BaseAgentLLM) -> Callable[[AgentState], dict[str, Any]
 def make_data_node(
     session_factory: Callable[[], Session],
 ) -> Callable[[AgentState], dict[str, Any]]:
-    """Data node: deterministic balances and due-this-week from PostgreSQL (no LLM)."""
+    """Data node: deterministic balances and due-this-week scoped to state['shop_id'] (no LLM)."""
 
     def data_node(state: AgentState) -> dict[str, Any]:
-        cfg = ValidatorConfig()
+        shop_id = int(state["shop_id"])
         supplier_filter = state.get("supplier_name")
         with session_factory() as session:
-            inputs = load_validation_inputs_from_db(session)
+            repo = TenantRepository(session=session, shop_id=shop_id)
+            cfg = repo.validator_config()
+            inputs = repo.load_validation_inputs()
             balances = get_supplier_balances(
                 bills=inputs["bills"],
                 ledger_entries=inputs["ledger_entries"],
@@ -290,21 +292,23 @@ def make_data_node(
 def make_problems_node(
     session_factory: Callable[[], Session],
 ) -> Callable[[AgentState], dict[str, Any]]:
-    """Problems node: reads stored findings from PostgreSQL (no LLM)."""
+    """Problems node: reads stored findings scoped to state['shop_id'] (no LLM)."""
 
     def problems_node(state: AgentState) -> dict[str, Any]:
+        shop_id = int(state["shop_id"])
         supplier_filter = state.get("supplier_name")
         with session_factory() as session:
-            rows = session.scalars(select(FindingRow).order_by(FindingRow.id)).all()
+            repo = TenantRepository(session=session, shop_id=shop_id)
+            rows = session.scalars(repo.select_findings().order_by(FindingRow.id)).all()
             allowed_bill_ids: set[str] | None = None
             if supplier_filter:
-                sup_rows = session.scalars(select(SupplierRow)).all()
+                sup_rows = session.scalars(repo.select_suppliers()).all()
                 matched_sup_ids = {
                     s.supplier_id
                     for s in sup_rows
                     if _matches_supplier(s.name, supplier_filter)
                 }
-                bill_rows = session.scalars(select(BillRow)).all()
+                bill_rows = session.scalars(repo.select_bills()).all()
                 allowed_bill_ids = {
                     b.bill_id
                     for b in bill_rows

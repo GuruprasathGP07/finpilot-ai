@@ -1,4 +1,4 @@
-"""Findings listing, investigation trigger, and human approve/reject endpoints."""
+"""Shop-scoped findings listing, investigation trigger, and human approve/reject endpoints."""
 
 from datetime import datetime, timezone
 from typing import Literal
@@ -6,11 +6,10 @@ from typing import Literal
 from fastapi import APIRouter, Depends, Query
 from sqlalchemy import cast, func, select
 from sqlalchemy.dialects.postgresql import JSONB
-from sqlalchemy.orm import Session
 
 from api.auth.deps import require_active_user
-from api.db.models import FindingRow
-from api.db.session import get_db
+from api.db.models import FindingRow, UserRow
+from api.db.tenant import TenantRepository, get_tenant_repo
 from api.errors import APIError
 from api.schemas import DecisionIn, FindingOut, InvestigateOut, PaginatedResponse
 from api.services.investigate import run_investigation
@@ -25,11 +24,13 @@ def list_findings(
     bill_id: str | None = Query(default=None),
     limit: int = Query(default=50, ge=1, le=500),
     offset: int = Query(default=0, ge=0),
-    db: Session = Depends(get_db),
+    repo: TenantRepository = Depends(get_tenant_repo),
 ) -> PaginatedResponse[FindingOut]:
-    """List validation findings with optional error_type, status, and bill_id filters."""
-    stmt = select(FindingRow)
-    count_stmt = select(func.count()).select_from(FindingRow)
+    """List validation findings scoped to the authenticated user's shop."""
+    stmt = repo.select_findings()
+    count_stmt = (
+        select(func.count()).select_from(FindingRow).where(FindingRow.shop_id == repo.shop_id)
+    )
 
     if error_type is not None:
         stmt = stmt.where(FindingRow.error_type == error_type)
@@ -42,8 +43,8 @@ def list_findings(
         stmt = stmt.where(bill_filter)
         count_stmt = count_stmt.where(bill_filter)
 
-    total = db.scalar(count_stmt) or 0
-    rows = db.scalars(
+    total = repo.session.scalar(count_stmt) or 0
+    rows = repo.session.scalars(
         stmt.order_by(FindingRow.id).limit(limit).offset(offset)
     ).all()
     return PaginatedResponse(
@@ -55,18 +56,28 @@ def list_findings(
 
 
 @router.get("/findings/{finding_id}", response_model=FindingOut)
-def get_finding(finding_id: int, db: Session = Depends(get_db)) -> FindingOut:
-    """Return a single validation finding by ID."""
-    row = db.get(FindingRow, finding_id)
-    if row is None:
-        raise APIError(404, "finding_not_found", f"Finding {finding_id} was not found.")
+def get_finding(
+    finding_id: int,
+    repo: TenantRepository = Depends(get_tenant_repo),
+) -> FindingOut:
+    """Return a single validation finding for the user's shop (404 otherwise)."""
+    row = repo.get_finding_or_404(finding_id)
     return FindingOut.model_validate(row)
 
 
 @router.post("/investigate", response_model=InvestigateOut)
-def investigate(db: Session = Depends(get_db)) -> InvestigateOut:
-    """Run all deterministic validators on DB data and upsert findings idempotently."""
-    result = run_investigation(db)
+def investigate(
+    user: UserRow = Depends(require_active_user),
+    repo: TenantRepository = Depends(get_tenant_repo),
+) -> InvestigateOut:
+    """Run all deterministic validators for the user's shop and upsert findings idempotently."""
+    result = run_investigation(repo)
+    repo.audit(
+        user.id,
+        "investigate_run",
+        {"total_findings": result["total_findings"], "new_findings": result["new_findings"]},
+    )
+    repo.session.commit()
     return InvestigateOut.model_validate(result)
 
 
@@ -74,12 +85,11 @@ def investigate(db: Session = Depends(get_db)) -> InvestigateOut:
 def decide_finding(
     finding_id: int,
     payload: DecisionIn,
-    db: Session = Depends(get_db),
+    user: UserRow = Depends(require_active_user),
+    repo: TenantRepository = Depends(get_tenant_repo),
 ) -> FindingOut:
-    """Approve or reject an open finding. Deciding twice returns 409 Conflict."""
-    row = db.get(FindingRow, finding_id)
-    if row is None:
-        raise APIError(404, "finding_not_found", f"Finding {finding_id} was not found.")
+    """Approve or reject an open finding belonging to the user's shop. Deciding twice returns 409."""
+    row = repo.get_finding_or_404(finding_id)
     if row.status != "open":
         raise APIError(
             409,
@@ -89,6 +99,11 @@ def decide_finding(
 
     row.status = "approved" if payload.decision == "approve" else "rejected"
     row.decided_at = datetime.now(timezone.utc)
-    db.commit()
-    db.refresh(row)
+    repo.audit(
+        user.id,
+        f"finding_{row.status}",
+        {"finding_id": finding_id, "error_type": row.error_type},
+    )
+    repo.session.commit()
+    repo.session.refresh(row)
     return FindingOut.model_validate(row)

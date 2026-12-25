@@ -191,3 +191,37 @@ Requires active authenticated user. Returns home-screen summary numbers from exi
 - `GET /admin/users` → `PaginatedResponse<AdminUserOut>`
 - `POST /admin/users/{id}/reset-password` → `AdminTempPasswordOut` (new 14-char temp password returned once, revokes existing refresh tokens)
 - `POST /admin/users/{id}/disable` → `AdminUserOut` (`is_active=false`, revokes all refresh tokens)
+- `GET /admin/shops` → `PaginatedResponse<AdminShopOut>`
+- `POST /admin/shops` (`{"shop_name", "state_code", "gstin?", "timezone?", "owner_email", "owner_full_name"}`) → **201** `AdminCreateShopOut` (creates an isolated shop and its owner account together, returning the 14-char `temporary_password` once)
+
+---
+
+## Per-Shop Isolation & Data Entry (Stage 10)
+
+Every operational table (`suppliers`, `bills`, `line_items`, `ledger_entries`, `payments`, `gstr2b_entries`, `findings`, `agent_runs`) and uploaded file (`uploads/<shop_id>/<uuid>.<ext>`) is scoped to `shop_id`, which is **always** taken from the authenticated user via `TenantRepository` (never from request parameters). Accessing another shop's record ID or file returns **404** (never 403). The GST RAG corpus stays shared and read-only.
+
+Real shops run validators with `shop.state_code` and `as_of_date = today` in `shop.timezone`; the demo shop (`is_demo = true`) keeps fixed `as_of_date = 2026-08-15` so golden regression parity stays unchanged. Every create, edit, deactivate, delete, import, and decision writes an `audit_log` entry scoped to `shop_id`.
+
+### Suppliers
+- `GET /suppliers` (`include_inactive=true|false`, `limit`, `offset`) → `PaginatedResponse<SupplierOut>`
+- `POST /suppliers` (`{"name", "gstin", "state_code", "state_name?", "credit_days": 7|15, "address?"}`) → **201** `SupplierOut` (`422` `invalid_gstin` if checksum fails; `409` `duplicate_gstin` within the same shop)
+- `PUT /suppliers/{supplier_id}` → **200** `SupplierOut`
+- `POST /suppliers/{supplier_id}/deactivate` → **200** `SupplierOut` (`is_active = false`)
+
+### Bill File Viewer & Review Edit
+- `GET /bills/{bill_id}/file` → streams the shop's uploaded bill image/PDF (`404` for other shops or missing files)
+- `PUT /bills/{bill_id}` → edits extracted header fields while preserving `original_extracted`, recording `edited_by_user_id`, `edited_at`, and `edit_history`, then re-running validators → **200** `BillEditOut` (`{"bill", "investigate"}`)
+
+### Ledger Entries, Payments & GSTR-2B
+- `GET /ledger-entries`, `POST /ledger-entries`, `PUT /ledger-entries/{entry_id}`, `DELETE /ledger-entries/{entry_id}`
+- `GET /payments`, `POST /payments` (against a supplier or specific `bill_id`), `PUT /payments/{payment_id}`, `DELETE /payments/{payment_id}`
+- `GET /gstr2b-entries`
+
+### CSV & GSTR-2B Imports (`kind` ∈ `ledger` | `payments` | `gstr2b`)
+- `GET /imports/templates/{kind}` → downloadable `text/csv` template
+- `POST /imports/{kind}/preview` (multipart `file`) → **200** `ImportPreviewOut` (row-level `valid` / `duplicate` / `error` status; **saves nothing**)
+- `POST /imports/{kind}/confirm` (multipart `file`) → **200** `ImportConfirmOut` (`imported_count`, `skipped_duplicates`, `skipped_errors`)
+- Official GST Portal Form GSTR-2B JSON parser is stubbed in `api/services/imports.py:parse_official_gstr2b_json()` pending a verified anonymized sample file.
+
+### Overview Onboarding Fields
+`GET /overview` additionally returns `suppliers_count`, `bills_count`, `ledger_entries_count`, `findings_total_count`, and `is_demo_shop` so empty new shops display a guided 4-step onboarding checklist.

@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useState, type FormEvent } from "react";
 import { api } from "../api/client";
-import type { AdminTempPasswordOut, AdminUserOut } from "../api/types";
+import type { AdminShopOut, AdminTempPasswordOut, AdminUserOut } from "../api/types";
 import { useAuth } from "../auth/AuthContext";
 import { EmptyState, ErrorBanner, LoadingState } from "../components/StatusStates";
 import { StatusBadge } from "../components/ui/Badge";
@@ -14,35 +14,51 @@ import { formatDate } from "../lib/format";
 export function AdminScreen() {
   const { user: currentUser } = useAuth();
   const [users, setUsers] = useState<AdminUserOut[]>([]);
+  const [shops, setShops] = useState<AdminShopOut[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
 
+  // Create owner in demo/default shop
   const [email, setEmail] = useState("");
   const [fullName, setFullName] = useState("");
   const [creating, setCreating] = useState(false);
 
-  const [tempResult, setTempResult] = useState<AdminTempPasswordOut | null>(null);
+  // Create shop + owner together
+  const [shopName, setShopName] = useState("");
+  const [shopStateCode, setShopStateCode] = useState("27");
+  const [shopGstin, setShopGstin] = useState("");
+  const [shopOwnerName, setShopOwnerName] = useState("");
+  const [shopOwnerEmail, setShopOwnerEmail] = useState("");
+  const [creatingShop, setCreatingShop] = useState(false);
+
+  const [tempResult, setTempResult] = useState<
+    (AdminTempPasswordOut & { shop_name?: string }) | null
+  >(null);
   const [copied, setCopied] = useState(false);
 
   const [disableTarget, setDisableTarget] = useState<AdminUserOut | null>(null);
   const [busyUserId, setBusyUserId] = useState<number | null>(null);
 
-  const loadUsers = useCallback(async () => {
+  const loadAll = useCallback(async () => {
     setLoading(true);
     setError(null);
     try {
-      const res = await api.adminListUsers(200, 0);
-      setUsers(res.items);
+      const [usersRes, shopsRes] = await Promise.all([
+        api.adminListUsers(200, 0),
+        api.adminListShops(200, 0),
+      ]);
+      setUsers(usersRes.items);
+      setShops(shopsRes.items);
     } catch (err) {
-      setError(err instanceof Error ? err.message : "Failed to load user accounts.");
+      setError(err instanceof Error ? err.message : "Failed to load admin data.");
     } finally {
       setLoading(false);
     }
   }, []);
 
   useEffect(() => {
-    void loadUsers();
-  }, [loadUsers]);
+    void loadAll();
+  }, [loadAll]);
 
   async function handleCreateOwner(e: FormEvent) {
     e.preventDefault();
@@ -54,11 +70,42 @@ export function AdminScreen() {
       setTempResult(res);
       setEmail("");
       setFullName("");
-      await loadUsers();
+      await loadAll();
     } catch (err) {
       setError(err instanceof Error ? err.message : "Could not create user.");
     } finally {
       setCreating(false);
+    }
+  }
+
+  async function handleCreateShopWithOwner(e: FormEvent) {
+    e.preventDefault();
+    setError(null);
+    setCopied(false);
+    setCreatingShop(true);
+    try {
+      const res = await api.adminCreateShop({
+        shop_name: shopName.trim(),
+        state_code: shopStateCode.trim(),
+        gstin: shopGstin.trim() ? shopGstin.trim().toUpperCase() : null,
+        owner_full_name: shopOwnerName.trim(),
+        owner_email: shopOwnerEmail.trim(),
+      });
+      setTempResult({
+        user: res.user,
+        temporary_password: res.temporary_password,
+        shop_name: res.shop.name,
+      });
+      setShopName("");
+      setShopStateCode("27");
+      setShopGstin("");
+      setShopOwnerName("");
+      setShopOwnerEmail("");
+      await loadAll();
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "Could not create shop and owner.");
+    } finally {
+      setCreatingShop(false);
     }
   }
 
@@ -69,7 +116,7 @@ export function AdminScreen() {
     try {
       const res = await api.adminResetPassword(target.id);
       setTempResult(res);
-      await loadUsers();
+      await loadAll();
     } catch (err) {
       setError(err instanceof Error ? err.message : "Could not reset password.");
     } finally {
@@ -84,7 +131,7 @@ export function AdminScreen() {
     try {
       await api.adminDisableUser(disableTarget.id);
       setDisableTarget(null);
-      await loadUsers();
+      await loadAll();
     } catch (err) {
       setError(err instanceof Error ? err.message : "Could not disable user.");
     } finally {
@@ -102,19 +149,21 @@ export function AdminScreen() {
     }
   }
 
+  const shopNameById = new Map(shops.map((s) => [s.id, s.name]));
+
   return (
     <div className="space-y-6">
       <div className="border-b border-[var(--border-hairline)] pb-4">
         <h1 className="text-xl font-semibold tracking-tight text-[var(--ink-primary)]">
-          User Accounts
+          Shops &amp; User Accounts
         </h1>
         <p className="mt-0.5 text-sm text-[var(--ink-secondary)]">
-          Create shop owner accounts, issue one-time temporary passwords, and disable inactive
-          accounts.
+          Create isolated shops with their owner account, issue one-time temporary passwords, and
+          disable inactive accounts.
         </p>
       </div>
 
-      {error && <ErrorBanner message={error} onRetry={() => void loadUsers()} />}
+      {error && <ErrorBanner message={error} onRetry={() => void loadAll()} />}
 
       {tempResult && (
         <div
@@ -124,6 +173,7 @@ export function AdminScreen() {
           <div className="font-semibold">
             ▲ Temporary password for{" "}
             <span className="font-mono-code">{tempResult.user.email}</span>
+            {tempResult.shop_name ? ` (${tempResult.shop_name})` : ""}
           </div>
           <p>Give this to the shop owner. They must change it at first login.</p>
           <div className="flex flex-wrap items-center gap-3 pt-1">
@@ -141,92 +191,219 @@ export function AdminScreen() {
       )}
 
       <div className="grid gap-6 lg:grid-cols-12">
-        <div className="lg:col-span-8">
-          {loading ? (
-            <LoadingState label="Loading accounts..." />
-          ) : users.length === 0 ? (
-            <EmptyState message="No accounts found." />
-          ) : (
-            <LedgerTable caption="User accounts list">
-              <LedgerHead>
-                <tr>
-                  <th scope="col" className="px-3 py-2.5">
-                    User
-                  </th>
-                  <th scope="col" className="px-3 py-2.5">
-                    Role
-                  </th>
-                  <th scope="col" className="px-3 py-2.5">
-                    Status
-                  </th>
-                  <th scope="col" className="px-3 py-2.5">
-                    Last Login
-                  </th>
-                  <th scope="col" className="px-3 py-2.5 text-right">
-                    Actions
-                  </th>
-                </tr>
-              </LedgerHead>
-              <tbody>
-                {users.map((u) => {
-                  const isSelf = currentUser?.id === u.id;
-                  const busy = busyUserId === u.id;
-                  return (
-                    <LedgerRow key={u.id}>
-                      <td className="px-3 py-2.5">
-                        <div className="font-medium text-[var(--ink-primary)]">{u.full_name}</div>
-                        <div className="font-mono-code text-xs text-[var(--ink-secondary)]">
-                          {u.email}
-                        </div>
+        <div className="space-y-6 lg:col-span-8">
+          <section className="space-y-2">
+            <h2 className="text-sm font-semibold uppercase tracking-wider text-[var(--ink-secondary)]">
+              Shops ({shops.length})
+            </h2>
+            {loading ? (
+              <LoadingState label="Loading shops..." />
+            ) : shops.length === 0 ? (
+              <EmptyState message="No shops found." />
+            ) : (
+              <LedgerTable caption="Shops list">
+                <LedgerHead>
+                  <tr>
+                    <th scope="col" className="px-3 py-2.5">
+                      Shop
+                    </th>
+                    <th scope="col" className="px-3 py-2.5">
+                      State
+                    </th>
+                    <th scope="col" className="px-3 py-2.5">
+                      GSTIN
+                    </th>
+                    <th scope="col" className="px-3 py-2.5">
+                      Type
+                    </th>
+                  </tr>
+                </LedgerHead>
+                <tbody>
+                  {shops.map((s) => (
+                    <LedgerRow key={s.id}>
+                      <td className="px-3 py-2.5 font-medium text-[var(--ink-primary)]">
+                        {s.name}
                       </td>
-                      <td className="px-3 py-2.5 text-xs uppercase text-[var(--ink-secondary)]">
-                        {u.role}
+                      <td className="font-mono-code px-3 py-2.5 text-xs text-[var(--ink-secondary)]">
+                        {s.state_code}
+                      </td>
+                      <td className="font-mono-code px-3 py-2.5 text-xs text-[var(--ink-secondary)]">
+                        {s.gstin || "—"}
                       </td>
                       <td className="px-3 py-2.5">
-                        {!u.is_active ? (
-                          <StatusBadge tone="error" label="Disabled" />
-                        ) : u.must_change_password ? (
-                          <StatusBadge tone="warn" label="Temp password" />
-                        ) : (
-                          <StatusBadge tone="ok" label="Active" />
-                        )}
-                      </td>
-                      <td className="whitespace-nowrap px-3 py-2.5 text-xs text-[var(--ink-secondary)]">
-                        {formatDate(u.last_login_at)}
-                      </td>
-                      <td className="whitespace-nowrap px-3 py-2.5 text-right">
-                        <div className="inline-flex gap-2">
-                          <Button
-                            variant="secondary"
-                            size="sm"
-                            disabled={busy || !u.is_active}
-                            onClick={() => void handleResetPassword(u)}
-                          >
-                            Reset password
-                          </Button>
-                          <Button
-                            variant="reject"
-                            size="sm"
-                            disabled={busy || !u.is_active || isSelf}
-                            onClick={() => setDisableTarget(u)}
-                          >
-                            Disable
-                          </Button>
-                        </div>
+                        <StatusBadge
+                          tone={s.is_demo ? "warn" : "ok"}
+                          label={s.is_demo ? "Demo" : "Shop"}
+                        />
                       </td>
                     </LedgerRow>
-                  );
-                })}
-              </tbody>
-            </LedgerTable>
-          )}
+                  ))}
+                </tbody>
+              </LedgerTable>
+            )}
+          </section>
+
+          <section className="space-y-2">
+            <h2 className="text-sm font-semibold uppercase tracking-wider text-[var(--ink-secondary)]">
+              User Accounts ({users.length})
+            </h2>
+            {loading ? (
+              <LoadingState label="Loading accounts..." />
+            ) : users.length === 0 ? (
+              <EmptyState message="No accounts found." />
+            ) : (
+              <LedgerTable caption="User accounts list">
+                <LedgerHead>
+                  <tr>
+                    <th scope="col" className="px-3 py-2.5">
+                      User
+                    </th>
+                    <th scope="col" className="px-3 py-2.5">
+                      Shop
+                    </th>
+                    <th scope="col" className="px-3 py-2.5">
+                      Role
+                    </th>
+                    <th scope="col" className="px-3 py-2.5">
+                      Status
+                    </th>
+                    <th scope="col" className="px-3 py-2.5">
+                      Last Login
+                    </th>
+                    <th scope="col" className="px-3 py-2.5 text-right">
+                      Actions
+                    </th>
+                  </tr>
+                </LedgerHead>
+                <tbody>
+                  {users.map((u) => {
+                    const isSelf = currentUser?.id === u.id;
+                    const busy = busyUserId === u.id;
+                    return (
+                      <LedgerRow key={u.id}>
+                        <td className="px-3 py-2.5">
+                          <div className="font-medium text-[var(--ink-primary)]">{u.full_name}</div>
+                          <div className="font-mono-code text-xs text-[var(--ink-secondary)]">
+                            {u.email}
+                          </div>
+                        </td>
+                        <td className="px-3 py-2.5 text-xs text-[var(--ink-secondary)]">
+                          {shopNameById.get(u.shop_id) || `Shop #${u.shop_id}`}
+                        </td>
+                        <td className="px-3 py-2.5 text-xs uppercase text-[var(--ink-secondary)]">
+                          {u.role}
+                        </td>
+                        <td className="px-3 py-2.5">
+                          {!u.is_active ? (
+                            <StatusBadge tone="error" label="Disabled" />
+                          ) : u.must_change_password ? (
+                            <StatusBadge tone="warn" label="Temp password" />
+                          ) : (
+                            <StatusBadge tone="ok" label="Active" />
+                          )}
+                        </td>
+                        <td className="whitespace-nowrap px-3 py-2.5 text-xs text-[var(--ink-secondary)]">
+                          {formatDate(u.last_login_at)}
+                        </td>
+                        <td className="whitespace-nowrap px-3 py-2.5 text-right">
+                          <div className="inline-flex gap-2">
+                            <Button
+                              variant="secondary"
+                              size="sm"
+                              disabled={busy || !u.is_active}
+                              onClick={() => void handleResetPassword(u)}
+                            >
+                              Reset password
+                            </Button>
+                            <Button
+                              variant="reject"
+                              size="sm"
+                              disabled={busy || !u.is_active || isSelf}
+                              onClick={() => setDisableTarget(u)}
+                            >
+                              Disable
+                            </Button>
+                          </div>
+                        </td>
+                      </LedgerRow>
+                    );
+                  })}
+                </tbody>
+              </LedgerTable>
+            )}
+          </section>
         </div>
 
-        <div className="lg:col-span-4">
+        <div className="space-y-6 lg:col-span-4">
           <InspectorPanel
-            title="Create Owner Account"
+            title="Create Shop + Owner"
+            subtitle="Provisions an isolated shop and its owner login"
+          >
+            <form onSubmit={(e) => void handleCreateShopWithOwner(e)} className="space-y-3">
+              <TextInput
+                id="admin-shop-name"
+                label="Shop name"
+                required
+                value={shopName}
+                onChange={(e) => setShopName(e.target.value)}
+                placeholder="e.g., Sri Lakshmi Traders"
+              />
+              <div className="grid grid-cols-2 gap-3">
+                <TextInput
+                  id="admin-shop-state"
+                  label="State code (2 digits)"
+                  required
+                  maxLength={2}
+                  value={shopStateCode}
+                  onChange={(e) => setShopStateCode(e.target.value)}
+                  placeholder="27"
+                />
+                <TextInput
+                  id="admin-shop-gstin"
+                  label="Shop GSTIN (optional)"
+                  maxLength={15}
+                  value={shopGstin}
+                  onChange={(e) => setShopGstin(e.target.value)}
+                  placeholder="27AABCS1429B1Z4"
+                />
+              </div>
+              <TextInput
+                id="admin-shop-owner-name"
+                label="Owner full name"
+                required
+                value={shopOwnerName}
+                onChange={(e) => setShopOwnerName(e.target.value)}
+                placeholder="e.g., Kavitha Rao"
+              />
+              <TextInput
+                id="admin-shop-owner-email"
+                label="Owner email"
+                type="email"
+                required
+                value={shopOwnerEmail}
+                onChange={(e) => setShopOwnerEmail(e.target.value)}
+                placeholder="owner@lakshmitraders.in"
+              />
+              <Button
+                type="submit"
+                variant="primary"
+                disabled={
+                  creatingShop ||
+                  !shopName.trim() ||
+                  !shopStateCode.trim() ||
+                  !shopOwnerName.trim() ||
+                  !shopOwnerEmail.trim()
+                }
+                className="w-full"
+              >
+                {creatingShop ? "Creating shop..." : "Create shop & owner"}
+              </Button>
+            </form>
+          </InspectorPanel>
+
+          <InspectorPanel
+            title="Add Owner to Current Shop"
             subtitle="Generates a 14-character temporary password"
-            sticky
           >
             <form onSubmit={(e) => void handleCreateOwner(e)} className="space-y-3">
               <TextInput
@@ -248,7 +425,7 @@ export function AdminScreen() {
               />
               <Button
                 type="submit"
-                variant="primary"
+                variant="secondary"
                 disabled={creating || !email.trim() || !fullName.trim()}
                 className="w-full"
               >

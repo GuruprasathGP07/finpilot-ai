@@ -1,6 +1,6 @@
 # FinPilot AI Progress
 
-> **Multi-tenancy notice:** No real customer may be onboarded before Stage 10.
+> **Customer onboarding notice:** Per-shop data isolation (Stage 10) is complete, but **do NOT onboard real customers yet**. Still missing before onboarding real customers: **production hosting (HTTPS + managed DB/backups), a paid Gemini API tier (for privacy/data-retention guarantees and quota), and a published privacy policy / terms of service**.
 
 ## Stage Status
 
@@ -16,7 +16,8 @@
 | Stage 7 (`React frontend`) | done | `stage-7-done` (`2086325`) | 10 vitest + 1 E2E smoke |
 | Stage 7b (`UI redesign`) | done | `stage-7b-done` (`5b6f139`) | 50 pytest + 10 vitest + 1 E2E smoke |
 | Stage 8 (`packaging`) | done | `stage-8-done` (`cb0d00f`) | 50 pytest + 10 vitest + 1 E2E smoke + Docker stack |
-| Stage 9 (`auth, accounts, greeting`) | done | `stage-9-done` | 56 pytest + 13 vitest + 1 E2E smoke |
+| Stage 9 (`auth, accounts, greeting`) | done | `stage-9-done` (`713811c`) | 56 pytest + 13 vitest + 1 E2E smoke |
+| Stage 10 (`multi-tenancy & data entry`) | done | `stage-10-done` | 62 pytest + 16 vitest + 1 E2E smoke |
 
 ## Decisions Made
 
@@ -35,10 +36,11 @@
 - Stage 7b redesigned `web/` with a ledger-first warm neutral palette (`#F7F6F2` canvas, `#1E4E5F` single accent, WCAG AA/AAA contrast), self-hosted `IBM Plex Sans` + `IBM Plex Mono` fonts (zero CDN), marker+label `StatusBadge`, sticky tables/inspectors, accessible `ConfirmDialog`, keyboard-navigable rows, `prefers-reduced-motion`, and task-named navigation.
 - Stage 8 `Dockerfile.api` and `.github/workflows/ci.yml` install CPU-only `torch` from PyTorch's CPU index; `web` healthcheck uses `127.0.0.1:80/healthz`.
 - Stage 9 enforces Argon2id (`argon2-cffi`), HS256 JWT (`PyJWT`, 15m access, `JWT_SECRET` >= 32 chars required outside tests, passed at runtime in `docker-compose.yml`), 256-bit SHA-256-hashed 7d `HttpOnly`/`SameSite=Lax` refresh cookies scoped to `/auth` (rewritten to `/api/auth` by both Nginx and Vite `/api` proxies), single-origin `/api` proxy in both Nginx and Vite dev server, trusted-proxy-only `X-Forwarded-For` IP extraction (`TRUSTED_PROXY_HOSTS=web` in compose), and in-memory-only frontend access tokens (zero `localStorage`/`sessionStorage`).
+- Stage 10 adds `shop_id` across all 8 operational tables + `uploads/<shop_id>/` file isolation via a single shared `TenantRepository` (`api/db/tenant.py`), returning `404` on cross-tenant IDs/files; keeps demo shop `is_demo=True` with fixed `as_of_date = 2026-08-15` while real shops use today in `shop.timezone`; keeps `(shop_id, supplier_id, invoice_number)` indexed (not unique) so intentionally duplicate invoices can still be stored and flagged by validators; adds full Suppliers/Ledger/Payments CRUD, CSV preview+confirm imports, GSTR-2B CSV template + stubbed `parse_official_gstr2b_json()`, side-by-side Bill Viewer & Edit with original-value preservation, new-shop onboarding checklist, `POST /admin/shops`, and `scripts/reset_demo.py`.
 
 ## Known Issues
 
-- No real customer may be onboarded before Stage 10 (single demo shop only; multi-tenancy not built yet).
+- **Not ready for real customer onboarding yet** — still missing: **production hosting** (HTTPS, managed PostgreSQL + automated backups, object storage), **paid Gemini API tier** (zero-training / data-processing terms and production rate limits), and a **privacy policy** (plus verified official GST Portal GSTR-2B JSON schema from a real anonymized sample).
 - Chrome DevTools remote debugging was not enabled during Stage 7b (`DevToolsActivePort` not found), so visual audit and verification were performed via code review + Vitest + Vite build + E2E smoke.
 - Existing Python deprecation warnings remain (PyMuPDF `fitz`, `langchain-community`, `alembic.ini`, Starlette per-request cookie deprecation in tests).
 - SEED=7 held-out extraction has 3 `supplier_gstin` misreads on noisy scans (147/150), which propagate to 3 `invalid_gstin` false positives in full-pipeline validation.
@@ -46,4 +48,4 @@
 
 ## Next Step
 
-- Stage 10 (Multi-tenancy) — awaiting user confirmation. Before testing the running Docker stack with Stage 9 auth, ensure `JWT_SECRET` (32+ chars) is set in `.env`, rebuild with `docker compose up --build -d`, and run `python scripts/create_admin.py`.
+- Before onboarding any real customer: set up production hosting, upgrade to a paid Gemini API tier, publish a privacy policy, and provide an anonymized GST Portal Form GSTR-2B JSON sample so `parse_official_gstr2b_json()` can be implemented and tested.

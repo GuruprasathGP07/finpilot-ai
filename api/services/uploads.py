@@ -13,7 +13,8 @@ from sqlalchemy import select
 from sqlalchemy.orm import Session
 
 from api.db.adapters import suppliers_from_db
-from api.db.models import BillRow, LineItemRow, SupplierRow
+from api.db.models import BillRow, LineItemRow
+from api.db.tenant import TenantRepository
 from api.errors import APIError
 from api.services.investigate import run_investigation
 from api.services.loader import (
@@ -106,14 +107,15 @@ def _extract_buyer_gstin(extracted: dict[str, Any]) -> str | None:
 
 
 def process_bill_upload(
-    session: Session,
+    repo: TenantRepository,
+    user_id: int,
     file_bytes: bytes,
     storage: FileStorage,
     llm: BaseBillExtractorLLM,
     cache_dir: Path,
     max_upload_bytes: int,
 ) -> dict[str, Any]:
-    """Validate, persist, extract, store, and re-validate an uploaded bill."""
+    """Validate, persist under uploads/<shop_id>/, extract, store, and re-validate an uploaded bill."""
     if not file_bytes:
         raise APIError(400, "empty_file", "Uploaded file is empty.")
     if len(file_bytes) > max_upload_bytes:
@@ -131,8 +133,8 @@ def process_bill_upload(
             "Only valid PNG, JPG, or PDF files are accepted (checked by file signature).",
         )
 
-    stored_name = storage.save(file_bytes, ext)
-    saved_path = storage.resolve(stored_name)
+    stored_key = storage.save(file_bytes, ext, shop_id=repo.shop_id)
+    saved_path = storage.resolve(stored_key)
     bill_id = f"UPL-{uuid.uuid4().hex[:10].upper()}"
 
     if ext == "pdf":
@@ -151,11 +153,11 @@ def process_bill_upload(
             llm=llm,
             cache_dir=cache_dir,
             bill_id=bill_id,
-            stored_name=stored_name,
+            stored_name=stored_key,
         )
 
     postprocessed = postprocess_record(record.model_dump(mode="json"))
-    sup_rows = session.scalars(select(SupplierRow)).all()
+    sup_rows = repo.session.scalars(repo.select_suppliers()).all()
     suppliers = suppliers_from_db(sup_rows)
     norm = normalize_bill_record(postprocessed, suppliers=suppliers)
     ext_dict = postprocessed.get("extracted") or {}
@@ -164,7 +166,8 @@ def process_bill_upload(
 
     bill_row = BillRow(
         bill_id=bill_id,
-        source_file=f"uploads/{stored_name}",
+        shop_id=repo.shop_id,
+        source_file=f"uploads/{stored_key}",
         file_hash=record.file_hash,
         invoice_number=norm.invoice_number,
         bill_date=norm.bill_date,
@@ -184,15 +187,17 @@ def process_bill_upload(
         possibly_misread=misread,
         extraction_mode=record.mode,
         model_name=record.model_name,
+        edit_history=[],
     )
-    session.add(bill_row)
-    session.flush()
+    repo.session.add(bill_row)
+    repo.session.flush()
 
     raw_items = ext_dict.get("items") or []
     for idx, item in enumerate(norm.items):
         raw_item = raw_items[idx] if idx < len(raw_items) and isinstance(raw_items[idx], dict) else {}
-        session.add(
+        repo.session.add(
             LineItemRow(
+                shop_id=repo.shop_id,
                 bill_id=bill_id,
                 item_index=idx,
                 description=item.description,
@@ -209,9 +214,10 @@ def process_bill_upload(
             )
         )
 
-    session.commit()
-    investigation = run_investigation(session)
-    session.refresh(bill_row)
+    repo.audit(user_id, "bill_uploaded", {"bill_id": bill_id, "source_file": bill_row.source_file})
+    repo.session.commit()
+    investigation = run_investigation(repo)
+    repo.session.refresh(bill_row)
 
     flags = ["possibly_misread"] if misread else []
     return {

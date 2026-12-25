@@ -7,6 +7,9 @@ import {
   setAccessToken,
 } from "../lib/authToken";
 import type {
+  AdminCreateShopIn,
+  AdminCreateShopOut,
+  AdminShopOut,
   AdminTempPasswordOut,
   AdminUserOut,
   AgentRunOut,
@@ -14,19 +17,31 @@ import type {
   AuthTokenOut,
   AuthUserOut,
   BillDetailOut,
+  BillEditOut,
   BillSummaryOut,
+  BillUpdateIn,
   DecideOut,
   DueThisWeekOut,
   ErrorResponse,
   FindingOut,
   FindingStatus,
+  GSTR2BEntryOut,
   HealthOut,
+  ImportConfirmOut,
+  ImportKind,
+  ImportPreviewOut,
   InvestigateOut,
+  LedgerEntryCreateIn,
+  LedgerEntryOut,
   MetaOut,
   OverviewOut,
   PaginatedResponse,
+  PaymentCreateIn,
+  PaymentOut,
   SupplierBalanceOut,
+  SupplierCreateIn,
   SupplierOut,
+  SupplierUpdateIn,
   UploadBillOut,
 } from "./types";
 
@@ -191,13 +206,48 @@ export const api = {
       method: "POST",
     }),
 
+  adminListShops: (limit = 100, offset = 0): Promise<PaginatedResponse<AdminShopOut>> =>
+    request<PaginatedResponse<AdminShopOut>>(`/admin/shops${buildQuery({ limit, offset })}`),
+
+  adminCreateShop: (payload: AdminCreateShopIn): Promise<AdminCreateShopOut> =>
+    request<AdminCreateShopOut>("/admin/shops", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(payload),
+    }),
+
   // App data
   getMeta: (): Promise<MetaOut> => request<MetaOut>("/meta"),
 
   getOverview: (): Promise<OverviewOut> => request<OverviewOut>("/overview"),
 
-  getSuppliers: (limit = 100, offset = 0): Promise<PaginatedResponse<SupplierOut>> =>
-    request<PaginatedResponse<SupplierOut>>(`/suppliers${buildQuery({ limit, offset })}`),
+  getSuppliers: (
+    limit = 100,
+    offset = 0,
+    includeInactive = true
+  ): Promise<PaginatedResponse<SupplierOut>> =>
+    request<PaginatedResponse<SupplierOut>>(
+      `/suppliers${buildQuery({ limit, offset, include_inactive: includeInactive ? "true" : "false" })}`
+    ),
+
+  createSupplier: (payload: SupplierCreateIn): Promise<SupplierOut> =>
+    request<SupplierOut>("/suppliers", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(payload),
+    }),
+
+  updateSupplier: (supplierId: string, payload: SupplierUpdateIn): Promise<SupplierOut> =>
+    request<SupplierOut>(`/suppliers/${encodeURIComponent(supplierId)}`, {
+      method: "PUT",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(payload),
+    }),
+
+  deactivateSupplier: (supplierId: string): Promise<SupplierOut> =>
+    request<SupplierOut>(`/suppliers/${encodeURIComponent(supplierId)}/deactivate`, {
+      method: "POST",
+    }),
 
   getBills: (params?: {
     supplier_id?: string;
@@ -218,6 +268,152 @@ export const api = {
 
   getBill: (billId: string): Promise<BillDetailOut> =>
     request<BillDetailOut>(`/bills/${encodeURIComponent(billId)}`),
+
+  updateBill: (billId: string, payload: BillUpdateIn): Promise<BillEditOut> =>
+    request<BillEditOut>(`/bills/${encodeURIComponent(billId)}`, {
+      method: "PUT",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(payload),
+    }),
+
+  fetchBillFileBlob: async (billId: string): Promise<{ blobUrl: string; contentType: string }> => {
+    const authHeaders = buildAuthHeaders();
+    const doFetch = () =>
+      fetch(`${BASE_URL}/bills/${encodeURIComponent(billId)}/file`, {
+        headers: authHeaders.Authorization ? { Authorization: authHeaders.Authorization } : undefined,
+        credentials: "include",
+      });
+    let resp = await doFetch();
+    if (resp.status === 401) {
+      const refreshed = await trySilentRefresh();
+      if (refreshed) {
+        const refreshedHeaders = buildAuthHeaders();
+        resp = await fetch(`${BASE_URL}/bills/${encodeURIComponent(billId)}/file`, {
+          headers: refreshedHeaders.Authorization
+            ? { Authorization: refreshedHeaders.Authorization }
+            : undefined,
+          credentials: "include",
+        });
+      }
+    }
+    if (!resp.ok) {
+      throw await parseError(resp);
+    }
+    const blob = await resp.blob();
+    return {
+      blobUrl: URL.createObjectURL(blob),
+      contentType: resp.headers.get("content-type") || blob.type || "application/octet-stream",
+    };
+  },
+
+  // Ledger entries & Payments
+  getLedgerEntries: (params?: {
+    supplier_id?: string;
+    limit?: number;
+    offset?: number;
+  }): Promise<PaginatedResponse<LedgerEntryOut>> =>
+    request<PaginatedResponse<LedgerEntryOut>>(
+      `/ledger-entries${buildQuery({
+        supplier_id: params?.supplier_id,
+        limit: params?.limit ?? 100,
+        offset: params?.offset ?? 0,
+      })}`
+    ),
+
+  createLedgerEntry: (payload: LedgerEntryCreateIn): Promise<LedgerEntryOut> =>
+    request<LedgerEntryOut>("/ledger-entries", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(payload),
+    }),
+
+  updateLedgerEntry: (
+    entryId: string,
+    payload: Partial<LedgerEntryCreateIn>
+  ): Promise<LedgerEntryOut> =>
+    request<LedgerEntryOut>(`/ledger-entries/${encodeURIComponent(entryId)}`, {
+      method: "PUT",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(payload),
+    }),
+
+  deleteLedgerEntry: (entryId: string): Promise<{ status: string; entry_id: string }> =>
+    request<{ status: string; entry_id: string }>(
+      `/ledger-entries/${encodeURIComponent(entryId)}`,
+      { method: "DELETE" }
+    ),
+
+  getPayments: (params?: {
+    supplier_id?: string;
+    limit?: number;
+    offset?: number;
+  }): Promise<PaginatedResponse<PaymentOut>> =>
+    request<PaginatedResponse<PaymentOut>>(
+      `/payments${buildQuery({
+        supplier_id: params?.supplier_id,
+        limit: params?.limit ?? 100,
+        offset: params?.offset ?? 0,
+      })}`
+    ),
+
+  createPayment: (payload: PaymentCreateIn): Promise<PaymentOut> =>
+    request<PaymentOut>("/payments", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(payload),
+    }),
+
+  updatePayment: (
+    paymentId: string,
+    payload: Partial<PaymentCreateIn>
+  ): Promise<PaymentOut> =>
+    request<PaymentOut>(`/payments/${encodeURIComponent(paymentId)}`, {
+      method: "PUT",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(payload),
+    }),
+
+  deletePayment: (paymentId: string): Promise<{ status: string; payment_id: string }> =>
+    request<{ status: string; payment_id: string }>(
+      `/payments/${encodeURIComponent(paymentId)}`,
+      { method: "DELETE" }
+    ),
+
+  getGstr2bEntries: (limit = 100, offset = 0): Promise<PaginatedResponse<GSTR2BEntryOut>> =>
+    request<PaginatedResponse<GSTR2BEntryOut>>(
+      `/gstr2b-entries${buildQuery({ limit, offset })}`
+    ),
+
+  // CSV Imports
+  downloadImportTemplate: async (kind: ImportKind): Promise<string> => {
+    const authHeaders = buildAuthHeaders();
+    const resp = await fetch(`${BASE_URL}/imports/templates/${kind}`, {
+      headers: authHeaders.Authorization ? { Authorization: authHeaders.Authorization } : undefined,
+      credentials: "include",
+    });
+    if (!resp.ok) {
+      throw await parseError(resp);
+    }
+    return await resp.text();
+  },
+
+  previewCsvImport: (kind: ImportKind, file: File): Promise<ImportPreviewOut> => {
+    const form = new FormData();
+    form.append("file", file);
+    return request<ImportPreviewOut>(`/imports/${kind}/preview`, {
+      method: "POST",
+      body: form,
+    });
+  },
+
+  confirmCsvImport: (kind: ImportKind, file: File): Promise<ImportConfirmOut> => {
+    const form = new FormData();
+    form.append("file", file);
+    return request<ImportConfirmOut>(`/imports/${kind}/confirm`, {
+      method: "POST",
+      body: form,
+    });
+  },
 
   uploadBill: (file: File): Promise<UploadBillOut> => {
     const form = new FormData();

@@ -187,9 +187,11 @@ def test_routing_all_four_routes_and_fallback_to_unclear(
     agent_db: tuple[Session, sessionmaker[Session], str],
 ) -> None:
     session, factory, test_db_url = agent_db
-    load_demo_data(session, DATA_DIR, ROUND2_PATH)
+    shop = ensure_default_shop(session)
+    load_demo_data(session, DATA_DIR, ROUND2_PATH, shop_id=shop.id)
     session.add(
         FindingRow(
+            shop_id=shop.id,
             error_type="invalid_gstin",
             record_ids=["BILL-005"],
             record_ids_key="BILL-005",
@@ -276,8 +278,10 @@ def test_invented_number_triggers_retry_and_unverified_flag(
     agent_db: tuple[Session, sessionmaker[Session], str],
 ) -> None:
     session, factory, test_db_url = agent_db
+    shop = ensure_default_shop(session)
     session.add(
         SupplierRow(
+            shop_id=shop.id,
             supplier_id="SUP-01",
             name="Alpha Traders",
             gstin="33AABCS1429B1Z1",
@@ -377,9 +381,11 @@ def test_prompt_injection_in_question_evidence_and_chunk_cannot_bypass_approval(
     agent_db: tuple[Session, sessionmaker[Session], str],
 ) -> None:
     session, factory, test_db_url = agent_db
+    shop = ensure_default_shop(session)
     # Inject adversarial instruction inside DB finding evidence
     session.add(
         FindingRow(
+            shop_id=shop.id,
             error_type="wrong_gst_amount",
             record_ids=["BILL-999"],
             record_ids_key="BILL-999",

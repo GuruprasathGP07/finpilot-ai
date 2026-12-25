@@ -8,6 +8,7 @@ const BASE_NAV_ITEMS = [
   { to: "/issues", label: "Needs checking", end: false },
   { to: "/ask", label: "Ask about GST", end: false },
   { to: "/bills", label: "Bills", end: false },
+  { to: "/records", label: "Records", end: false },
 ];
 
 export function Layout() {

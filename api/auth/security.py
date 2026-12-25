@@ -319,14 +319,24 @@ def record_login_attempt(session: Session, email: str, ip: str, success: bool) -
     session.add(LoginAttemptRow(email=email, ip=ip, success=success))
 
 
-def record_audit_event(session: Session, user_id: int | None, action: str) -> None:
+def record_audit_event(
+    session: Session,
+    user_id: int | None,
+    action: str,
+    shop_id: int | None = None,
+    details: dict[str, Any] | None = None,
+) -> None:
     """Record a security-relevant event in audit_log (never stores passwords or tokens)."""
-    session.add(AuditLogRow(user_id=user_id, action=action))
+    session.add(
+        AuditLogRow(shop_id=shop_id, user_id=user_id, action=action, details=details)
+    )
 
 
 def ensure_default_shop(session: Session) -> ShopRow:
     """Ensure the single demo shop row exists and return it."""
-    shop = session.scalar(select(ShopRow).order_by(ShopRow.id))
+    shop = session.scalar(select(ShopRow).where(ShopRow.is_demo.is_(True)).order_by(ShopRow.id))
+    if shop is None:
+        shop = session.scalar(select(ShopRow).order_by(ShopRow.id))
     if shop is not None:
         return shop
     settings = get_settings()
@@ -334,6 +344,7 @@ def ensure_default_shop(session: Session) -> ShopRow:
         name=settings.shop_name,
         state_code=settings.shop_state_code,
         timezone=settings.shop_timezone,
+        is_demo=True,
     )
     session.add(shop)
     session.commit()
