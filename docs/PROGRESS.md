@@ -12,8 +12,8 @@
 | Stage 4 (`RAG`) | done | `stage-4-done` (`2a861a0`) | 5 |
 | Stage 6 (`agents`) | done | `stage-6-done` (`20cd460`) | 5 offline + 1 live |
 | Stage 7 (`React frontend`) | done | `stage-7-done` (`2086325`) | 10 vitest + 1 E2E smoke |
-| Stage 7b (`UI redesign`) | done | `stage-7b-done` | 50 pytest + 10 vitest + 1 E2E smoke |
-| Stage 8 (`packaging`) | not started | - | 0 |
+| Stage 7b (`UI redesign`) | done | `stage-7b-done` (`5b6f139`) | 50 pytest + 10 vitest + 1 E2E smoke |
+| Stage 8 (`packaging`) | done | `stage-8-done` | 50 pytest + 10 vitest + 1 E2E smoke + Docker stack |
 
 ## Decisions Made
 
@@ -25,20 +25,20 @@
 - Cast `FindingRow.record_ids` to PostgreSQL `JSONB` in `GET /findings?bill_id=...` so SQLAlchemy 2.1 emits exact `@>` JSONB containment queries instead of `LIKE`.
 - Omitted foreign keys on `ledger_entries.bill_id` and `payments.bill_id` so orphan ledger/payment rows load cleanly and are caught by deterministic validators.
 - Added local fallback defaults in `docker-compose.yml` and `api/settings.py` so Postgres starts and connects even when `.env` omits DB variables.
-- Downloaded 4 official CBIC/GST Council PDFs into `rag/corpus/` (git-ignored) and documented URLs and coverage gaps in `rag/sources.md`; added `rag/.cache/` and `agents/.cache/` to `.gitignore`.
+- Downloaded 4 official CBIC/GST Council PDFs into `rag/corpus/` (git-ignored) and documented URLs and coverage gaps in `rag/sources.md`; added `rag/.cache/`, `agents/.cache/`, and `*.tsbuildinfo` to `.gitignore`.
 - Tuned `distance_threshold = 0.3561` strictly on the 20-question dev split (`eval/rag_split.json`) and recorded it in `rag/config.json`; evaluated the 30-question test split once without re-tuning.
 - Registered `live` and `slow` markers in `pytest.ini` with `addopts = -m "not live"` so live Gemini smoke tests stay opt-in (`pytest -m live`).
 - Used `PostgresSaver.from_conn_string(...)` with `setup()` called during FastAPI lifespan so LangGraph `interrupt` / `Command(resume=...)` persists across process restarts.
-- Stage 7b redesigned `web/` with a ledger-first warm neutral palette (`#F7F6F2` canvas, `#1E4E5F` single accent, WCAG AA/AAA contrast), self-hosted `IBM Plex Sans` + `IBM Plex Mono` fonts (zero CDN), marker+label `StatusBadge`, sticky tables/inspectors, accessible `ConfirmDialog`, keyboard-navigable rows, `prefers-reduced-motion`, and task-named navigation (`What I owe`, `Needs checking`, `Ask about GST`, `Bills`).
+- Stage 7b redesigned `web/` with a ledger-first warm neutral palette (`#F7F6F2` canvas, `#1E4E5F` single accent, WCAG AA/AAA contrast), self-hosted `IBM Plex Sans` + `IBM Plex Mono` fonts (zero CDN), marker+label `StatusBadge`, sticky tables/inspectors, accessible `ConfirmDialog`, keyboard-navigable rows, `prefers-reduced-motion`, and task-named navigation.
+- Stage 8 `Dockerfile.api` and `.github/workflows/ci.yml` install CPU-only `torch` from PyTorch's CPU index to avoid downloading ~3 GB of unnecessary NVIDIA CUDA wheels on Linux; `web` healthcheck uses `127.0.0.1:80/healthz` for IPv4 Nginx alpine compatibility.
 
 ## Known Issues
 
-- Chrome DevTools remote debugging was not enabled during Stage 7b (`DevToolsActivePort` not found), so visual audit and verification were performed via structured code review + responsive CSS audit + Vitest + Vite build + E2E smoke.
-- `web/tsconfig.tsbuildinfo` is untracked after `tsc -b` (will be added to `.gitignore` in Stage 8).
+- Chrome DevTools remote debugging was not enabled during Stage 7b (`DevToolsActivePort` not found), so visual audit and verification were performed via code review + Vitest + Vite build + E2E smoke.
 - Existing Python deprecation warnings remain (PyMuPDF `fitz`, `langchain-community`, `alembic.ini`).
 - SEED=7 held-out extraction has 3 `supplier_gstin` misreads on noisy scans (147/150), which propagate to 3 `invalid_gstin` false positives in full-pipeline validation.
 - Stage 4 RAG test retrieval hit rate (`4/24 = 16.7%`) and wrong-refusal rate (`20/24 = 83.3%`) are weak due to missing standalone CBIC/GSTN/ICAI PDFs and dense-only top-4 retrieval over 1,906 statutory chunks.
 
 ## Next Step
 
-- Stage 8 (Packaging: Dockerfiles, compose stack, CI workflow, `make_results.py`, README, `real_bills_eval.py`, LICENSE, ARCHITECTURE.md) — awaiting user confirmation ("continue").
+- All planned stages (Stage 0 through Stage 8) are complete and tagged. Ready for user review, optional `eval/real_bills_eval.py` run on private `real_data/`, and `git push --tags`.

@@ -1,0 +1,90 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  backend:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: pgvector/pgvector:pg16
+        env:
+          POSTGRES_USER: finpilot
+          POSTGRES_PASSWORD: finpilot
+          POSTGRES_DB: finpilot
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd="pg_isready -U finpilot -d finpilot"
+          --health-interval=5s
+          --health-timeout=5s
+          --health-retries=10
+
+    env:
+      POSTGRES_USER: finpilot
+      POSTGRES_PASSWORD: finpilot
+      POSTGRES_DB: finpilot
+      POSTGRES_HOST: localhost
+      POSTGRES_PORT: 5432
+      DATABASE_URL: postgresql+psycopg://finpilot:finpilot@localhost:5432/finpilot
+      TEST_DATABASE_URL: postgresql+psycopg://finpilot:finpilot@localhost:5432/finpilot_test
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: "pip"
+
+      - name: Install Python dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install --index-url https://download.pytorch.org/whl/cpu torch
+          grep -v '^torch==' requirements.txt > /tmp/reqs.txt
+          pip install -r /tmp/reqs.txt
+          rm -f /tmp/reqs.txt
+
+      - name: Create test database
+        run: python scripts/create_test_db.py
+
+      - name: Run pytest (excluding live and slow tests)
+        run: pytest -m "not live and not slow"
+
+      - name: Run golden regression tests
+        run: pytest tests/test_golden_regression.py -v
+
+      - name: Run HTTP E2E smoke walkthrough
+        run: python scripts/smoke_e2e.py
+
+  frontend:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: web
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+          cache: "npm"
+          cache-dependency-path: web/package-lock.json
+
+      - name: Install frontend dependencies
+        run: npm ci
+
+      - name: Run unit tests
+        run: npm test
+
+      - name: Build production bundle
+        run: npm run build

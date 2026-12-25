@@ -14,3 +14,4 @@ db/
 rag/corpus/*.pdf
 web/node_modules/
 web/dist/
+*.tsbuildinfo
