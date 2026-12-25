@@ -155,3 +155,39 @@ Resumes an interrupted LangGraph thread with a human approval/rejection decision
 Paginated list of recent `agent_runs` ordered by `created_at DESC`.
 - **Query**: `limit`, `offset`
 - **200**: `PaginatedResponse<AgentRunOut>`
+
+---
+
+## Authentication, Accounts & Overview (Stage 9)
+
+All endpoints except `GET /health`, `POST /auth/login`, and `POST /auth/refresh` require `Authorization: Bearer <access_token>`.
+Access tokens are HS256 JWTs (15 min expiry, signed with `JWT_SECRET` ≥ 32 chars). Refresh tokens are 256-bit random values stored as SHA-256 hashes (7 days, `HttpOnly`, `SameSite=Lax`, scoped to `/auth` — proxied to `/api/auth` behind Nginx/Vite), rotated on every refresh with automatic full-user revocation on reuse.
+While `must_change_password` is `true`, only `GET /auth/me`, `POST /auth/change-password`, and `POST /auth/logout` are allowed (`403` `password_change_required` otherwise).
+
+### `POST /auth/login`
+- **Body**: `{"email": "...", "password": "..."}`
+- **200**: `AuthTokenOut` (`access_token`, `expires_in`, `user`) + sets HttpOnly refresh cookie.
+- **401**: `invalid_credentials` (`"Incorrect email or password"`)
+- **429**: `rate_limited` (after 5 failed logins per email or IP in 15 minutes; `X-Forwarded-For` is trusted only from configured `TRUSTED_PROXY_HOSTS`).
+
+### `POST /auth/refresh`
+Rotates the refresh cookie and returns a fresh `AuthTokenOut`. Reusing a rotated token revokes all tokens for that user (`401` `refresh_token_reused`).
+
+### `POST /auth/logout`
+Revokes the active refresh token and clears the cookie.
+
+### `GET /auth/me`
+Returns the current `AuthUserOut`.
+
+### `POST /auth/change-password`
+- **Body**: `{"current_password": "...", "new_password": "..."}` (min 10 chars)
+- **200**: `AuthTokenOut` with `must_change_password: false` and rotated tokens.
+
+### `GET /overview`
+Requires active authenticated user. Returns home-screen summary numbers from existing validator queries: `outstanding`, `due_this_week_amount`, `due_this_week_suppliers`, `overdue_amount`, `overdue_count`, `open_findings_count`, `findings_awaiting_decision`, `as_of_date`.
+
+### Admin Endpoints (`role = admin` only; `403` `admin_required` for owners)
+- `POST /admin/users` (`{"email", "full_name"}`) → **201** `AdminTempPasswordOut` (14-char `temporary_password` returned once, `must_change_password=true`)
+- `GET /admin/users` → `PaginatedResponse<AdminUserOut>`
+- `POST /admin/users/{id}/reset-password` → `AdminTempPasswordOut` (new 14-char temp password returned once, revokes existing refresh tokens)
+- `POST /admin/users/{id}/disable` → `AdminUserOut` (`is_active=false`, revokes all refresh tokens)

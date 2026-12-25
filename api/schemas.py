@@ -34,6 +34,20 @@ class MetaOut(BaseModel):
     shop_state_code: str
     as_of_date: str
     data_source: str
+    first_name: str
+    timezone: str
+    server_time: str
+
+
+class OverviewOut(BaseModel):
+    outstanding: float
+    due_this_week_amount: float
+    due_this_week_suppliers: int
+    overdue_amount: float
+    overdue_count: int
+    open_findings_count: int
+    findings_awaiting_decision: int
+    as_of_date: str
 
 
 class SupplierOut(BaseModel):
@@ -196,3 +210,56 @@ class AgentRunOut(BaseModel):
     status: Literal["pending_approval", "approved", "rejected", "refused", "unclear"]
     created_at: datetime
     decided_at: datetime | None = None
+
+
+class AuthUserOut(BaseModel):
+    id: int
+    email: str
+    full_name: str
+    first_name: str
+    role: Literal["admin", "owner"]
+    shop_id: int
+    shop_name: str
+    timezone: str
+    must_change_password: bool
+    is_active: bool
+    last_login_at: datetime | None = None
+
+
+class LoginIn(BaseModel):
+    email: str = Field(min_length=3)
+    password: str = Field(min_length=1)
+
+
+class AuthTokenOut(BaseModel):
+    access_token: str
+    token_type: Literal["bearer"] = "bearer"
+    expires_in: int
+    user: AuthUserOut
+
+
+class ChangePasswordIn(BaseModel):
+    current_password: str = Field(min_length=1)
+    new_password: str = Field(min_length=10)
+
+
+class AdminCreateUserIn(BaseModel):
+    email: str = Field(min_length=3)
+    full_name: str = Field(min_length=1, max_length=255)
+
+
+class AdminUserOut(BaseModel):
+    id: int
+    email: str
+    full_name: str
+    role: Literal["admin", "owner"]
+    shop_id: int
+    must_change_password: bool
+    is_active: bool
+    created_at: datetime
+    last_login_at: datetime | None = None
+
+
+class AdminTempPasswordOut(BaseModel):
+    user: AdminUserOut
+    temporary_password: str

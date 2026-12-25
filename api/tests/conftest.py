@@ -12,7 +12,8 @@ from sqlalchemy import Engine, text
 from sqlalchemy.engine import make_url
 from sqlalchemy.orm import Session, sessionmaker
 
-from api.db.models import Base
+from api.auth.security import ensure_default_shop, hash_password
+from api.db.models import Base, UserRow
 from api.db.session import create_db_engine, create_session_factory, get_db
 from api.main import create_app
 from api.routes.uploads import get_bill_extractor_llm, get_file_storage
@@ -173,4 +174,24 @@ def client(
     app.dependency_overrides[get_bill_extractor_llm] = _override_llm
 
     with TestClient(app) as test_client:
+        shop = ensure_default_shop(db_session)
+        owner = UserRow(
+            email="owner@finpilot.local",
+            password_hash=hash_password("OwnerPass123!"),
+            full_name="Ramesh Kumar",
+            role="owner",
+            shop_id=shop.id,
+            must_change_password=False,
+            is_active=True,
+        )
+        db_session.add(owner)
+        db_session.commit()
+
+        login_resp = test_client.post(
+            "/auth/login",
+            json={"email": "owner@finpilot.local", "password": "OwnerPass123!"},
+        )
+        assert login_resp.status_code == 200, login_resp.text
+        token = login_resp.json()["access_token"]
+        test_client.headers.update({"Authorization": f"Bearer {token}"})
         yield test_client

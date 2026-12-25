@@ -6,6 +6,7 @@ from fastapi import APIRouter, Depends, Query
 from sqlalchemy import func, select
 from sqlalchemy.orm import Session, selectinload
 
+from api.auth.deps import require_active_user
 from api.db.adapters import load_validation_inputs_from_db
 from api.db.models import BillRow, SupplierRow
 from api.db.session import get_db
@@ -21,7 +22,7 @@ from api.schemas import (
 from validators.models import ValidatorConfig
 from validators.queries import get_due_this_week, get_supplier_balances
 
-router = APIRouter(tags=["records"])
+router = APIRouter(tags=["records"], dependencies=[Depends(require_active_user)])
 
 
 @router.get("/suppliers", response_model=PaginatedResponse[SupplierOut])

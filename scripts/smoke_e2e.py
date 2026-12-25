@@ -21,7 +21,8 @@ if str(REPO_ROOT) not in sys.path:
 from agents.graph import setup_checkpointer_tables
 from agents.nodes import BaseAgentLLM
 from agents.state import RouterDecision
-from api.db.models import Base
+from api.auth.security import ensure_default_shop, hash_password
+from api.db.models import Base, UserRow
 from api.db.session import create_db_engine, create_session_factory, get_db
 from api.main import create_app
 from api.routes.ask import (
@@ -150,6 +151,19 @@ def run_smoke_e2e() -> None:
         factory = create_session_factory(engine)
         with factory() as seed_session:
             load_demo_data(seed_session, settings.data_dir, settings.extracted_bills_path)
+            shop = ensure_default_shop(seed_session)
+            seed_session.add(
+                UserRow(
+                    email="smoke-owner@finpilot.local",
+                    password_hash=hash_password("SmokeOwnerPass1!"),
+                    full_name="Arjun Sharma",
+                    role="owner",
+                    shop_id=shop.id,
+                    must_change_password=False,
+                    is_active=True,
+                )
+            )
+            seed_session.commit()
 
         with tempfile.TemporaryDirectory(prefix="finpilot_smoke_") as tmpdir:
             tmp_root = Path(tmpdir)
@@ -174,7 +188,22 @@ def run_smoke_e2e() -> None:
 
             with TestClient(app) as client:
                 assert client.get("/health").status_code == 200
-                assert client.get("/meta").json()["as_of_date"] == "2026-08-15"
+                # Protected routes must reject unauthenticated requests
+                assert client.get("/meta").status_code == 401
+
+                # Log in first
+                r_login = client.post(
+                    "/auth/login",
+                    json={"email": "smoke-owner@finpilot.local", "password": "SmokeOwnerPass1!"},
+                )
+                assert r_login.status_code == 200, r_login.text
+                token = r_login.json()["access_token"]
+                client.headers.update({"Authorization": f"Bearer {token}"})
+
+                meta = client.get("/meta").json()
+                assert meta["as_of_date"] == "2026-08-15"
+                assert meta["first_name"] == "Arjun"
+                assert client.get("/overview").status_code == 200
 
                 # 1. Upload bill
                 r_up = client.post(

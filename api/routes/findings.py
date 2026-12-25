@@ -8,13 +8,14 @@ from sqlalchemy import cast, func, select
 from sqlalchemy.dialects.postgresql import JSONB
 from sqlalchemy.orm import Session
 
+from api.auth.deps import require_active_user
 from api.db.models import FindingRow
 from api.db.session import get_db
 from api.errors import APIError
 from api.schemas import DecisionIn, FindingOut, InvestigateOut, PaginatedResponse
 from api.services.investigate import run_investigation
 
-router = APIRouter(tags=["findings"])
+router = APIRouter(tags=["findings"], dependencies=[Depends(require_active_user)])
 
 
 @router.get("/findings", response_model=PaginatedResponse[FindingOut])

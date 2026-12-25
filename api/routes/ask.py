@@ -12,6 +12,7 @@ from sqlalchemy.orm import Session
 
 from agents.graph import build_agent_graph, open_postgres_checkpointer
 from agents.nodes import BaseAgentLLM, GeminiAgentLLM
+from api.auth.deps import require_active_user
 from api.db.models import AgentRunRow
 from api.db.session import get_db, get_session_factory
 from api.errors import APIError
@@ -26,7 +27,7 @@ from api.schemas import (
 from api.settings import get_settings
 from rag.answer import answer as rag_answer
 
-router = APIRouter(tags=["agents"])
+router = APIRouter(tags=["agents"], dependencies=[Depends(require_active_user)])
 
 
 def get_agent_llm() -> BaseAgentLLM:

@@ -1,8 +1,18 @@
-/** Typed HTTP client for the FinPilot AI FastAPI backend. */
+/** Typed HTTP client with in-memory Bearer token and single silent refresh on 401. */
 
+import {
+  buildAuthHeaders,
+  clearAccessToken,
+  notifySessionExpired,
+  setAccessToken,
+} from "../lib/authToken";
 import type {
+  AdminTempPasswordOut,
+  AdminUserOut,
   AgentRunOut,
   AskOut,
+  AuthTokenOut,
+  AuthUserOut,
   BillDetailOut,
   BillSummaryOut,
   DecideOut,
@@ -13,15 +23,16 @@ import type {
   HealthOut,
   InvestigateOut,
   MetaOut,
+  OverviewOut,
   PaginatedResponse,
   SupplierBalanceOut,
   SupplierOut,
   UploadBillOut,
 } from "./types";
 
-const BASE_URL = (
-  import.meta.env.VITE_API_BASE_URL || "http://localhost:8000"
-).replace(/\/+$/, "");
+const BASE_URL = (import.meta.env.VITE_API_BASE_URL || "/api").replace(/\/+$/, "");
+
+const NO_REFRESH_PATHS = new Set(["/auth/login", "/auth/refresh", "/auth/logout", "/health"]);
 
 export class ApiClientError extends Error {
   status: number;
@@ -35,29 +46,81 @@ export class ApiClientError extends Error {
   }
 }
 
-async function request<T>(path: string, init?: RequestInit): Promise<T> {
+let inFlightRefresh: Promise<boolean> | null = null;
+
+async function trySilentRefresh(): Promise<boolean> {
+  if (inFlightRefresh) {
+    return inFlightRefresh;
+  }
+  inFlightRefresh = (async () => {
+    try {
+      const resp = await fetch(`${BASE_URL}/auth/refresh`, {
+        method: "POST",
+        credentials: "include",
+      });
+      if (!resp.ok) {
+        clearAccessToken();
+        return false;
+      }
+      const data = (await resp.json()) as AuthTokenOut;
+      setAccessToken(data.access_token);
+      return true;
+    } catch {
+      clearAccessToken();
+      return false;
+    } finally {
+      inFlightRefresh = null;
+    }
+  })();
+  return inFlightRefresh;
+}
+
+async function parseError(response: Response): Promise<ApiClientError> {
+  let code = `http_${response.status}`;
+  let message = response.statusText || "Request failed";
+  try {
+    const data = (await response.json()) as Partial<ErrorResponse>;
+    if (data?.error?.code) code = data.error.code;
+    if (data?.error?.message) message = data.error.message;
+  } catch {
+    // Non-JSON error body
+  }
+  return new ApiClientError(response.status, code, message);
+}
+
+async function request<T>(path: string, init?: RequestInit, allowRefresh = true): Promise<T> {
+  const headers = new Headers(init?.headers);
+  const authHeaders = buildAuthHeaders();
+  if (authHeaders.Authorization && !headers.has("Authorization")) {
+    headers.set("Authorization", authHeaders.Authorization);
+  }
+
   let response: Response;
   try {
-    response = await fetch(`${BASE_URL}${path}`, init);
+    response = await fetch(`${BASE_URL}${path}`, {
+      ...init,
+      headers,
+      credentials: "include",
+    });
   } catch {
     throw new ApiClientError(
       0,
       "network_error",
-      `Cannot reach FinPilot API at ${BASE_URL}. Please check that the server is running.`
+      "Cannot reach FinPilot API. Please check that the server is running."
     );
   }
 
-  if (!response.ok) {
-    let code = `http_${response.status}`;
-    let message = response.statusText || "Request failed";
-    try {
-      const data = (await response.json()) as Partial<ErrorResponse>;
-      if (data?.error?.code) code = data.error.code;
-      if (data?.error?.message) message = data.error.message;
-    } catch {
-      // Fallback to HTTP status text when response is not JSON
+  const basePath = path.split("?")[0];
+  if (response.status === 401 && allowRefresh && !NO_REFRESH_PATHS.has(basePath)) {
+    const refreshed = await trySilentRefresh();
+    if (refreshed) {
+      return request<T>(path, init, false);
     }
-    throw new ApiClientError(response.status, code, message);
+    notifySessionExpired();
+  }
+
+  if (!response.ok) {
+    throw await parseError(response);
   }
 
   return (await response.json()) as T;
@@ -75,9 +138,63 @@ function buildQuery(params: Record<string, string | number | undefined | null>):
 }
 
 export const api = {
-  getHealth: (): Promise<HealthOut> => request<HealthOut>("/health"),
+  getHealth: (): Promise<HealthOut> => request<HealthOut>("/health", undefined, false),
 
+  // Auth
+  login: (email: string, password: string): Promise<AuthTokenOut> =>
+    request<AuthTokenOut>(
+      "/auth/login",
+      {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ email, password }),
+      },
+      false
+    ),
+
+  refresh: (): Promise<AuthTokenOut> =>
+    request<AuthTokenOut>("/auth/refresh", { method: "POST" }, false),
+
+  logout: (): Promise<{ status: string }> =>
+    request<{ status: string }>("/auth/logout", { method: "POST" }, false),
+
+  getMe: (): Promise<AuthUserOut> => request<AuthUserOut>("/auth/me"),
+
+  changePassword: (currentPassword: string, newPassword: string): Promise<AuthTokenOut> =>
+    request<AuthTokenOut>("/auth/change-password", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        current_password: currentPassword,
+        new_password: newPassword,
+      }),
+    }),
+
+  // Admin
+  adminListUsers: (limit = 100, offset = 0): Promise<PaginatedResponse<AdminUserOut>> =>
+    request<PaginatedResponse<AdminUserOut>>(`/admin/users${buildQuery({ limit, offset })}`),
+
+  adminCreateUser: (email: string, fullName: string): Promise<AdminTempPasswordOut> =>
+    request<AdminTempPasswordOut>("/admin/users", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ email, full_name: fullName }),
+    }),
+
+  adminResetPassword: (userId: number): Promise<AdminTempPasswordOut> =>
+    request<AdminTempPasswordOut>(`/admin/users/${userId}/reset-password`, {
+      method: "POST",
+    }),
+
+  adminDisableUser: (userId: number): Promise<AdminUserOut> =>
+    request<AdminUserOut>(`/admin/users/${userId}/disable`, {
+      method: "POST",
+    }),
+
+  // App data
   getMeta: (): Promise<MetaOut> => request<MetaOut>("/meta"),
+
+  getOverview: (): Promise<OverviewOut> => request<OverviewOut>("/overview"),
 
   getSuppliers: (limit = 100, offset = 0): Promise<PaginatedResponse<SupplierOut>> =>
     request<PaginatedResponse<SupplierOut>>(`/suppliers${buildQuery({ limit, offset })}`),

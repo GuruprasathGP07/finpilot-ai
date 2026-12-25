@@ -1,13 +1,23 @@
 import { NavLink, Outlet } from "react-router-dom";
+import { useAuth } from "../auth/AuthContext";
+import { Button } from "./ui/Button";
 
-const NAV_ITEMS = [
-  { to: "/balances", label: "What I owe" },
-  { to: "/issues", label: "Needs checking" },
-  { to: "/ask", label: "Ask about GST" },
-  { to: "/bills", label: "Bills" },
+const BASE_NAV_ITEMS = [
+  { to: "/", label: "Overview", end: true },
+  { to: "/balances", label: "What I owe", end: false },
+  { to: "/issues", label: "Needs checking", end: false },
+  { to: "/ask", label: "Ask about GST", end: false },
+  { to: "/bills", label: "Bills", end: false },
 ];
 
 export function Layout() {
+  const { user, logout } = useAuth();
+
+  const navItems =
+    user?.role === "admin"
+      ? [...BASE_NAV_ITEMS, { to: "/admin", label: "Admin", end: false }]
+      : BASE_NAV_ITEMS;
+
   return (
     <div className="min-h-screen bg-[var(--bg-canvas)] text-[var(--ink-primary)]">
       <a href="#main-content" className="skip-link">
@@ -23,23 +33,35 @@ export function Layout() {
             <span className="text-xs text-[var(--ink-muted)]">GST &amp; Credit Ledger</span>
           </div>
 
-          <nav aria-label="Primary navigation" className="flex flex-wrap gap-1">
-            {NAV_ITEMS.map((item) => (
-              <NavLink
-                key={item.to}
-                to={item.to}
-                className={({ isActive }) =>
-                  `rounded-[var(--radius-sm)] border-b-2 px-3 py-1.5 text-sm font-medium transition-colors ${
-                    isActive
-                      ? "border-[var(--accent)] bg-[var(--accent-soft)] text-[var(--accent)]"
-                      : "border-transparent text-[var(--ink-secondary)] hover:bg-[var(--bg-subtle)] hover:text-[var(--ink-primary)]"
-                  }`
-                }
-              >
-                {item.label}
-              </NavLink>
-            ))}
-          </nav>
+          <div className="flex flex-wrap items-center gap-3">
+            <nav aria-label="Primary navigation" className="flex flex-wrap gap-1">
+              {navItems.map((item) => (
+                <NavLink
+                  key={item.to}
+                  to={item.to}
+                  end={item.end}
+                  className={({ isActive }) =>
+                    `rounded-[var(--radius-sm)] border-b-2 px-3 py-1.5 text-sm font-medium transition-colors ${
+                      isActive
+                        ? "border-[var(--accent)] bg-[var(--accent-soft)] text-[var(--accent)]"
+                        : "border-transparent text-[var(--ink-secondary)] hover:bg-[var(--bg-subtle)] hover:text-[var(--ink-primary)]"
+                    }`
+                  }
+                >
+                  {item.label}
+                </NavLink>
+              ))}
+            </nav>
+
+            {user && (
+              <div className="flex items-center gap-2 border-l border-[var(--border-hairline)] pl-3">
+                <span className="text-xs text-[var(--ink-secondary)]">{user.first_name}</span>
+                <Button variant="secondary" size="sm" onClick={() => void logout()}>
+                  Log out
+                </Button>
+              </div>
+            )}
+          </div>
         </div>
       </header>
 

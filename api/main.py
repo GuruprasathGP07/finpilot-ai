@@ -1,17 +1,18 @@
 """FastAPI application entrypoint for FinPilot AI."""
 
-from collections.abc import AsyncIterator
+from collections.abc import AsyncIterator, Awaitable, Callable
 from contextlib import asynccontextmanager
 
-from fastapi import FastAPI, Request
+from fastapi import FastAPI, Request, Response
 from fastapi.exceptions import RequestValidationError
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
 from starlette.exceptions import HTTPException as StarletteHTTPException
 
 from agents.graph import setup_checkpointer_tables
+from api.auth.security import validate_jwt_secret_on_startup
 from api.errors import APIError
-from api.routes import ask, findings, records, system, uploads
+from api.routes import admin, ask, auth, findings, records, system, uploads
 from api.settings import get_settings
 
 
@@ -24,8 +25,9 @@ def _error_response(status_code: int, code: str, message: str) -> JSONResponse:
 
 @asynccontextmanager
 async def lifespan(_app: FastAPI) -> AsyncIterator[None]:
-    """Application lifespan hook (ensures uploads directory and LangGraph checkpoint tables exist)."""
+    """Application lifespan hook (validates JWT_SECRET, ensures uploads dir & checkpoint tables)."""
     settings = get_settings()
+    validate_jwt_secret_on_startup(settings)
     settings.uploads_dir.mkdir(parents=True, exist_ok=True)
     setup_checkpointer_tables(settings.database_url)
     yield
@@ -36,7 +38,7 @@ def create_app() -> FastAPI:
     settings = get_settings()
     application = FastAPI(
         title="FinPilot AI API",
-        version="0.1.0",
+        version="0.2.0",
         description=(
             "Deterministic GST compliance and bill reconciliation API. "
             "Uploaded bills are sent to the Gemini API for structured field extraction."
@@ -51,6 +53,19 @@ def create_app() -> FastAPI:
         allow_methods=["*"],
         allow_headers=["*"],
     )
+
+    @application.middleware("http")
+    async def add_security_headers(
+        request: Request, call_next: Callable[[Request], Awaitable[Response]]
+    ) -> Response:
+        response = await call_next(request)
+        response.headers.setdefault("X-Content-Type-Options", "nosniff")
+        response.headers.setdefault("X-Frame-Options", "DENY")
+        response.headers.setdefault("Referrer-Policy", "strict-origin-when-cross-origin")
+        response.headers.setdefault(
+            "Permissions-Policy", "camera=(), microphone=(), geolocation=()"
+        )
+        return response
 
     @application.exception_handler(APIError)
     async def handle_api_error(_request: Request, exc: APIError) -> JSONResponse:
@@ -76,9 +91,13 @@ def create_app() -> FastAPI:
     async def handle_unexpected_error(
         _request: Request, exc: Exception
     ) -> JSONResponse:
-        return _error_response(500, "internal_error", f"Unexpected server error ({type(exc).__name__}).")
+        return _error_response(
+            500, "internal_error", f"Unexpected server error ({type(exc).__name__})."
+        )
 
     application.include_router(system.router)
+    application.include_router(auth.router)
+    application.include_router(admin.router)
     application.include_router(records.router)
     application.include_router(findings.router)
     application.include_router(uploads.router)

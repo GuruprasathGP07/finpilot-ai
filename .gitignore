@@ -10,7 +10,7 @@ data_gen/output/bills/
 data_gen/output_heldout/bills/
 data_gen/output_heldout2/bills/
 uploads/
-db/
+/db/
 rag/corpus/*.pdf
 web/node_modules/
 web/dist/

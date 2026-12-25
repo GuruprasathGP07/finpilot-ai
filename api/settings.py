@@ -42,9 +42,15 @@ class Settings(BaseModel):
     extracted_bills_path: Path
     shop_name: str = SHOP_NAME
     shop_state_code: str = SHOP_STATE_CODE
+    shop_timezone: str = "Asia/Kolkata"
     as_of_date: str = AS_OF_DATE.isoformat()
     data_source: str = "demo (SEED=42)"
     max_upload_bytes: int = 10 * 1024 * 1024
+    jwt_secret: str = ""
+    jwt_algorithm: str = "HS256"
+    access_token_expire_minutes: int = 15
+    refresh_token_expire_days: int = 7
+    trusted_proxy_hosts: list[str] = []
 
 
 def load_settings() -> Settings:
@@ -77,6 +83,10 @@ def load_settings() -> Settings:
             os.getenv("EXTRACTED_BILLS_PATH"),
             REPO_ROOT / "extraction" / "output" / "round2" / "extracted_image.json",
         ),
+        jwt_secret=os.getenv("JWT_SECRET", ""),
+        trusted_proxy_hosts=[
+            h.strip() for h in os.getenv("TRUSTED_PROXY_HOSTS", "").split(",") if h.strip()
+        ],
     )
 
 

@@ -3,6 +3,7 @@
 from fastapi import APIRouter, Depends, File, UploadFile
 from sqlalchemy.orm import Session
 
+from api.auth.deps import require_active_user
 from api.db.session import get_db
 from api.schemas import BillDetailOut, InvestigateOut, UploadBillOut
 from api.services.storage import FileStorage, LocalFileStorage
@@ -10,7 +11,7 @@ from api.services.uploads import process_bill_upload
 from api.settings import get_settings
 from extraction.llm import BaseBillExtractorLLM, GeminiBillExtractorLLM
 
-router = APIRouter(tags=["uploads"])
+router = APIRouter(tags=["uploads"], dependencies=[Depends(require_active_user)])
 
 
 def get_file_storage() -> FileStorage:

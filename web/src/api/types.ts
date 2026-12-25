@@ -26,6 +26,20 @@ export interface MetaOut {
   shop_state_code: string;
   as_of_date: string;
   data_source: string;
+  first_name: string;
+  timezone: string;
+  server_time: string;
+}
+
+export interface OverviewOut {
+  outstanding: number;
+  due_this_week_amount: number;
+  due_this_week_suppliers: number;
+  overdue_amount: number;
+  overdue_count: number;
+  open_findings_count: number;
+  findings_awaiting_decision: number;
+  as_of_date: string;
 }
 
 export interface SupplierOut {
@@ -191,4 +205,44 @@ export interface AgentRunOut {
   status: AgentRunStatus;
   created_at: string;
   decided_at: string | null;
+}
+
+export type UserRole = "admin" | "owner";
+
+export interface AuthUserOut {
+  id: number;
+  email: string;
+  full_name: string;
+  first_name: string;
+  role: UserRole;
+  shop_id: number;
+  shop_name: string;
+  timezone: string;
+  must_change_password: boolean;
+  is_active: boolean;
+  last_login_at: string | null;
+}
+
+export interface AuthTokenOut {
+  access_token: string;
+  token_type: "bearer";
+  expires_in: number;
+  user: AuthUserOut;
+}
+
+export interface AdminUserOut {
+  id: number;
+  email: string;
+  full_name: string;
+  role: UserRole;
+  shop_id: number;
+  must_change_password: boolean;
+  is_active: boolean;
+  created_at: string;
+  last_login_at: string | null;
+}
+
+export interface AdminTempPasswordOut {
+  user: AdminUserOut;
+  temporary_password: string;
 }

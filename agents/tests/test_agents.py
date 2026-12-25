@@ -19,7 +19,8 @@ from agents.checks import find_unverified_numbers
 from agents.graph import setup_checkpointer_tables
 from agents.nodes import BaseAgentLLM, UNCLEAR_REPORT, UNVERIFIED_NUMBERS_WARNING
 from agents.state import RouterDecision
-from api.db.models import Base, FindingRow, SupplierRow
+from api.auth.security import ensure_default_shop, hash_password
+from api.db.models import Base, FindingRow, SupplierRow, UserRow
 from api.db.session import create_db_engine, create_session_factory, get_db
 from api.main import create_app
 from api.routes.ask import (
@@ -144,7 +145,29 @@ def _make_client(
     app.dependency_overrides[get_rag_answer_fn] = lambda: rag_fn
     app.dependency_overrides[get_agent_db_url] = lambda: test_db_url
     app.dependency_overrides[get_agent_session_factory] = lambda: factory
-    return TestClient(app)
+    client = TestClient(app)
+    shop = ensure_default_shop(db_session)
+    existing_owner = db_session.query(UserRow).filter_by(email="agent-owner@finpilot.local").first()
+    if existing_owner is None:
+        db_session.add(
+            UserRow(
+                email="agent-owner@finpilot.local",
+                password_hash=hash_password("AgentOwnerPass1!"),
+                full_name="Suresh Patel",
+                role="owner",
+                shop_id=shop.id,
+                must_change_password=False,
+                is_active=True,
+            )
+        )
+        db_session.commit()
+    login_resp = client.post(
+        "/auth/login",
+        json={"email": "agent-owner@finpilot.local", "password": "AgentOwnerPass1!"},
+    )
+    assert login_resp.status_code == 200, login_resp.text
+    client.headers.update({"Authorization": f"Bearer {login_resp.json()['access_token']}"})
+    return client
 
 
 def test_number_check_ignores_list_markers_and_catches_invented_number() -> None:
