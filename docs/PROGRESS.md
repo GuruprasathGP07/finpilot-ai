@@ -17,7 +17,8 @@
 | Stage 7b (`UI redesign`) | done | `stage-7b-done` (`5b6f139`) | 50 pytest + 10 vitest + 1 E2E smoke |
 | Stage 8 (`packaging`) | done | `stage-8-done` (`cb0d00f`) | 50 pytest + 10 vitest + 1 E2E smoke + Docker stack |
 | Stage 9 (`auth, accounts, greeting`) | done | `stage-9-done` (`713811c`) | 56 pytest + 13 vitest + 1 E2E smoke |
-| Stage 10 (`multi-tenancy & data entry`) | done | `stage-10-done` | 62 pytest + 16 vitest + 1 E2E smoke |
+| Stage 10 (`multi-tenancy & data entry`) | done | `stage-10-done` (`08fd5c9`) | 62 pytest + 16 vitest + 1 E2E smoke |
+| Stage 10b-v2 (`shopkeeper money-app UI redesign`) | done | `stage-10b-done` | 62 pytest + 19 vitest + 1 E2E smoke |
 
 ## Decisions Made
 
@@ -37,6 +38,7 @@
 - Stage 8 `Dockerfile.api` and `.github/workflows/ci.yml` install CPU-only `torch` from PyTorch's CPU index; `web` healthcheck uses `127.0.0.1:80/healthz`.
 - Stage 9 enforces Argon2id (`argon2-cffi`), HS256 JWT (`PyJWT`, 15m access, `JWT_SECRET` >= 32 chars required outside tests, passed at runtime in `docker-compose.yml`), 256-bit SHA-256-hashed 7d `HttpOnly`/`SameSite=Lax` refresh cookies scoped to `/auth` (rewritten to `/api/auth` by both Nginx and Vite `/api` proxies), single-origin `/api` proxy in both Nginx and Vite dev server, trusted-proxy-only `X-Forwarded-For` IP extraction (`TRUSTED_PROXY_HOSTS=web` in compose), and in-memory-only frontend access tokens (zero `localStorage`/`sessionStorage`).
 - Stage 10 adds `shop_id` across all 8 operational tables + `uploads/<shop_id>/` file isolation via a single shared `TenantRepository` (`api/db/tenant.py`), returning `404` on cross-tenant IDs/files; keeps demo shop `is_demo=True` with fixed `as_of_date = 2026-08-15` while real shops use today in `shop.timezone`; keeps `(shop_id, supplier_id, invoice_number)` indexed (not unique) so intentionally duplicate invoices can still be stored and flagged by validators; adds full Suppliers/Ledger/Payments CRUD, CSV preview+confirm imports, GSTR-2B CSV template + stubbed `parse_official_gstr2b_json()`, side-by-side Bill Viewer & Edit with original-value preservation, new-shop onboarding checklist, `POST /admin/shops`, and `scripts/reset_demo.py`.
+- Stage 10b-v2 replaces the Stage 7b restrained ledger direction with a confident Indian shopkeeper money-app UI (`#2F3E9E` indigo primary, `#F4F6FB` canvas, `#FFFFFF` 12–16 px soft layered cards, green/amber/red semantic tokens verified ≥ 4.5:1 WCAG AA, self-hosted `Plus Jakarta Sans` + `Noto Sans Tamil` fallback, `lucide-react` icons, `recharts` Home charts, desktop icon sidebar + mobile bottom tab bar, initials avatars + `wa.me` WhatsApp share, per-supplier Dues timeline & reconciliation, severity-grouped Needs Checking with deterministic plain-English guidance + mobile bottom sheet, Bills thumbnail grid with status chips, and chat-style Ask with `Beta` badge & sample chips). Verified via headless Chrome screenshots at 375, 768, 1280, and 1536 px.
 
 ## Known Issues
 

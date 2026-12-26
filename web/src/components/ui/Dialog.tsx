@@ -37,7 +37,7 @@ export function ConfirmDialog({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 p-4"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/45 p-4 backdrop-blur-[2px]"
       role="presentation"
       onClick={() => {
         if (!busy) onCancel();
@@ -47,14 +47,14 @@ export function ConfirmDialog({
         role="dialog"
         aria-modal="true"
         aria-labelledby="confirm-dialog-title"
-        className="w-full max-w-md rounded-[var(--radius-md)] border border-[var(--border-strong)] bg-[var(--bg-surface)] p-5"
+        className="w-full max-w-md rounded-[var(--radius-lg)] border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-6 shadow-xl"
         onClick={(e) => e.stopPropagation()}
       >
-        <h2 id="confirm-dialog-title" className="text-base font-semibold text-[var(--ink-primary)]">
+        <h2 id="confirm-dialog-title" className="text-lg font-bold text-[var(--ink-primary)]">
           {title}
         </h2>
         <div className="mt-2 text-sm text-[var(--ink-secondary)]">{description}</div>
-        <div className="mt-5 flex justify-end gap-2">
+        <div className="mt-6 flex justify-end gap-2.5">
           <Button variant="secondary" size="sm" disabled={busy} onClick={onCancel}>
             Cancel
           </Button>
